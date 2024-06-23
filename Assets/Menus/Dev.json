@@ -1,0 +1,21 @@
+{
+	"title": "Dev Control Panel",
+	"css": {
+		"backgroundImage": "Images/Binary.png",
+		"color": "#0f0",
+		"textAlign": "center",
+		"scrollBarColor": "#008000 #004000"
+	},
+	"lineset1": {
+		"html1": "<i>Welcome to the dev control panel!</i>",
+		"html2": "<p>Map:<input type=\"text\" class=\"mapName\" name=\"mapName\"><br>Menu:<input type=\"text\" class=\"menuName\" name=\"menuName\"><br>Intermission:<input type=\"text\" class=\"intermissionName\" name=\"intermissionName\"></p>",
+		"button1": "Start Map",
+		"button2": "Open Menu",
+		"button3": "Play Intermission",
+		"button4": "Go Back",
+		"cBLink1": "location.href = '?map=' + $('.mapName').val();",
+		"cBLink2": "location.href = '?menu=' + $('.menuName').val();",
+		"cBLink3": "location.href = '?intermission=' + $('.intermissionName').val();",
+		"bLink4": "?"
+	}
+}

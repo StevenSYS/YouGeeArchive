@@ -1,0 +1,174 @@
+@font-face {
+	font-family: fixedsys;
+	font-weight: normal;
+	src: url("Assets/FSEX302.ttf");
+}
+
+body {
+	background-color: #000;
+	color: #fff;
+	font-family: fixedsys;
+	font-size: 16px;
+	margin: 0;
+	/* Credit: Vargr */
+	image-rendering: optimizeSpeed;             /* STOP SMOOTHING, GIVE ME SPEED  */
+	image-rendering: -moz-crisp-edges;          /* Firefox                        */
+	image-rendering: -o-crisp-edges;            /* Opera                          */
+	image-rendering: -webkit-optimize-contrast; /* Chrome (and eventually Safari) */
+	image-rendering: pixelated;                 /* Universal support since 2021   */
+	image-rendering: optimize-contrast;         /* CSS3 Proposed                  */
+	-ms-interpolation-mode: nearest-neighbor;   /* IE8+                           */
+}
+
+/* Menu */
+.button {
+	background-color: #c0c0c0;
+	border: none;
+	box-shadow: 0 1px 0 #fff inset,
+				1px 0 0 #fff inset,
+				-1px 0 0 #808080 inset,
+				0 -1px 0 #808080 inset;
+	color: #000;
+	display: inline-block;
+	font-size: 16px;
+	height: 18px;
+	margin-bottom: 9px;
+	margin-top: 1px;
+	outline: 1px solid #000;
+	padding-bottom: 1px;
+	padding-left: 4px;
+	padding-right: 4px;
+	user-select: none;
+}
+
+.button:hover {
+	background-color: #fff;
+	box-shadow: 0 1px 0 #fff inset,
+				1px 0 0 #fff inset,
+				-1px 0 0 #fff inset,
+				0 -1px 0 #fff inset;
+	color: #000;
+	outline: 1px solid #000;
+}
+
+.button:active {
+	background-color: #3f3f3f;
+	box-shadow: 0 1px 0 #000 inset,
+				1px 0 0 #000 inset,
+				-1px 0 0 #7f7f7f inset,
+				0 -1px 0 #7f7f7f inset;
+	color: #fff;
+	outline: 1px solid #fff;
+}
+
+.button.disabled {
+	background-color: #808080;
+	border: none;
+	box-shadow: 0 1px 0 #c0c0c0 inset,
+				1px 0 0 #c0c0c0 inset,
+				-1px 0 0 #202020 inset,
+				0 -1px 0 #202020 inset;
+	color: #000;
+	display: inline-block;
+	font-size: 16px;
+	height: 18px;
+	margin-bottom: 9px;
+	margin-top: 1px;
+	outline: 1px solid #000;
+	padding-bottom: 1px;
+	padding-left: 4px;
+	padding-right: 4px;
+	user-select: none;
+}
+
+input[type=text] {
+	background-color: #fff;
+	border: none;
+	box-shadow: 0 1px 0 #c0c0c0 inset,
+				1px 0 0 #c0c0c0 inset,
+				-1px 0 0 #808080 inset,
+				0 -1px 0 #808080 inset;
+	color: #000;
+	display: inline-block;
+	font-family: fixedsys;
+	font-size: 16px;
+	height: 18px;
+	margin-bottom: 9px;
+	margin-top: 1px;
+	outline: 1px solid #000;
+	padding-bottom: 1px;
+	padding-left: 4px;
+	padding-right: 4px;
+}
+
+/* Game */
+.player {
+	left: 0px;
+	position: absolute;
+	top: 0px;
+	z-index: 1;
+}
+
+.hitboxPlayer {
+	height: 21px;
+	left: 0px;
+	position: absolute;
+	top: 0px;
+	width: 11px;
+}
+
+.wall {
+	display: block;
+	height: 16px;
+	position: absolute;
+	width: 16px;
+}
+.floor {
+	display: block;
+	height: 16px;
+	position: absolute;
+	width: 16px;
+}
+
+.frame {
+	left: 50%;
+	overflow: hidden;
+	position: absolute;
+	top: 50%;
+	transform: translate(-50%, -50%);
+}
+.window {
+	left: 50%;
+	position: absolute;
+	top: 50%;
+	transform: translate(-50%, -50%);
+}
+
+/* Dash Bar */
+.dashBar {
+	background-image: url("Assets/Images/DashBar.png");
+	display: none;
+	height: 8px;
+	left: 2px;
+	outline: 1px solid #000;
+	position: absolute;
+	top: 230px;
+	width: 0px;
+	z-index: 100;
+}
+
+.dashBar.ultra {
+	background-image: url("Assets/Images/UltraDashBar.png");
+}
+
+.speedBar {
+	background-image: url("Assets/Images/SpeedBar.png");
+	display: none;
+	height: 4px;
+	outline: 1px solid #000;
+	position: absolute;
+	left: 2px;
+	top: 225px;
+	width: 0px;
+	z-index: 100;
+}

@@ -1,0 +1,190 @@
+/*
+	This file is part of (NAME OF THE GAME).
+
+	(NAME OF THE GAME) is free software: you can redistribute it and/or modify
+	it under the terms of the GNU Lesser General Public License as published by
+	the Free Software Foundation, either version 3 of the License, or
+	(at your option) any later version.
+
+	(NAME OF THE GAME) is distributed in the hope that it will be useful,
+	but WITHOUT ANY WARRANTY; without even the implied warranty of
+	MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+	GNU Lesser General Public License for more details.
+
+	You should have received a copy of the GNU Lesser General Public License along with (NAME OF THE GAME).
+	If not, see <https://www.gnu.org/licenses/>.
+*/
+
+/*	Module Info
+	Name		Logic
+	Description	Does the rendering and other logic stuff.
+	Author(s)	Steven M.
+	Version		0.1
+	License		LGPLv3
+*/
+
+/* Booleans */
+downDown = false;
+enableDash = true;
+leftDown = false;
+playerAnim = false;
+rightDown = false;
+upDown = false;
+
+/* Integers */
+dashTimeOut = 0;
+fps = 30;
+playerAnimFrame = 0;
+speed = 2;
+x = 0;
+y = 0;
+
+function startRendering(json) {
+	if (json.enableDash != undefined) {
+		enableDash = json.enableDash;
+	} else {
+		enableDash = true;
+	}
+	if (json.enableUltraDash != undefined) {
+		enableUltraDash = json.enableUltraDash;
+	} else {
+		enableUltraDash = false;
+	}
+
+	$(".frame").append("<div class=\"dashBar\"></div>")
+	$(".frame").append("<div class=\"speedBar\"></div>")
+	$(".map").before("<img src=\"Assets/Images/SG0.png\" class=\"player\" alt=\"player\"></img>");
+	$(".map").before("<div class=\"hitboxPlayer\"></div>");
+
+	x = json.startPos[0];
+	y = json.startPos[1];
+	$(".hitboxPlayer").css("left", x);
+	$(".hitboxPlayer").css("top", y);
+	$(".player").css("left", x);
+	$(".player").css("top", y);
+
+	setInterval(function() {
+		render();
+	}, 1000 / fps)
+
+	setInterval(function() {
+		if (rightDown && leftDown || upDown && downDown) {
+			$(".player").attr("src", "Assets/Images/SG2.png");
+		} else {
+			if (playerAnim == true) {
+				playerAnimFrame += 1;
+				$(".player").attr("src", "Assets/Images/SG" + playerAnimFrame % 2 + ".png");
+			} else {
+				playerAnimFrame == 0;
+				$(".player").attr("src", "Assets/Images/SG0.png");
+	}}}, 3000 / fps)
+
+	function render() {
+		$(document).keydown(function(event) {
+			switch (event.keyCode) {
+				case 16: // Shift (Dash)
+					if (speed <= 2 && dashTimeOut <= 0 && enableDash && (leftDown == true || upDown == true || rightDown == true || downDown == true)) {
+						$(".dashBar").removeClass("ultra");;
+						speed = 10;
+						dashTimeOut = 50;
+					}
+					break;
+				case 17: // Ctrl (Ultra Dash)
+					if (speed <= 2 && dashTimeOut <= 0 && enableUltraDash && (leftDown == true || upDown == true || rightDown == true || downDown == true)) {
+						$(".dashBar").addClass( "ultra" );;
+						speed = 14;
+						dashTimeOut = 65;
+					}
+					break;
+				case 37: // Left
+					leftDown = true;
+					break;
+				case 38: // Up
+					upDown = true;
+					break;
+				case 39: // Right
+					rightDown = true;
+					break;
+				case 40: // Down
+					downDown = true;
+					break;
+		}})
+
+		if (leftDown == true) {
+			$(".player").css("transform", "scaleX(-1)");
+		} else if (rightDown == true) {
+			$(".player").css("transform", "scaleX(1)");
+		}
+
+		$(document).keyup(function(event) {
+			switch (event.keyCode) {
+				case 37: // Left
+					leftDown = false;
+					break;
+				case 38: // Up
+					upDown = false;
+					break;
+				case 39: // Right
+					rightDown = false;
+					break;
+				case 40: // Down
+					downDown = false;
+					break;
+		}})
+
+		/* Dash */
+		if (dashTimeOut > 0) {
+			$(".dashBar").css("width", dashTimeOut);
+			$(".dashBar").css("display", "block");
+			$(".dashBar").css("filter", "hue-rotate(" + dashTimeOut * 2 + "deg)");
+			dashTimeOut--;
+		} else {
+			$(".dashBar").css("display", "none");
+		}
+
+		if (speed > 2) {
+			$(".speedBar").css("width", speed * 2);
+			$(".speedBar").css("display", "block");
+			speed--;
+		} else {
+			speed = 2;
+			$(".speedBar").css("display", "none");
+		}
+
+		if (leftDown == true || upDown == true || rightDown == true || downDown == true) {
+			x += ((rightDown - leftDown) * speed);
+			y += ((downDown - upDown) * speed);
+			$(".hitboxPlayer").css("left", x);
+			$(".hitboxPlayer").css("top", y);
+			var touchingWall = $(".wall").overlaps($(".hitboxPlayer"));
+			var touchingEdge = $(".edge").overlaps($(".hitboxPlayer"));
+
+			if (touchingWall.targets.length > 0 || touchingEdge.targets.length) {
+				x -= (rightDown - leftDown) * speed;
+				y -= (downDown - upDown) * speed;
+				speed = 2;
+				$(".speedBar").css("display", "none");
+				playerAnim = false;
+			} else {
+				playerAnim = true;
+			}
+
+			var touchingExit = $(".exit").overlaps($(".hitboxPlayer"));
+
+			if (touchingExit.targets.length > 0) {
+				if (json.exitIntermission != undefined) {
+						var url = window.location.href.replace(window.location.search, '');
+						window.location.href = url + "?intermission=" + json.exitIntermission;
+					} else if (json.exitMap != undefined) {
+						var url = window.location.href.replace(window.location.search, '');
+						window.location.href = url + "?map=" + json.exitMap;
+				}
+			}
+
+			$(".hitboxPlayer").css("left", x);
+			$(".hitboxPlayer").css("top", y);
+			$(".player").css("left", x);
+			$(".player").css("top", y);
+		} else {
+			playerAnim = false;
+}}}

@@ -1,0 +1,17 @@
+{
+	"title": "Episode Selection",
+	"css": {
+		"backgroundImage": "Textures/DarkGrass.png",
+		"color": "#fff",
+		"textAlign": "center"
+	},
+	"lineset1": {
+		"line1": "Episode Selection",
+		"button1": "Episode 1",
+		"button2": "Episode 2",
+		"button3": "Episode 3",
+		"bLink1": "?map=Test/Test1",
+		"bLink2": "disabled",
+		"bLink3": "disabled"
+	}
+}

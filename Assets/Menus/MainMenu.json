@@ -1,0 +1,21 @@
+{
+	"title": "Main Menu",
+	"css": {
+		"backgroundImage": "Textures/Tile1.png",
+		"color": "#000",
+		"textAlign": "center"
+	},
+	"lineset1": {
+		"line1": "Unnamed Game",
+		"button1": "New Game",
+		"button2": "Load Game",
+		"button3": "Settings",
+		"button4": "Dev Control Panel",
+		"button5": "Credits",
+		"bLink1": "?menu=Episode",
+		"bLink2": "disabled",
+		"bLink3": "disabled",
+		"bLink4": "?menu=Dev",
+		"bLink5": "?menu=Credits"
+	}
+}
