@@ -46,15 +46,16 @@ randomColor = 0;
 function blockBreakInit() {
 	$(".frame").css("cursor", "none");
 	$(".frame").css("user-select", "none");
+	$("title").replaceWith("<title> Block Break - Unnamed Game</title>");
 	if (!$(".crt").length)
 		$(".frame").append("<div class=\"crt\"></div>");
 	$(".frame").before("<div class=\"edge\" style=\"width: 320px; height: 16px; left: 3px; top: -15px; position: absolute;\"></div>");
 	$(".frame").before("<div class=\"edge\" style=\"width: 320px; height: 16px; left: 3px; bottom: -15px; position: absolute;\"></div>");
 	$(".frame").before("<div class=\"edge\" style=\"width: 16px; height: 240px; left: -15px; top: 3px; position: absolute;\"></div>");
 	$(".frame").before("<div class=\"edge\" style=\"width: 16px; height: 240px; right: -15px; top: 3px; position: absolute;\"></div>");
-	$(".frame").before("<div class=\"timer\">Timer: " + timer + "</div>");
-	$(".frame").before("<div class=\"score\">Score: 0</div>");
-	$(".frame").before("<div class=\"highScore\">High Score: " + highScore + "</div>");
+	$(".frame").before("<div class=\"timer\">" + timer + "</div>");
+	$(".frame").before("<div class=\"score\">0</div>");
+	$(".frame").before("<div class=\"highScore\">" + highScore + "</div>");
 	startBlockBreak();
 }
 
@@ -62,7 +63,7 @@ function startBlockBreak() {
 	if (localStorage.getItem("bBHighScore") == undefined)
 		localStorage.setItem("bBHighScore", 0);
 	highScore = localStorage.getItem("bBHighScore");
-	$(".highScore").text("High Score: " + highScore);
+	$(".highScore").text(highScore);
 	if ($(".dot").length) {
 		$(".dot").remove();
 		$(".block").remove();
@@ -75,8 +76,8 @@ function startBlockBreak() {
 			level++;
 			timer += Math.round(level * 50);
 		}
-		$(".timer").text("Timer: " + timer);
-		$(".score").text("Score: " + score);
+		$(".timer").text(timer);
+		$(".score").text(score);
 	}
 
 	$(".frame").append("<div class=\"dot\"></div>");
@@ -94,7 +95,7 @@ function startBlockBreak() {
 	function runLoop() {
 		if (timer > 0 && timerStart) {
 			timer--;
-			$(".timer").text("Timer: " + timer);
+			$(".timer").text(timer);
 		} else if (timer == 0) {
 			if (score > localStorage.getItem("bBHighScore")) {
 				localStorage.setItem("bBHighScore", score);
@@ -142,11 +143,13 @@ function startBlockBreak() {
 		}
 		if (touchingEdge.targets.length || touchingBlock.targets.length) {
 			if (touchingBlock.targets.length) {
+				playSound("Block Break/BlockHit.wav", "0.25");
 				for (i = 0; i < touchingBlock.targets.length; i++)
 					touchingBlock.targets[i].remove();
 					score += i * 10;
-					$(".score").text("Score: " + score);
+					$(".score").text(score);
 			} else {
+				playSound("Block Break/EdgeHit.wav", "0.25");
 				if (dotY >= 233)
 					direction = 2;
 				else if (dotY <= 1)
