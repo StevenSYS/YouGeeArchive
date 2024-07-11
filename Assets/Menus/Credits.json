@@ -1,0 +1,27 @@
+{
+	"title": "Credits",
+	"css": {
+		"backgroundImage": "Textures/DarkRGBLines.png",
+		"color": "#fff",
+		"linkColor": "#f0f",
+		"textAlign": "center",
+		"scrollBarColor": "#800000 #000"
+	},
+	"lineset1": {
+		"line1": "Credits:",
+		"line2": "The jQuery Team - jQuery",
+		"line3": "Yannick Albert - jQuery Overlaps",
+		"line4": "LMMS",
+		"button1": "Go Back",
+		"cLink2": "https://jquery.com",
+		"cLink3": "https://github.com/yckart/jquery.overlaps.js",
+		"cLink4": "https://lmms.io",
+		"bLink1": "?"
+	},
+	"lineset2": {
+		"image": "Images/LGPLv3.png",
+		"html1": "<br>",
+		"line1": "Copyright &#169; StevenSYS 2024",
+		"cLink": "https://www.gnu.org/licenses/lgpl-3.0.en.html"
+	}
+}

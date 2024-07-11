@@ -1,0 +1,11 @@
+{
+	"title": "Test 2",
+	"video": "KB3KEnd1",
+	"music": {
+		"file": "Assets/Music/Boss Fight.mp3",
+		"loop": true,
+		"fileType": "audio/mpeg",
+		"volume": "1"
+	},
+	"endIntermission": "KB3KEnd2"
+}

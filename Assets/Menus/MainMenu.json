@@ -1,0 +1,21 @@
+{
+	"title": "Main Menu",
+	"css": {
+		"backgroundImage": "Textures/Tile1.png",
+		"color": "#000",
+		"textAlign": "center"
+	},
+	"lineset1": {
+		"line1": "Unnamed Game",
+		"button1": "New Game",
+		"button2": "Load Game",
+		"button3": "Settings",
+		"button4": "Block Break",
+		"button5": "Credits",
+		"bLink1": "?menu=Episode",
+		"cBLink2": "loadGame();",
+		"bLink3": "?menu=Dev",
+		"bLink4": "?blockBreak",
+		"bLink5": "?menu=Credits"
+	}
+}

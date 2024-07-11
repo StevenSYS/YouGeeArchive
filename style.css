@@ -1,0 +1,210 @@
+@font-face {
+	font-family: fixedsys;
+	font-weight: 400;
+	src: url(Assets/FSEX302.ttf);
+}
+
+body {
+	background-color: #000;
+	color: #fff;
+	font-family: fixedsys;
+	font-size: 16px;
+	margin: 0;
+	/* Credit: Vargr */
+	image-rendering: optimizeSpeed;             /* STOP SMOOTHING, GIVE ME SPEED  */
+	image-rendering: -moz-crisp-edges;          /* Firefox                        */
+	image-rendering: -o-crisp-edges;            /* Opera                          */
+	image-rendering: -webkit-optimize-contrast; /* Chrome (and eventually Safari) */
+	image-rendering: pixelated;                 /* Universal support since 2021   */
+	image-rendering: optimize-contrast;         /* CSS3 Proposed                  */
+	-ms-interpolation-mode: nearest-neighbor;   /* IE8+                           */
+}
+
+.button {
+	background-color: silver;
+	border: none;
+	box-shadow: 0 1px 0 #fff inset, 1px 0 0 #fff inset, -1px 0 0 gray inset, 0 -1px 0 gray inset;
+	color: #000;
+	display: inline-block;
+	font-size: 16px;
+	height: 18px;
+	margin-bottom: 9px;
+	margin-top: 1px;
+	outline: 1px solid #000;
+	padding-bottom: 1px;
+	padding-left: 4px;
+	padding-right: 4px;
+	user-select: none;
+}
+
+.button:hover {
+	background-color: #fff;
+	box-shadow: 0 1px 0 #fff inset, 1px 0 0 #fff inset, -1px 0 0 #fff inset, 0 -1px 0 #fff inset;
+	color: #000;
+	outline: 1px solid #000;
+}
+
+.button:active {
+	background-color: #3f3f3f;
+	box-shadow: 0 1px 0 #000 inset, 1px 0 0 #000 inset, -1px 0 0 #7f7f7f inset, 0 -1px 0 #7f7f7f inset;
+	color: #fff;
+	outline: 1px solid #fff;
+}
+
+.button.disabled {
+	background-color: gray;
+	border: none;
+	box-shadow: 0 1px 0 silver inset, 1px 0 0 silver inset, -1px 0 0 #202020 inset, 0 -1px 0 #202020 inset;
+	color: #000;
+	display: inline-block;
+	font-size: 16px;
+	height: 18px;
+	margin-bottom: 9px;
+	margin-top: 1px;
+	outline: 1px solid #000;
+	padding-bottom: 1px;
+	padding-left: 4px;
+	padding-right: 4px;
+}
+
+input[type=text] {
+	background-color: #fff;
+	border: none;
+	box-shadow: 0 1px 0 silver inset, 1px 0 0 silver inset, -1px 0 0 gray inset, 0 -1px 0 gray inset;
+	color: #000;
+	display: inline-block;
+	font-family: fixedsys;
+	font-size: 16px;
+	height: 18px;
+	margin-bottom: 9px;
+	margin-top: 1px;
+	outline: 1px solid #000;
+	padding-bottom: 1px;
+	padding-left: 4px;
+	padding-right: 4px;
+}
+
+.player {
+	left: 0;
+	position: absolute;
+	top: 0;
+	z-index: 1;
+}
+
+.wall {
+	display: block;
+	height: 16px;
+	position: absolute;
+	width: 16px;
+}
+
+.floor {
+	display: block;
+	height: 16px;
+	position: absolute;
+	width: 16px;
+}
+
+.frame {
+	height: 240px;
+	left: 50%;
+	overflow: hidden;
+	position: absolute;
+	top: 50%;
+	transform: translate(-50%, -50%);
+	width: 320px;
+}
+
+.window {
+	background-image: url(Assets/Images/Frame.png);
+	height: 246px;
+	left: 50%;
+	overflow: hidden;
+	position: absolute;
+	top: 50%;
+	transform: translate(-50%, -50%);
+	width: 326px;
+}
+
+.dashBar {
+	background-image: url(Assets/Images/DashBar.png);
+	display: none;
+	height: 8px;
+	left: 2px;
+	outline: 1px solid #000;
+	position: absolute;
+	top: 230px;
+	width: 0;
+	z-index: 100;
+}
+
+.dashBar.ultra {
+	background-image: url(Assets/Images/UltraDashBar.png)
+}
+
+.speedBar {
+	background-image: url(Assets/Images/SpeedBar.png);
+	display: none;
+	height: 4px;
+	outline: 1px solid #000;
+	position: absolute;
+	left: 2px;
+	top: 225px;
+	width: 0;
+	z-index: 100;
+}
+
+.crt {
+	background-image: url(Assets/Images/CRT.png);
+	height: 240px;
+	position: absolute;
+	width: 320px;
+	z-index: 100;
+}
+
+.bar {
+	width: 64px;
+	height: 8px;
+	position: absolute;
+	background-color: #fff;
+	left: 128px;
+	top: 222px;
+}
+
+.block {
+	position: absolute;
+}
+
+.dot {
+	background-color: #fff;
+	width: 8px;
+	height: 8px;
+	position: absolute;
+}
+
+.timer {
+	cursor: none;
+	user-select: none;
+	bottom: 8px;
+	left: 8px;
+	z-index: 100;
+	position: absolute;
+}
+
+.score {
+	cursor: none;
+	user-select: none;
+	bottom: 8px;
+	right: 8px;
+	z-index: 100;
+	position: absolute;
+}
+
+.highScore {
+	cursor: none;
+	user-select: none;
+	bottom: 24px;
+	right: 8px;
+	z-index: 100;
+	position: absolute;
+}

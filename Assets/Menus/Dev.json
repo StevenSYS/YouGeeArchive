@@ -1,0 +1,29 @@
+{
+	"title": "Dev Control Panel",
+	"css": {
+		"backgroundImage": "Images/Binary.png",
+		"color": "#0f0",
+		"textAlign": "center",
+		"scrollBarColor": "#008000 #004000"
+	},
+	"music": {
+		"file": "Assets/Music/Control Panel.mp3",
+		"loop": true,
+		"fileType": "audio/mpeg",
+		"volume": 1
+	},
+	"lineset1": {
+		"html1": "<i>Welcome to the dev control panel!</i>",
+		"html2": "<p>Map:<input type=\"text\" class=\"map\" name=\"map\" style=\"width: 165px;\"><br>Menu:<input type=\"text\" class=\"menu\" name=\"menu\" style=\"width: 165px;\"><br>Intermission:<input type=\"text\" class=\"intermission\" name=\"intermission\" style=\"width: 165px;\"><br>Secret:<input type=\"text\" class=\"secret\" name=\"secret\" style=\"width: 165px;\"></p>",
+		"button1": "Start Map...",
+		"button2": "Open Menu...",
+		"button3": "Play Intermission...",
+		"button4": "Load Secret...",
+		"button5": "Go Back",
+		"cBLink1": "location.href = '?startMap=' + $('.map').val();",
+		"cBLink2": "location.href = '?menu=' + $('.menu').val();",
+		"cBLink3": "location.href = '?startIntermission=' + $('.intermission').val();",
+		"cBLink4": "location.href = '?secret=' + $('.secret').val();",
+		"bLink5": "?"
+	}
+}
