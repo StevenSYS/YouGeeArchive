@@ -16,7 +16,7 @@
 */
 
 /*	Module Info
-	Name		Intermission Loader
+	Name		Intermission Player
 	Description	Play a intermission video using a JSON file.
 	Author(s)	Steven M.
 	Version		0.1
@@ -26,13 +26,25 @@
 function intermissionInit(json) {
 	$(".frame").css("cursor", "none");
 	$(".frame").css("user-select", "none");
-	$(".frame").append("<div class=\"intermission\" style=\"width: 320px; height: 240px;\"></div>");
 	playIntermission(json);
 }
 
 function playIntermission(json) {
+	if (!$(".intermission").length)
+		$(".frame").append("<div class=\"intermission\" style=\"width: 320px; height: 240px;\"></div>");
 	if ($("video").length)
 		$("video").remove();
+	if ($(".player").length) {
+		clearInterval(runInterval);
+		clearInterval(walkInterval);
+		$(".player").remove();
+		$(".dashBar").remove();
+		$(".speedBar").remove();
+		wallCount = 0;
+		$(".map").remove();
+		$(".edge").remove();
+	}
+
 	$(".intermission").append("<video width=\"320px\" height=\"240px\" autoplay=\"on\"><source src=\"Assets/Intermissions/Videos/" + json.video + ".mp4\" type=\"video/mp4\"></source></video>");
 	$("title").replaceWith("<title>" + json.title + " - Unnamed Game</title>");
 	playMusic(json);

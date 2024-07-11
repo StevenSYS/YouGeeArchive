@@ -18,13 +18,14 @@
 const URLParams = new URLSearchParams(window.location.search);
 var loadedMap;
 
-$("body").append("<script src=\"Modules/intermission.js\"></script>");
+$("body").append("<script src=\"Modules/intermissionPlayer.js\"></script>");
 $("body").append("<script src=\"Modules/gameLoop.js\"></script>");
 $("body").append("<script src=\"Modules/mapLoader.js\"></script>");
 $("body").append("<script src=\"Modules/menu.js\"></script>");
 $("body").append("<script src=\"Modules/blockBreak.js\"></script>");
 $("body").append("<script src=\"Modules/saveAndLoad.js\"></script>");
 $("body").append("<script src=\"Modules/soundAndMusic.js\"></script>");
+$("body").append("<script src=\"Modules/transScreen.js\"></script>");
 $("body").append("<script src=\"Modules/secret.js\"></script>");
 
 $(document).ready(function() {

@@ -1,5 +1,10 @@
 {
 	"title": "The End of Episode 1",
 	"video": "EndE1",
+	"music": {
+		"file": "Assets/Music/Boss Fight.mp3",
+		"loop": true,
+		"volume": "1"
+	},
 	"endMenu": "MainMenu"
 }

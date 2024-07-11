@@ -1,10 +1,9 @@
 {
-	"title": "Test 3",
+	"title": "Episode 1 Ending",
 	"video": "KB3KEnd2",
 	"music": {
 		"file": "Assets/Music/Boss Fight.mp3",
 		"loop": true,
-		"fileType": "audio/mpeg",
 		"volume": "1"
 	},
 	"endIntermission": "EndE1"

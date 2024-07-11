@@ -100,8 +100,8 @@ function startGameLoop(json) {
 				$(".player").attr("src", "Assets/Images/SG0.png");
 	}}}, 3000 / fps)
 
-	function gameLoop() {
-		$(document).keydown(function(event) {
+	$(document).keydown(function(event) {
+		if ($("video").length <= 0) {
 			switch (event.keyCode) {
 				case 13: // Enter (Exit)
 					if (!exitDown)
@@ -137,9 +137,8 @@ function startGameLoop(json) {
 					downDown = true;
 					break;
 				case 76: // L (Load)
-					if (loadDown == false) {
+					if (loadDown == false)
 						loadGame();
-					}
 					loadDown = true;
 					break;
 				case 83: // S (Save)
@@ -147,31 +146,33 @@ function startGameLoop(json) {
 						saveGame(URLParams.get("map"));
 					saveDown = true;
 					break;
-		}})
+	}}})
+		
+	$(document).keyup(function(event) {
+		switch (event.keyCode) {
+			case 37: // Left
+				leftDown = false;
+			break;
+			case 38: // Up
+				upDown = false;
+				break;
+			case 39: // Right
+				rightDown = false;
+				break;
+			case 40: // Down
+				downDown = false;
+				break;
+			case 83: // S (Save)
+				saveDown = false;
+				break;
+	}})
 
+	function gameLoop() {
 		if (leftDown == true)
 			$(".player").css("transform", "scaleX(-1)");
 		else if (rightDown == true)
 			$(".player").css("transform", "scaleX(1)");
 
-		$(document).keyup(function(event) {
-			switch (event.keyCode) {
-				case 37: // Left
-					leftDown = false;
-					break;
-				case 38: // Up
-					upDown = false;
-					break;
-				case 39: // Right
-					rightDown = false;
-					break;
-				case 40: // Down
-					downDown = false;
-					break;
-				case 83: // S (Save)
-					saveDown = false;
-					break;
-		}})
 
 		if (dashTimeOut > 0) {
 			$(".dashBar").css("width", dashTimeOut);
@@ -212,9 +213,9 @@ function startGameLoop(json) {
 			
 			if (touchingExit.targets.length) {
 				if (json.exitIntermission != undefined) {
-						var url = window.location.href.replace(window.location.search, "");
-						window.location.href = url + "?startIntermission=" + json.exitIntermission;
-					} else if (json.exitMap != undefined) {
+						$.getJSON("Assets/Intermissions/" + json.exitIntermission + ".json", function(intermissionJSON) {
+							playIntermission(intermissionJSON);
+					})} else if (json.exitMap != undefined) {
 						loadedMap = json.exitMap;
 						$.getJSON("Assets/Maps/" + json.exitMap + ".json", function(json) {
 							loadMap(json);
