@@ -1,7 +1,7 @@
 {
 	"title": "Credits",
 	"css": {
-		"backgroundImage": "Textures/DarkRGBLines.png",
+		"backgroundImage": "Assets/Textures/DarkRGBLines.png",
 		"color": "#fff",
 		"linkColor": "#f0f",
 		"textAlign": "center",
@@ -19,7 +19,7 @@
 		"bLink1": "?"
 	},
 	"lineset2": {
-		"image": "Images/LGPLv3.png",
+		"image": "Assets/Images/LGPLv3.png",
 		"html1": "<br>",
 		"line1": "Copyright &#169; StevenSYS 2024",
 		"cLink": "https://www.gnu.org/licenses/lgpl-3.0.en.html"

@@ -35,9 +35,9 @@ function loadMenu(json) {
 
 		if (lineset.image != undefined) {
 			if (lineset.cLink != undefined)
-				$(".linesets").append("<a href=\"" + lineset.cLink + "\"><img src=\"Assets/" + lineset.image + "\"></img></a>");
+				$(".linesets").append("<a href=\"" + lineset.cLink + "\"><img src=\"" + lineset.image + "\"></img></a>");
 			else
-				$(".linesets").append("<img src=\"Assets/" + lineset.image + "\"></img><br>");
+				$(".linesets").append("<img src=\"" + lineset.image + "\"></img><br>");
 		}
 
 		for (var j = 1; eval("lineset.line" + j + " != undefined"); j++) {
@@ -73,7 +73,7 @@ function loadMenu(json) {
 		$(".frame").css("text-align", json.css.textAlign);
 		$(".frame").css("line-height", json.css.lineHeight);
 		$(".frame").css("background-color", json.css.backgroundColor);
-		$(".frame").css("background-image", "url(\"Assets/" + json.css.backgroundImage + "\")");
+		$(".frame").css("background-image", "url(\"" + json.css.backgroundImage + "\")");
 		$(".frame").css("overflow", json.css.overflow);
 		$(".frame").css("overflow-x", json.css.overflowX);
 		$(".frame").css("overflow-y", json.css.overflowY);

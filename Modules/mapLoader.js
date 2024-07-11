@@ -59,30 +59,28 @@ function loadMap(json) {
 					$(".wall" + wallCount).removeClass("wall");
 				}
 
-				if (json.textures[eval("json.line" + i + "[" + j + "]") - 1].indexOf("<") != -1) {
+				if (json.textures[eval("json.line" + i + "[" + j + "]") - 1].indexOf("<") != -1)
 					$(".wall" + wallCount).addClass("exit");
-				}
 
-				if (json.textures[eval("json.line" + i + "[" + j + "]") - 1].indexOf("^") != -1) {
+				if (json.textures[eval("json.line" + i + "[" + j + "]") - 1].indexOf("^") != -1)
 					$(".wall" + wallCount).css("z-index", "5");
-	}}}}
+	}}}
 
 	$(".frame").css("background-image", "url(\"" + json.background + "\")");
 	
 	for (l = 1; eval("json.overlay" + l + " != undefined"); l++) {
-		$(".map").append("<div class=\"wall oWall" + l + "\" style=\"background-image: url('" + json.textures[eval("json.overlay" + l + "[2]") - 1].replace(">", "").replace("<", "").replace("^", "") + "');\"></div>");
-		$(".oWall" + l).css("left", eval("json.overlay" + l + "[0]") * 16 - 16);
-		$(".oWall" + l).css("top", eval("json.overlay" + l + "[1]") * 16 - 16);
-		if (json.textures[eval("json.overlay" + l + "[2]") - 1].indexOf(">") != -1) {
-			$(".oWall" + l).addClass("floor");
-			$(".oWall" + l).removeClass("wall");
-		}
-		if (json.textures[eval("json.overlay" + l + "[2]") - 1].indexOf("<") != -1) {
-			$(".oWall" + l).addClass("exit");
-		}
-		if (json.textures[eval("json.overlay" + l + "[2]") - 1].indexOf("^") != -1) {
-			$(".oWall" + l).css("z-index", "10");
-		}
-	}
+		if (eval("json.overlay" + l + "[0] != 0")) {
+			$(".map").append("<div class=\"wall oWall" + l + "\" style=\"background-image: url('" + json.textures[eval("json.overlay" + l + "[2]") - 1].replace(">", "").replace("<", "").replace("^", "") + "');\"></div>");
+			$(".oWall" + l).css("left", eval("json.overlay" + l + "[0]") * 16 - 16);
+			$(".oWall" + l).css("top", eval("json.overlay" + l + "[1]") * 16 - 16);
+			if (json.textures[eval("json.overlay" + l + "[2]") - 1].indexOf(">") != -1) {
+				$(".oWall" + l).addClass("floor");
+				$(".oWall" + l).removeClass("wall");
+			}
+			if (json.textures[eval("json.overlay" + l + "[2]") - 1].indexOf("<") != -1)
+				$(".oWall" + l).addClass("exit");
+			if (json.textures[eval("json.overlay" + l + "[2]") - 1].indexOf("^") != -1)
+				$(".oWall" + l).css("z-index", "10");
+	}}
 	startGameLoop(json);
 }

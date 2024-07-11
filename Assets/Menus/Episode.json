@@ -1,7 +1,7 @@
 {
 	"title": "Episode Selection",
 	"css": {
-		"backgroundImage": "Textures/DarkGrass.png",
+		"backgroundImage": "Assets/Textures/DarkGrass.png",
 		"color": "#fff",
 		"textAlign": "center"
 	},
@@ -10,12 +10,12 @@
 		"button1": "Episode 1",
 		"button2": "Episode 2",
 		"button3": "Episode 3",
-		"button4": "Prison",
+		"button4": "Test Levels",
 		"button5": "Go Back",
 		"bLink1": "disabled",
 		"bLink2": "disabled",
 		"bLink3": "disabled",
-		"bLink4": "?startMap=Test/Prison/Prison1",
+		"bLink4": "?menu=TestLevels",
 		"bLink5": "?"
 	}
 }

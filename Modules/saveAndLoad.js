@@ -39,5 +39,6 @@ function saveGame(map) {
 function loadGame() {
 	if (localStorage.getItem("saveExists"))
 		window.location.href = "?startMap=" + localStorage.getItem("loadedMap") + "&load";
-	/* Show message on screen that says: "Save game doesn't exist." */
+	else 
+		console.log("Todo: Show a message on screen that says: \"Save game doesn't exist.\"");
 }
