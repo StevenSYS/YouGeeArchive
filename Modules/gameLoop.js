@@ -124,6 +124,13 @@ function startGameLoop(json) {
 						dashTimeOut = 65;
 					}
 					break;
+				case 32: // Space (Use)
+					var touchingButton = $(".oButton").overlaps($(".player"));
+					if (touchingButton.targets.length) {
+						$.getJSON("Assets/Maps/" + json.overlay1[3] + ".json", function(mapJSON) {
+							loadMap(mapJSON);
+					})}
+					break;
 				case 37: // Left
 					leftDown = true;
 					break;
@@ -217,8 +224,8 @@ function startGameLoop(json) {
 							playIntermission(intermissionJSON);
 					})} else if (json.exitMap != undefined) {
 						loadedMap = json.exitMap;
-						$.getJSON("Assets/Maps/" + json.exitMap + ".json", function(json) {
-							loadMap(json);
+						$.getJSON("Assets/Maps/" + json.exitMap + ".json", function(mapJSON) {
+							loadMap(mapJSON);
 			})}}
 
 			$(".player").css("left", x);

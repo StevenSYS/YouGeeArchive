@@ -58,10 +58,8 @@ function loadMap(json) {
 					$(".wall" + wallCount).addClass("floor");
 					$(".wall" + wallCount).removeClass("wall");
 				}
-
 				if (json.textures[eval("json.line" + i + "[" + j + "]") - 1].indexOf("<") != -1)
 					$(".wall" + wallCount).addClass("exit");
-
 				if (json.textures[eval("json.line" + i + "[" + j + "]") - 1].indexOf("^") != -1)
 					$(".wall" + wallCount).css("z-index", "5");
 	}}}
@@ -81,6 +79,9 @@ function loadMap(json) {
 				$(".oWall" + l).addClass("exit");
 			if (json.textures[eval("json.overlay" + l + "[2]") - 1].indexOf("^") != -1)
 				$(".oWall" + l).css("z-index", "10");
-	}}
+			if (eval("json.overlay" + l + "[4]") == true) {
+				$(".oWall" + l).removeClass("exit");
+				$(".oWall" + l).addClass("oButton");
+	}}}
 	startGameLoop(json);
 }

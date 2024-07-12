@@ -1,0 +1,17 @@
+{
+	"title": "Episode Selection",
+	"css": {
+		"backgroundImage": "Assets/Textures/DarkWood.png",
+		"color": "#fff",
+		"textAlign": "center"
+	},
+	"lineset1": {
+		"line1": "Do you want to see the story?",
+		"button1": "Yes",
+		"button2": "No",
+		"button3": "Go Back",
+		"bLink1": "disabled",
+		"bLink2": "?startMap=Episode1/Entering",
+		"bLink3": "?menu=Episode"
+	}
+}

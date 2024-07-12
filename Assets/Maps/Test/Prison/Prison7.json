@@ -1,7 +1,7 @@
 {
 	"name": "It was \"all\" a dream",
 	"background": "Assets/Textures/Tile1.png",
-	"textures": ["Assets/Textures/ClosedDoor.png", "Assets/Textures/Tile3.png", ">Assets/Textures/Bed3.png", ">Assets/Textures/Bed4.png", "Assets/Textures/StairsUp.png", "Assets/Textures/Black.png", "^>Assets/Textures/ExitSign.png"],
+	"textures": ["Assets/Textures/Doors/ClosedDoorUD.png", "Assets/Textures/Tile3.png", ">Assets/Textures/Bed3.png", ">Assets/Textures/Bed4.png", "Assets/Textures/StairsUp.png", "Assets/Textures/Black.png", "^>Assets/Textures/ExitSign.png"],
 	"startPos": [130, 65],
 	"exitMap": "",
 	"line1": ["2","2","2","2","2","2","2","2","2","2","2","2","2","2","2","2","2","2","2","2"],

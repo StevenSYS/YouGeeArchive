@@ -12,7 +12,7 @@
 		"button3": "Episode 3",
 		"button4": "Test Levels",
 		"button5": "Go Back",
-		"bLink1": "disabled",
+		"bLink1": "?menu=Episode1",
 		"bLink2": "disabled",
 		"bLink3": "disabled",
 		"bLink4": "?menu=TestLevels",
