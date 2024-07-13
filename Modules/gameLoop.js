@@ -44,7 +44,7 @@ speed = 2;
 x = 0;
 y = 0;
 
-function startGameLoop(json) {
+function startGameLoop(json,startX,startY) {
 	if ($(".player").length) {
 		loadedSave = true;
 		clearInterval(runInterval);
@@ -79,9 +79,19 @@ function startGameLoop(json) {
 			$(".dashBar").addClass("ultra");
 		}
 	} else {
-		x = json.startPos[0];
-		y = json.startPos[1];
-	}
+		if (startX == undefined && startY == undefined) {
+			x = json.startPos[0];
+			y = json.startPos[1];
+		} else {	
+			if (startX.indexOf("+") != -1)
+				x += parseInt(startX.replace("+", ""));
+			else
+				x = parseInt(startX);
+			if (startY.indexOf("+") != -1)
+				y += parseInt(startY.replace("+", ""));
+			else
+				y = parseInt(startY);
+	}}
 
 	$(".player").css("left", x);
 	$(".player").css("top", y);
@@ -127,9 +137,11 @@ function startGameLoop(json) {
 				case 32: // Space (Use)
 					var touchingButton = $(".oButton").overlaps($(".player"));
 					if (touchingButton.targets.length) {
-						$.getJSON("Assets/Maps/" + json.overlay1[3] + ".json", function(mapJSON) {
-							loadMap(mapJSON);
-					})}
+						for (i = 0; i < touchingButton.targets.length; i++) {
+							overlayNumber = eval("json.overlay" + touchingButton.targets[i].className.split(" ")[0].replace("oWall", ""));
+							$.getJSON("Assets/Maps/" + overlayNumber[3] + ".json", function(mapJSON) {
+								loadMap(mapJSON,overlayNumber[5],overlayNumber[6]);
+					})}}
 					break;
 				case 37: // Left
 					leftDown = true;
@@ -217,8 +229,15 @@ function startGameLoop(json) {
 				playerAnim = true;
 
 			var touchingExit = $(".exit").overlaps($(".player"));
+			var touchingOverlayExit = $(".overlay.exit").overlaps($(".player"));
 			
-			if (touchingExit.targets.length) {
+			if (touchingOverlayExit.targets.length) {	
+				for (i = 0; i < touchingOverlayExit.targets.length; i++) {
+					overlayNumber = eval("json.overlay" + touchingOverlayExit.targets[i].className.split(" ")[0].replace("oWall", ""));
+					if (!overlayNumber[4]) {
+						$.getJSON("Assets/Maps/" + overlayNumber[3] + ".json", function(mapJSON) {
+							loadMap(mapJSON,overlayNumber[5],overlayNumber[6]);
+			})}}} else if (touchingExit.targets.length) {
 				if (json.exitIntermission != undefined) {
 						$.getJSON("Assets/Intermissions/" + json.exitIntermission + ".json", function(intermissionJSON) {
 							playIntermission(intermissionJSON);

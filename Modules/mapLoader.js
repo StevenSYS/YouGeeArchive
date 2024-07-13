@@ -36,7 +36,7 @@ function mapInit(json) {
 	loadMap(json);
 }
 
-function loadMap(json) {
+function loadMap(json,startX,startY) {
 	if ($(".map").length) {
 		wallCount = 0;
 		$(".map").remove();
@@ -68,7 +68,7 @@ function loadMap(json) {
 	
 	for (l = 1; eval("json.overlay" + l + " != undefined"); l++) {
 		if (eval("json.overlay" + l + "[0] != 0")) {
-			$(".map").append("<div class=\"wall oWall" + l + "\" style=\"background-image: url('" + json.textures[eval("json.overlay" + l + "[2]") - 1].replace(">", "").replace("<", "").replace("^", "") + "');\"></div>");
+			$(".map").append("<div class=\"oWall" + l + " overlay wall\" style=\"background-image: url('" + json.textures[eval("json.overlay" + l + "[2]") - 1].replace(">", "").replace("<", "").replace("^", "") + "');\"></div>");
 			$(".oWall" + l).css("left", eval("json.overlay" + l + "[0]") * 16 - 16);
 			$(".oWall" + l).css("top", eval("json.overlay" + l + "[1]") * 16 - 16);
 			if (json.textures[eval("json.overlay" + l + "[2]") - 1].indexOf(">") != -1) {
@@ -83,5 +83,5 @@ function loadMap(json) {
 				$(".oWall" + l).removeClass("exit");
 				$(".oWall" + l).addClass("oButton");
 	}}}
-	startGameLoop(json);
+	startGameLoop(json,startX,startY);
 }
