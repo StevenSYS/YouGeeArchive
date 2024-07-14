@@ -1,7 +1,7 @@
 {
 	"title": "Test Level Selection",
 	"css": {
-		"backgroundImage": "Assets/Textures/DarkCMYLines.png",
+		"backgroundImage": "Assets/Images/Backgrounds/DarkCMYLines.png",
 		"color": "#fff",
 		"textAlign": "center"
 	},
@@ -9,12 +9,12 @@
 		"line1": "Test Level Selection",
 		"button1": "Old Test 1",
 		"button2": "Old Test 2",
-		"button3": "Blank/Template",
+		"button3": "Template",
 		"button4": "Prison",
 		"button5": "Go Back",
 		"bLink1": "?startMap=Test/Old/Test",
 		"bLink2": "?startMap=Test/Old/Test2",
-		"bLink3": "?startMap=Blank",
+		"bLink3": "?startMap=Template",
 		"bLink4": "?startMap=Test/Prison/Prison1",
 		"bLink5": "?menu=Episode"
 	}

@@ -70,11 +70,12 @@ function startGameLoop(json,startX,startY) {
 	$(".map").before("<img src=\"Assets/Images/SG0.png\" class=\"player\" alt=\"player\"></img>");
 
 	if (URLParams.has("load") && loadedSave == false) {
-		x = parseInt(localStorage.getItem("x"));
-		y = parseInt(localStorage.getItem("y"));
-		dashTimeOut = localStorage.getItem("dashTimeOut");
-		speed = localStorage.getItem("speed");
-		ultra = localStorage.getItem("ultra");
+		load = eval("\"save" + URLParams.get("load") + "\"")
+		x = parseInt(localStorage.getItem(load).split(",")[0]);
+		y = parseInt(localStorage.getItem(load).split(",")[1]);
+		dashTimeOut = localStorage.getItem(load).split(",")[3];
+		speed = localStorage.getItem(load).split(",")[4];
+		ultra = localStorage.getItem(load).split(",")[5];
 		if (ultra == "true") {
 			$(".dashBar").addClass("ultra");
 		}
@@ -135,16 +136,21 @@ function startGameLoop(json,startX,startY) {
 					}
 					break;
 				case 32: // Space (Use)
-					if (overlayNumber[3]) {
-						if (overlayNumber[4] == "intermission") {
-							$.getJSON("Assets/Intermissions/" + overlayNumber[5] + ".json", function(intermissionJSON) {
-								playIntermission(intermissionJSON);
-						})} else if (overlayNumber[4] == "menu") {
-							location.href = "?menu=" + overlayNumber[5]; 
-						} else {
-							$.getJSON("Assets/Maps/" + overlayNumber[5] + ".json", function(mapJSON) {
-								loadMap(mapJSON,overlayNumber[6],overlayNumber[7]);
-					})}}
+					var touchingOverlayExit = $(".overlay.exit").overlaps($(".player"));
+					if (touchingOverlayExit.targets.length) {	
+						for (i = 0; i < touchingOverlayExit.targets.length; i++) {
+							overlayNumber = eval("json.overlay" + touchingOverlayExit.targets[i].className.split(" ")[0].replace("oWall", ""));
+							if (overlayNumber[3]) {
+								if (overlayNumber[4] == "intermission") {
+									$.getJSON("Assets/Intermissions/" + overlayNumber[5] + ".json", function(jsonInter) {
+										playIntermission(jsonInter);
+								})} else if (overlayNumber[4] == "menu") {
+									location.href = "?menu=" + overlayNumber[5]; 
+								} else {
+									loadedMap = overlayNumber[5];
+									$.getJSON("Assets/Maps/" + overlayNumber[5] + ".json", function(jsonMap) {
+											loadMap(jsonMap,overlayNumber[6],overlayNumber[7]);
+					})}}}}
 					break;
 				case 37: // Left
 					leftDown = true;
@@ -160,12 +166,12 @@ function startGameLoop(json,startX,startY) {
 					break;
 				case 76: // L (Load)
 					if (loadDown == false)
-						loadGame();
+						loadGame(1);
 					loadDown = true;
 					break;
 				case 83: // S (Save)
 					if (saveDown == false)
-						saveGame(URLParams.get("map"));
+						saveGame(loadedMap, 1);
 					saveDown = true;
 					break;
 	}}})
@@ -174,7 +180,7 @@ function startGameLoop(json,startX,startY) {
 		switch (event.keyCode) {
 			case 37: // Left
 				leftDown = false;
-			break;
+				break;
 			case 38: // Up
 				upDown = false;
 				break;
@@ -183,6 +189,9 @@ function startGameLoop(json,startX,startY) {
 				break;
 			case 40: // Down
 				downDown = false;
+				break;
+			case 76: // L (Load)
+				loadDown = false;
 				break;
 			case 83: // S (Save)
 				saveDown = false;
@@ -239,23 +248,24 @@ function startGameLoop(json,startX,startY) {
 					overlayNumber = eval("json.overlay" + touchingOverlayExit.targets[i].className.split(" ")[0].replace("oWall", ""));
 					if (!overlayNumber[3]) {
 						if (overlayNumber[4] == "intermission") {
-							$.getJSON("Assets/Intermissions/" + overlayNumber[5] + ".json", function(intermissionJSON) {
-								playIntermission(intermissionJSON);
+							$.getJSON("Assets/Intermissions/" + overlayNumber[5] + ".json", function(jsonInter) {
+								playIntermission(jsonInter);
 						})} else if (overlayNumber[4] == "menu") {
 							location.href = "?menu=" + overlayNumber[5]; 
 						} else {
-							$.getJSON("Assets/Maps/" + overlayNumber[5] + ".json", function(mapJSON) {
-								loadMap(mapJSON,overlayNumber[6],overlayNumber[7]);
+							loadedMap = overlayNumber[5];
+							$.getJSON("Assets/Maps/" + overlayNumber[5] + ".json", function(jsonMap) {
+								loadMap(jsonMap,overlayNumber[6],overlayNumber[7]);
 			})}}}} else if (touchingExit.targets.length) {
 				if (json.exitMenu != undefined) {
 					location.href = "?menu=" + json.exitMenu;
 				} else if (json.exitIntermission != undefined) {
-						$.getJSON("Assets/Intermissions/" + json.exitIntermission + ".json", function(intermissionJSON) {
-							playIntermission(intermissionJSON);
+						$.getJSON("Assets/Intermissions/" + json.exitIntermission + ".json", function(jsonInter) {
+							playIntermission(jsonInter);
 					})} else if (json.exitMap != undefined) {
 						loadedMap = json.exitMap;
-						$.getJSON("Assets/Maps/" + json.exitMap + ".json", function(mapJSON) {
-							loadMap(mapJSON);
+						$.getJSON("Assets/Maps/" + json.exitMap + ".json", function(jsonMap) {
+							loadMap(jsonMap);
 			})}}
 
 			$(".player").css("left", x);

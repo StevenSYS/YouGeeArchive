@@ -30,15 +30,18 @@ saveList = [ "x",
 	     "speed",
 	     "ultra"];
 
-function saveGame(map) { 
+function saveGame(map, saveNumber) {
+	save = eval("\"save" + saveNumber + "\"");
+	saveVariables = [];
 	for (i = 0; i < saveList.length; i++)
-		localStorage.setItem(saveList[i], eval(saveList[i]));
-	localStorage.setItem("saveExists", true);
+		saveVariables.push(eval(saveList[i]));
+	localStorage.setItem(save, saveVariables);
 }
 
-function loadGame() {
-	if (localStorage.getItem("saveExists"))
-		window.location.href = "?startMap=" + localStorage.getItem("loadedMap") + "&load";
+function loadGame(loadNumber) {
+	load = eval("\"save" + loadNumber + "\"");
+	if (localStorage.getItem(load) != null)
+		window.location.href = "?startMap=" + localStorage.getItem(load).split(",")[2] + "&load=" + loadNumber;
 	else 
-		console.log("Todo: Show a message on screen that says: \"Save game doesn't exist.\"");
+		textPopup("Save Game " + loadNumber + " doesn't exist.", "#f00", 1);
 }

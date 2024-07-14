@@ -16,7 +16,7 @@
 */     
      
 /*	Module Info
-	Name		Menu Loader (Experimental)
+	Name		Menu Loader
 	Description	Loads menus from a JSON file.
 	Author(s)	Steven M.
 	Version		0.1

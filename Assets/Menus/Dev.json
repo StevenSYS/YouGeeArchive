@@ -1,7 +1,7 @@
 {
 	"title": "Dev Control Panel",
 	"css": {
-		"backgroundImage": "Assets/Images/Binary.png",
+		"backgroundImage": "Assets/Images/Backgrounds/Binary.png",
 		"color": "#fff",
 		"textAlign": "center",
 		"scrollBarColor": "#008000 #004000"

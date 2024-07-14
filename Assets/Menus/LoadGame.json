@@ -1,0 +1,23 @@
+{
+	"title": "Main Menu",
+	"css": {
+		"backgroundImage": "Assets/Images/Backgrounds/FloppyDisk.png",
+		"color": "#fff",
+		"textAlign": "center"
+	},
+	"lineset1": {
+		"line1": "Load Game",
+		"button1": "Save 1",
+		"button2": "Save 2",
+		"button3": "Save 3",
+		"button4": "Save 4",
+		"button5": "Save 5",
+		"button6": "Go Back",
+		"cBLink1": "loadGame(1);",
+		"cBLink2": "loadGame(2);",
+		"cBLink3": "loadGame(3);",
+		"cBLink4": "loadGame(4);",
+		"cBLink5": "loadGame(5);",
+		"bLink6": "?"
+	}
+}

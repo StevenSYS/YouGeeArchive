@@ -13,7 +13,7 @@
 		"button4": "Block Break",
 		"button5": "Credits",
 		"bLink1": "?menu=Episode",
-		"cBLink2": "loadGame();",
+		"bLink2": "?menu=LoadGame",
 		"bLink3": "?menu=Dev",
 		"bLink4": "?blockBreak",
 		"bLink5": "?menu=Credits"

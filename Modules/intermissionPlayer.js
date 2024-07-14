@@ -54,11 +54,14 @@ function playIntermission(json) {
 		if (json.endMenu != undefined) {
 			window.location.href = url + "?menu=" + json.endMenu;
 		} else if (json.endIntermission != undefined) {
-			$.getJSON("Assets/Intermissions/" + json.endIntermission + ".json", function(json) {
+			$.getJSON("Assets/Intermissions/" + json.endIntermission + ".json", function(jsonInter) {
 				playIntermission(json);
 		})} else if (json.endMap != undefined) {
 			$(".intermission").remove();
 			$.getJSON("Assets/Maps/" + json.endMap + ".json", function(jsonMap) {
 				loadedMap = json.endMap;
-				mapInit(jsonMap);
+				if ($("edge").length)
+					loadMap(jsonMap);
+				else
+					mapInit(jsonMap);
 })}})}
