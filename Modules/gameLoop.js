@@ -135,12 +135,15 @@ function startGameLoop(json,startX,startY) {
 					}
 					break;
 				case 32: // Space (Use)
-					var touchingButton = $(".oButton").overlaps($(".player"));
-					if (touchingButton.targets.length) {
-						for (i = 0; i < touchingButton.targets.length; i++) {
-							overlayNumber = eval("json.overlay" + touchingButton.targets[i].className.split(" ")[0].replace("oWall", ""));
-							$.getJSON("Assets/Maps/" + overlayNumber[3] + ".json", function(mapJSON) {
-								loadMap(mapJSON,overlayNumber[5],overlayNumber[6]);
+					if (overlayNumber[3]) {
+						if (overlayNumber[4] == "intermission") {
+							$.getJSON("Assets/Intermissions/" + overlayNumber[5] + ".json", function(intermissionJSON) {
+								playIntermission(intermissionJSON);
+						})} else if (overlayNumber[4] == "menu") {
+							location.href = "?menu=" + overlayNumber[5]; 
+						} else {
+							$.getJSON("Assets/Maps/" + overlayNumber[5] + ".json", function(mapJSON) {
+								loadMap(mapJSON,overlayNumber[6],overlayNumber[7]);
 					})}}
 					break;
 				case 37: // Left
@@ -234,11 +237,19 @@ function startGameLoop(json,startX,startY) {
 			if (touchingOverlayExit.targets.length) {	
 				for (i = 0; i < touchingOverlayExit.targets.length; i++) {
 					overlayNumber = eval("json.overlay" + touchingOverlayExit.targets[i].className.split(" ")[0].replace("oWall", ""));
-					if (!overlayNumber[4]) {
-						$.getJSON("Assets/Maps/" + overlayNumber[3] + ".json", function(mapJSON) {
-							loadMap(mapJSON,overlayNumber[5],overlayNumber[6]);
-			})}}} else if (touchingExit.targets.length) {
-				if (json.exitIntermission != undefined) {
+					if (!overlayNumber[3]) {
+						if (overlayNumber[4] == "intermission") {
+							$.getJSON("Assets/Intermissions/" + overlayNumber[5] + ".json", function(intermissionJSON) {
+								playIntermission(intermissionJSON);
+						})} else if (overlayNumber[4] == "menu") {
+							location.href = "?menu=" + overlayNumber[5]; 
+						} else {
+							$.getJSON("Assets/Maps/" + overlayNumber[5] + ".json", function(mapJSON) {
+								loadMap(mapJSON,overlayNumber[6],overlayNumber[7]);
+			})}}}} else if (touchingExit.targets.length) {
+				if (json.exitMenu != undefined) {
+					location.href = "?menu=" + json.exitMenu;
+				} else if (json.exitIntermission != undefined) {
 						$.getJSON("Assets/Intermissions/" + json.exitIntermission + ".json", function(intermissionJSON) {
 							playIntermission(intermissionJSON);
 					})} else if (json.exitMap != undefined) {
