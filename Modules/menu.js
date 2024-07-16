@@ -27,10 +27,10 @@ function loadMenu(json) {
 	$(".frame").append("<div class=\"linesets\"></div>");
 	$("title").replaceWith("<title>" + json.title + " - Unnamed Game</title>");
 	playMusic(json);
-	for (var i = 1; eval("json.lineset" + i + " != undefined"); i++) {
-		eval("var lineset = json.lineset" + i);
+	for (i = 1; eval("json.lineset" + i + " != undefined"); i++) {
+		eval("lineset = json.lineset" + i);
 		
-		for (var k = 1; eval("lineset.html" + k + " != undefined"); k++)
+		for (k = 1; eval("lineset.html" + k + " != undefined"); k++)
 			$(".linesets").append(eval("lineset.html" + k));
 
 		if (lineset.image != undefined) {
@@ -40,7 +40,7 @@ function loadMenu(json) {
 				$(".linesets").append("<img src=\"" + lineset.image + "\"></img><br>");
 		}
 
-		for (var j = 1; eval("lineset.line" + j + " != undefined"); j++) {
+		for (j = 1; eval("lineset.line" + j + " != undefined"); j++) {
 			if (eval("lineset.cLink" + j) != undefined) {
 				if (eval("lineset.header" + j) != undefined)
 					$(".linesets").append("<h" + eval("lineset.header" + j) + "><a href=\"" + eval("lineset.cLink" + j) + "\">" + eval("lineset.line" + j) + "</a></h" + eval("lineset.header" + j) + "><p></p>");
@@ -52,7 +52,7 @@ function loadMenu(json) {
 				$(".linesets").append("<p>" + eval("lineset.line" + j) + "</p>");
 		}
 
-		for (var l = 1; eval("lineset.button" + l + " != undefined"); l++) {
+		for (l = 1; eval("lineset.button" + l + " != undefined"); l++) {
 			if (eval("lineset.bLink" + l) == undefined)
 				$(".linesets").append("<div onclick=\"" + eval("lineset.cBLink" + l) + "\" class=\"button\">" + eval("lineset.button" + l) + "</div><br>");
 			else {
@@ -61,7 +61,7 @@ function loadMenu(json) {
 				else
 					$(".linesets").append("<div onclick=\"location.href='" + eval("lineset.bLink" + l) + "'\" class=\"button\">" + eval("lineset.button" + l) + "</div><br>");
 		}
-		for (var m = 1; eval("lineset.disabledButton" + m + " != undefined"); m++)
+		for (m = 1; eval("lineset.disabledButton" + m + " != undefined"); m++)
 			$(".linesets").append("<div class=\"button disabled\">" + eval("lineset.disabledButton" + m) + "</div><br>");
 	}}
 

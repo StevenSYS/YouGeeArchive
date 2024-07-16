@@ -27,7 +27,7 @@
 reset = false;
 timerStart = false;
 exitDown = false;
-
+ 
 /* Intergers */
 fps = 30;
 blockWidth = 0;
@@ -39,9 +39,9 @@ level = 1;
 timer = 500;
 score = 0;
 highScore = 0;
-
-/* Others */
-randomColor = 0;
+ 
+/* Strings */
+randomColor = "";
 
 function blockBreakInit() {
 	$(".frame").css("cursor", "none");
@@ -84,6 +84,7 @@ function startBlockBreak() {
 
 	for (i = 0; i <= level + 4; i++) {
 		randomColor = (Math.random() * 0xFFFFFF << 0).toString(16).padStart(6, "0");
+console.log(jQuery.type(randomColor));
 		for (j = 0; j <= level; j++) {
 			blockWidth = 320 / (level + 1);
 			blockHeight = 240 / (level + 7);
@@ -135,8 +136,8 @@ function startBlockBreak() {
 		$(".dot").css("top", dotY);
 		$(".dot").css("left", dotX);
 
-		var touchingEdge = $(".edge").overlaps($(".dot"));	
-		var touchingBlock = $(".block").overlaps($(".dot"));
+		touchingEdge = $(".edge").overlaps($(".dot"));	
+		touchingBlock = $(".block").overlaps($(".dot"));
 		if (!$(".block").length) {
 			reset = false;
 			startBlockBreak();

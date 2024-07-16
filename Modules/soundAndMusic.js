@@ -26,13 +26,12 @@
 /* Music */
 function playMusic(json) {
 	if (json.music == undefined) {
-		if ($(".music").length) { 
+		if ($(".music").length) 
 			$(".music").remove();
-	}} else {
+	} else {
 		if ($(".music source").attr("src") != json.music.file) {
-			if ($(".music").length) {
-				$(".music").remove();
-			} 
+			if ($(".music").length)
+				$(".music").remove(); 
 			$("body").append("<audio autoplay " + (json.music.loop ? "loop" : "") + " class=\"music\"><source src=\"" + json.music.file + "\"></source></video>"); 
 		} 
 		$(".music").prop("volume", json.music.volume);

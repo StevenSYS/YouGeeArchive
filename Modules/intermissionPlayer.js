@@ -50,7 +50,7 @@ function playIntermission(json) {
 	playMusic(json);
 	
 	$("video").on("ended", function() {
-		var url = window.location.href.replace(window.location.search, "");
+		url = window.location.href.replace(window.location.search, "");
 		if (json.endMenu != undefined) {
 			window.location.href = url + "?menu=" + json.endMenu;
 		} else if (json.endIntermission != undefined) {

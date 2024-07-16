@@ -23,12 +23,12 @@
 	License		LGPLv3
 */
 
-saveList = [ "x",
-	     "y",
-	     "loadedMap",
-	     "dashTimeOut",
-	     "speed",
-	     "ultra"];
+saveList = [	"x",
+		"y",
+		"loadedMap",
+		"dashTimeOut",
+ 		"speed",
+		"ultra"];
 
 function saveGame(map, saveNumber) {
 	save = eval("\"save" + saveNumber + "\"");

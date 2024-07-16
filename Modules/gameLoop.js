@@ -44,6 +44,9 @@ speed = 2;
 x = 0;
 y = 0;
 
+/* String */
+playerSprite = "";
+
 function startGameLoop(json,startX,startY) {
 	if ($(".player").length) {
 		loadedSave = true;
@@ -64,10 +67,15 @@ function startGameLoop(json,startX,startY) {
 	else
 		enableUltraDash = false;
 
+	if (json.playerSprite != undefined)
+		playerSprite = json.playerSprite;
+	else
+		playerSprite = "Assets/Images/Players/SG";
+
 
 	$(".frame").append("<div class=\"dashBar\"></div>");
 	$(".frame").append("<div class=\"speedBar\"></div>");
-	$(".map").before("<img src=\"Assets/Images/SG0.png\" class=\"player\" alt=\"player\"></img>");
+	$(".map").before("<img src=\"" + playerSprite + "0.png\" class=\"player\" alt=\"player\"></img>");
 
 	if (URLParams.has("load") && loadedSave == false) {
 		load = eval("\"save" + URLParams.get("load") + "\"")
@@ -76,9 +84,8 @@ function startGameLoop(json,startX,startY) {
 		dashTimeOut = localStorage.getItem(load).split(",")[3];
 		speed = localStorage.getItem(load).split(",")[4];
 		ultra = localStorage.getItem(load).split(",")[5];
-		if (ultra == "true") {
+		if (ultra == "true")
 			$(".dashBar").addClass("ultra");
-		}
 	} else {
 		if (startX == undefined && startY == undefined) {
 			x = json.startPos[0];
@@ -101,14 +108,14 @@ function startGameLoop(json,startX,startY) {
 
 	walkInterval = setInterval(function() {
 		if (rightDown && leftDown || upDown && downDown)
-			$(".player").attr("src", "Assets/Images/SG2.png");
+			$(".player").attr("src", "" + playerSprite + "2.png");
 		else {
 			if (playerAnim == true) {
 				playerAnimFrame += 1;
-				$(".player").attr("src", "Assets/Images/SG" + playerAnimFrame % 2 + ".png");
+				$(".player").attr("src", playerSprite + playerAnimFrame % 2 + ".png");
 			} else {
 				playerAnimFrame == 0;
-				$(".player").attr("src", "Assets/Images/SG0.png");
+				$(".player").attr("src", playerSprite + "0.png");
 	}}}, 3000 / fps)
 
 	$(document).keydown(function(event) {
@@ -136,7 +143,7 @@ function startGameLoop(json,startX,startY) {
 					}
 					break;
 				case 32: // Space (Use)
-					var touchingOverlayExit = $(".overlay.exit").overlaps($(".player"));
+					touchingOverlayExit = $(".overlay.exit").overlaps($(".player"));
 					if (touchingOverlayExit.targets.length) {	
 						for (i = 0; i < touchingOverlayExit.targets.length; i++) {
 							overlayNumber = eval("json.overlay" + touchingOverlayExit.targets[i].className.split(" ")[0].replace("oWall", ""));
@@ -228,20 +235,20 @@ function startGameLoop(json,startX,startY) {
 			y += (downDown - upDown) * speed;
 			$(".player").css("left", x);
 			$(".player").css("top", y);
-			var touchingWall = $(".wall").overlaps($(".player"));
-			var touchingEdge = $(".edge").overlaps($(".player"));
-
+			touchingWall = $(".wall").overlaps($(".player"));
+			touchingEdge = $(".edge").overlaps($(".player"));
+  
 			if (touchingWall.targets.length || touchingEdge.targets.length) {
 				x -= (rightDown - leftDown) * speed;
 				y -= (downDown - upDown) * speed;
 				speed = 2;
 				$(".speedBar").css("display", "none");
 				playerAnim = false;
-			} else
+			} else  
 				playerAnim = true;
-
-			var touchingExit = $(".exit").overlaps($(".player"));
-			var touchingOverlayExit = $(".overlay.exit").overlaps($(".player"));
+  
+			touchingExit = $(".exit").overlaps($(".player"));
+			touchingOverlayExit = $(".overlay.exit").overlaps($(".player"));
 			
 			if (touchingOverlayExit.targets.length) {	
 				for (i = 0; i < touchingOverlayExit.targets.length; i++) {
