@@ -26,7 +26,7 @@ $("body").append("<script src=\"Modules/blockBreak.js\"></script>");
 $("body").append("<script src=\"Modules/saveAndLoad.js\"></script>");
 $("body").append("<script src=\"Modules/soundAndMusic.js\"></script>");
 $("body").append("<script src=\"Modules/textPopups.js\"></script>");
-$("body").append("<script src=\"Modules/secret.js\"></script>");
+$("body").append("<script src=\"Assets/Remove/secret.js\"></script>");
 
 $(document).ready(function() {
 	$("body").on("contextmenu", function() {
