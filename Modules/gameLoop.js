@@ -173,12 +173,12 @@ function startGameLoop(json,startX,startY) {
 					break;
 				case 76: // L (Load)
 					if (loadDown == false)
-						loadGame(1);
+						saveGame(1, 2);
 					loadDown = true;
 					break;
 				case 83: // S (Save)
 					if (saveDown == false)
-						saveGame(loadedMap, 1);
+						saveGame(1, 1, loadedMap);
 					saveDown = true;
 					break;
 	}}})

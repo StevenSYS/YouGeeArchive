@@ -1,0 +1,17 @@
+{
+	"title": "Controls",
+	"css": {
+		"backgroundImage": "Assets/Images/Backgrounds/Controller.png",
+		"color": "#fff",
+		"textAlign": "center"
+	},
+	"lineset1": {
+		"line1": "Controls (Placeholder)",
+		"line2": "Arrow Keys - Move",
+		"line3": "Shift - Dash",
+		"line4": "Ctrl/Control - Ultra Dash",
+		"line5": "Space - Use",
+		"button1": "Go Back",
+		"bLink1": "?menu=Settings/Settings"
+	}
+}

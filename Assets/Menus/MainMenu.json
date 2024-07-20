@@ -12,9 +12,9 @@
 		"button3": "Settings",
 		"button4": "Block Break",
 		"button5": "Credits",
-		"bLink1": "?menu=Episode",
+		"bLink1": "?menu=EpisodeSelection/Episode",
 		"bLink2": "?menu=LoadGame",
-		"bLink3": "?menu=Dev",
+		"bLink3": "?menu=Settings/Settings",
 		"bLink4": "?blockBreak",
 		"bLink5": "?menu=Credits"
 	}

@@ -12,12 +12,12 @@
 		"button3": "Save 3",
 		"button4": "Save 4",
 		"button5": "Save 5",
-		"button6": "Go Back",
-		"cBLink1": "loadGame(1);",
-		"cBLink2": "loadGame(2);",
-		"cBLink3": "loadGame(3);",
-		"cBLink4": "loadGame(4);",
-		"cBLink5": "loadGame(5);",
+		"button6": "Go Back", 
+		"cBLink1": "saveGame(1, 2);",
+		"cBLink2": "saveGame(2, 2);",
+		"cBLink3": "saveGame(3, 2);",
+		"cBLink4": "saveGame(4, 2);",
+		"cBLink5": "saveGame(5, 2);",
 		"bLink6": "?"
 	}
 }

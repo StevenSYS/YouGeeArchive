@@ -16,8 +16,8 @@
 */
 
 /*	Module Info
-	Name		Save and Load
-	Description	Saving and loading.
+	Name		Save Games
+	Description	Save game stuff.
 	Author(s)	Steven M.
 	Version		0.1
 	License		LGPLv3
@@ -30,18 +30,21 @@ saveList = [	"x",
  		"speed",
 		"ultra"];
 
-function saveGame(map, saveNumber) {
+function saveGame(saveNumber, option, map) {
 	save = eval("\"save" + saveNumber + "\"");
-	saveVariables = [];
-	for (i = 0; i < saveList.length; i++)
-		saveVariables.push(eval(saveList[i]));
-	localStorage.setItem(save, saveVariables);
-}
-
-function loadGame(loadNumber) {
-	load = eval("\"save" + loadNumber + "\"");
-	if (localStorage.getItem(load) != null)
-		window.location.href = "?startMap=" + localStorage.getItem(load).split(",")[2] + "&load=" + loadNumber;
-	else 
-		textPopup("Save Game " + loadNumber + " doesn't exist.", "#f00", 1);
+	if (option == 1) {
+		saveVariables = [];
+		for (i = 0; i < saveList.length; i++)
+			saveVariables.push(eval(saveList[i]));
+		localStorage.setItem(save, saveVariables);
+	} else if (option >= 2) {
+		if (localStorage.getItem(save) != null) {
+			if (option >= 3) {
+				textPopup("Save Game " + saveNumber + " has been deleted.", "#0f0", 1);
+				localStorage.removeItem(save);
+			} else if (option == 2)
+				window.location.href = "?startMap=" + localStorage.getItem(save).split(",")[2] + "&load=" + saveNumber;
+		} else
+			textPopup("Save Game " + saveNumber + " doesn't exist.", "#f00", 1);
+	}
 }

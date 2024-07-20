@@ -12,6 +12,6 @@
 		"button3": "Go Back",
 		"bLink1": "disabled",
 		"bLink2": "?startMap=Episode1/Entering",
-		"bLink3": "?menu=Episode"
+		"bLink3": "?menu=EpisodeSelection/Episode"
 	}
 }
