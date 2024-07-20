@@ -2,7 +2,7 @@
 	"title": "Episode 1 Ending",
 	"video": "KB3KEnd1",
 	"music": {
-		"file": "Assets/Music/Boss Fight.mp3",
+		"file": "Assets/Music/Boss Fight.ogg",
 		"loop": true,
 		"volume": "1"
 	},

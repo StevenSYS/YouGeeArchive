@@ -7,9 +7,8 @@
 		"scrollBarColor": "#008000 #004000"
 	},
 	"music": {
-		"file": "Assets/Music/Control Panel.mp3",
+		"file": "Assets/Music/Control Panel.ogg",
 		"loop": true,
-		"fileType": "audio/mpeg",
 		"volume": 1
 	},
 	"lineset1": {
