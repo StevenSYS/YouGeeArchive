@@ -1,4 +1,4 @@
-# Unnamed Game
-Some unnamed game made using jQuery or something like that.
+# YouGee
+Some game made using jQuery that used to be called "Unnamed Game".
 
 #### View `LICENSE.txt` for License Information.

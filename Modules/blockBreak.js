@@ -1,17 +1,17 @@
 /*
-	This file is part of (NAME OF THE GAME).
+	This file is part of YouGee.
 
-	(NAME OF THE GAME) is free software: you can redistribute it and/or modify
+	YouGee is free software: you can redistribute it and/or modify
 	it under the terms of the GNU Lesser General Public License as published by
 	the Free Software Foundation, either version 3 of the License, or
 	(at your option) any later version.
 
-	(NAME OF THE GAME) is distributed in the hope that it will be useful,
+	YouGee is distributed in the hope that it will be useful,
 	but WITHOUT ANY WARRANTY; without even the implied warranty of
 	MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
 	GNU Lesser General Public License for more details.
 
-	You should have received a copy of the GNU Lesser General Public License along with (NAME OF THE GAME).
+	You should have received a copy of the GNU Lesser General Public License along with YouGee.
 	If not, see <https://www.gnu.org/licenses/>.
 */
 
@@ -46,7 +46,7 @@ randomColor = "";
 function blockBreakInit() {
 	$(".frame").css("cursor", "none");
 	$(".frame").css("user-select", "none");
-	$("title").replaceWith("<title> Block Break - Unnamed Game</title>");
+	$("title").replaceWith("<title> Block Break - YouGee</title>");
 	if (!$(".crt").length)
 		$(".frame").append("<div class=\"crt\"></div>");
 	$(".frame").before("<div class=\"edge\" style=\"width: 320px; height: 16px; left: 3px; top: -15px; position: absolute;\"></div>");
