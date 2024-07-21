@@ -1,9 +1,8 @@
 {
 	"name": "Entering The Lab",
 	"background": "Assets/Textures/DarkGrass.png",
-	"textures": ["Assets/Textures/Brick.png", ">^Assets/Textures/Doors/RightOpenDoor.png", ">^Assets/Textures/Doors/LeftOpenDoor.png", ">^Assets/Textures/Tile1.png", "Assets/Textures/DarkTree.png", "<>^Assets/Textures/Tile1.png", ">Assets/Textures/Tile7.png"],
+	"textures": ["Assets/Textures/Brick.png", ">^Assets/Textures/Doors/DownRightOpenDoor.png", ">^Assets/Textures/Doors/DownLeftOpenDoor.png", ">^Assets/Textures/Tile1.png", "Assets/Textures/DarkTree.png", "<>^Assets/Textures/Tile1.png", ">Assets/Textures/Tile7.png"],
 	"startPos": [154, 16],
-	"exitMap": "",
 	"line1": ["0","0","0","0","0","0","5","0","0","0","0","0","0","0","0","0","0","0","0","0"],
 	"line2": ["0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","5","0","0"],
 	"line3": ["0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0"],
@@ -21,8 +20,8 @@
 	"line15": ["1","4","4","4","4","4","4","4","4","4","4","4","4","4","4","4","4","4","4","1"],
 	"overlay1": [10,9,7],
 	"overlay2": [11,9,7],
-	"overlay3": [9,10,6,false,"map","Episode1/TheLab","+0","0"],
-	"overlay4": [10,11,6,false,"map","Episode1/TheLab","+0","0"],
-	"overlay5": [11,11,6,false,"map","Episode1/TheLab","+0","0"],
-	"overlay6": [12,10,6,false,"map","Episode1/TheLab","+0","0"]
+	"overlay3": [9,10,6,false,"map","Episode1/TheLab1","+0","0"],
+	"overlay4": [10,11,6,false,"map","Episode1/TheLab1","+0","0"],
+	"overlay5": [11,11,6,false,"map","Episode1/TheLab1","+0","0"],
+	"overlay6": [12,10,6,false,"map","Episode1/TheLab1","+0","0"]
 } 
