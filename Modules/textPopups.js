@@ -25,7 +25,9 @@
 
 function textPopup(text, color, time) {
 	$(".frame").append("<div class=\"textPopup\" style=\"color: " + color + ";\">" + text + "</div>");
-	setTimeout(function() {
-		$(".textPopup").remove();
-	},time * 1000);
+	if (time > 0) {
+		setTimeout(function() {
+			$(".textPopup").remove();
+		},time * 1000);
+	}
 }

@@ -35,6 +35,7 @@ rightDown = false;
 saveDown = false;
 ultra = false;
 upDown = false;
+wrongMap = false;
 
 /* Integers */
 dashTimeOut = 0;
@@ -77,8 +78,12 @@ function startGameLoop(json,startX,startY) {
 	$(".frame").append("<div class=\"speedBar\"></div>");
 	$(".map").before("<img src=\"" + playerSprite + "0.png\" class=\"player\" alt=\"player\"></img>");
 
-	if (URLParams.has("load") && loadedSave == false) {
-		load = eval("\"save" + URLParams.get("load") + "\"")
+	if (URLParams.has("load") && !loadedSave) {
+		load = eval("\"save" + URLParams.get("load") + "\"");
+		if (loadedMap != localStorage.getItem(load).split(",")[2]) {
+			wrongMap = true;
+			textPopup("Loaded map is not the same as save map!", "#f00", 0);
+		}
 		x = parseInt(localStorage.getItem(load).split(",")[0]);
 		y = parseInt(localStorage.getItem(load).split(",")[1]);
 		dashTimeOut = localStorage.getItem(load).split(",")[3];
@@ -110,7 +115,7 @@ function startGameLoop(json,startX,startY) {
 		if (rightDown && leftDown || upDown && downDown)
 			$(".player").attr("src", "" + playerSprite + "2.png");
 		else {
-			if (playerAnim == true) {
+			if (playerAnim) {
 				playerAnimFrame += 1;
 				$(".player").attr("src", playerSprite + playerAnimFrame % 2 + ".png");
 			} else {
@@ -127,7 +132,7 @@ function startGameLoop(json,startX,startY) {
 					exitDown = true;
 					break;	
 				case 16: // Shift (Dash)
-					if (speed <= 2 && dashTimeOut <= 0 && enableDash && (leftDown == true || upDown == true || rightDown == true || downDown == true)) {
+					if (speed <= 2 && dashTimeOut <= 0 && enableDash && (leftDown || upDown || rightDown || downDown)) {
 						ultra = false;
 						$(".dashBar").removeClass("ultra");
 						speed = 10;
@@ -135,7 +140,7 @@ function startGameLoop(json,startX,startY) {
 					}
 					break;
 				case 17: // Ctrl (Ultra Dash)
-					if (speed <= 2 && dashTimeOut <= 0 && enableUltraDash && (leftDown == true || upDown == true || rightDown == true || downDown == true)) {
+					if (speed <= 2 && dashTimeOut <= 0 && enableUltraDash && (leftDown || upDown || rightDown || downDown)) {
 						ultra = true;
 						$(".dashBar").addClass("ultra");
 						speed = 14;
@@ -172,12 +177,12 @@ function startGameLoop(json,startX,startY) {
 					downDown = true;
 					break;
 				case 76: // L (Load)
-					if (loadDown == false)
+					if (!loadDown)
 						saveGame(1, 2);
 					loadDown = true;
 					break;
 				case 83: // S (Save)
-					if (saveDown == false)
+					if (!saveDown && !wrongMap)
 						saveGame(1, 1, loadedMap);
 					saveDown = true;
 					break;
@@ -206,9 +211,9 @@ function startGameLoop(json,startX,startY) {
 	}})
 
 	function gameLoop() {
-		if (leftDown == true)
+		if (leftDown)
 			$(".player").css("transform", "scaleX(-1)");
-		else if (rightDown == true)
+		else if (rightDown)
 			$(".player").css("transform", "scaleX(1)");
 
 
@@ -230,7 +235,7 @@ function startGameLoop(json,startX,startY) {
 			$(".speedBar").css("display", "none");
 		}
 
-		if (leftDown == true || upDown == true || rightDown == true || downDown == true) {
+		if (leftDown || upDown || rightDown || downDown) {
 			x += (rightDown - leftDown) * speed;
 			y += (downDown - upDown) * speed;
 			$(".player").css("left", x);
