@@ -93,7 +93,7 @@ function startBlockBreak() {
 	bBInterval = setInterval(runLoop, 1000 / fps);
 
 	function runLoop() {
-		if (timer == 0 && timerStart) {
+		if (timer > 0 && timerStart) {
 			timer--;
 			$(".timer").text(timer);
 		} else if (timer == 0) {
