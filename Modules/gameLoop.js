@@ -254,7 +254,6 @@ function startGameLoop(json,startX,startY) {
   
 			touchingExit = $(".exit").overlaps($(".player"));
 			touchingOverlayExit = $(".overlay.exit").overlaps($(".player"));
-			
 			if (touchingOverlayExit.targets.length) {	
 				for (i = 0; i < touchingOverlayExit.targets.length; i++) {
 					overlayNumber = eval("json.overlay" + touchingOverlayExit.targets[i].className.split(" ")[0].replace("oWall", ""));
