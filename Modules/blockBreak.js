@@ -84,7 +84,6 @@ function startBlockBreak() {
 
 	for (i = 0; i <= level + 4; i++) {
 		randomColor = (Math.random() * 0xFFFFFF << 0).toString(16).padStart(6, "0");
-console.log(jQuery.type(randomColor));
 		for (j = 0; j <= level; j++) {
 			blockWidth = 320 / (level + 1);
 			blockHeight = 240 / (level + 7);
@@ -94,7 +93,7 @@ console.log(jQuery.type(randomColor));
 	bBInterval = setInterval(runLoop, 1000 / fps);
 
 	function runLoop() {
-		if (timer > 0 && timerStart) {
+		if (timer == 0 && timerStart) {
 			timer--;
 			$(".timer").text(timer);
 		} else if (timer == 0) {
