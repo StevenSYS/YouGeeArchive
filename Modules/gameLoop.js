@@ -82,7 +82,7 @@ function startGameLoop(json,startX,startY) {
 		load = eval("\"save" + URLParams.get("load") + "\"");
 		if (loadedMap != localStorage.getItem(load).split(",")[2]) {
 			wrongMap = true;
-			textPopup("Loaded map is not the same as save map!", "#f00", 0);
+			textPopup("Loaded map is not the same as saved map!", "#f00", 0);
 		}
 		x = parseInt(localStorage.getItem(load).split(",")[0]);
 		y = parseInt(localStorage.getItem(load).split(",")[1]);

@@ -139,7 +139,7 @@ input[type=text] {
 }
 
 .dashBar.ultra {
-	background-image: url(Assets/Images/UltraDashBar.png)
+	background-image: url(Assets/Images/UltraDashBar.png);
 }
 
 .speedBar {

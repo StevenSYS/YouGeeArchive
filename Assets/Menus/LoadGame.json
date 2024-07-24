@@ -1,7 +1,7 @@
 {
 	"title": "Main Menu",
 	"css": {
-		"backgroundImage": "Assets/Images/Backgrounds/FloppyDisk.png",
+		"backgroundImage": "Assets/Images/Backgrounds/FloppyDrive.png",
 		"color": "#fff",
 		"textAlign": "center"
 	},

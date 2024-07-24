@@ -23,11 +23,15 @@
 	License		LGPLv3
 */
 
+popupNumber = 0;
+
 function textPopup(text, color, time) {
-	$(".frame").append("<div class=\"textPopup\" style=\"color: " + color + ";\">" + text + "</div>");
+	popupNumber++
+	$(".frame").append("<div class=\"textPopup tP" + popupNumber + "\" style=\"color: " + color + ";\">" + text + "</div>");
 	if (time > 0) {
+		let currentPopup = popupNumber;
 		setTimeout(function() {
-			$(".textPopup").remove();
+			$(".tP" + currentPopup).remove();
 		},time * 1000);
 	}
 }
