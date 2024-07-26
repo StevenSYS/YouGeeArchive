@@ -18,38 +18,39 @@
 const URLParams = new URLSearchParams(window.location.search);
 var loadedMap;
 
-$("body").append("<script src=\"Modules/intermissionPlayer.js\"></script>");
-$("body").append("<script src=\"Modules/gameLoop.js\"></script>");
-$("body").append("<script src=\"Modules/mapLoader.js\"></script>");
-$("body").append("<script src=\"Modules/menu.js\"></script>");
-$("body").append("<script src=\"Modules/blockBreak.js\"></script>");
 $("body").append("<script src=\"Modules/saveGames.js\"></script>");
 $("body").append("<script src=\"Modules/soundAndMusic.js\"></script>");
 $("body").append("<script src=\"Modules/textPopups.js\"></script>");
-$("body").append("<script src=\"Assets/Remove/secret.js\"></script>");
 
 $(document).ready(function() {
 	$("body").on("contextmenu", function() {
 		return false;
 	})
 	if (URLParams.has("secret")) {
+		$("body").append("<script src=\"Assets/Remove/secret.js\"></script>");
 		$.getJSON("Assets/Remove/" + URLParams.get("secret") + ".json", function(json) {
 			loadSecret(json);
 	})} else if (URLParams.has("blockBreak")) {
+		$("body").append("<script src=\"Modules/blockBreak.js\"></script>");
 		blockBreakInit();
 	} else if (URLParams.has("menu")) {
+		$("body").append("<script src=\"Modules/menu.js\"></script>");
 		$.getJSON("Assets/Menus/" + URLParams.get("menu") + ".json", function(json) {
 			$(".frame").css("overflow-y", "auto");
 			$(".frame").css("overflow-x", "hidden");
 			loadMenu(json);
 	})} else if (URLParams.has("startIntermission")) {
+		$("body").append("<script src=\"Modules/intermissionPlayer.js\"></script>");
 		$.getJSON("Assets/Intermissions/" + URLParams.get("startIntermission") + ".json", function(json) {
 			intermissionInit(json);
 	})} else if (URLParams.has("startMap")) {
+		$("body").append("<script src=\"Modules/mapLoader.js\"></script>");
+		$("body").append("<script src=\"Modules/gameLoop.js\"></script>");
 		$.getJSON("Assets/Maps/" + URLParams.get("startMap") + ".json", function(json) {
 			loadedMap = URLParams.get("startMap");
 			mapInit(json);
 	})} else {
+		$("body").append("<script src=\"Modules/menu.js\"></script>");
 		$.getJSON("Assets/Menus/MainMenu.json", function(json) {
 			loadMenu(json);
 })}})

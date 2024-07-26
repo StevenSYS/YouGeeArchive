@@ -109,7 +109,7 @@ function startGameLoop(json,startX,startY) {
 	$(".player").css("left", x);
 	$(".player").css("top", y);
 
-	runInterval = setInterval(gameLoop, 1000 / fps)
+	runInterval = setInterval(gameLoop, 1000 / fps);
 
 	walkInterval = setInterval(function() {
 		if (rightDown && leftDown || upDown && downDown)
@@ -121,7 +121,7 @@ function startGameLoop(json,startX,startY) {
 			} else {
 				playerAnimFrame == 0;
 				$(".player").attr("src", playerSprite + "0.png");
-	}}}, 3000 / fps)
+	}}}, 3000 / fps);
 
 	$(document).keydown(function(event) {
 		if ($("video").length <= 0) {
