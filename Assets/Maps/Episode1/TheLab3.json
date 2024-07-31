@@ -2,6 +2,11 @@
 	"name": "The Lab",
 	"background": "Assets/Textures/Tile7.png",
 	"textures": ["Assets/Textures/Brick.png", "^>Assets/Textures/Doors/DownLeftOpenDoor.png", "^>Assets/Textures/Doors/LeftUpOpenDoor.png", "^>Assets/Textures/Doors/LeftDownOpenDoor.png"],
+	"music": {
+		"file": "Assets/Music/The Evil Lab.ogg",
+		"loop": true,
+		"volume": 1
+	},
 	"line1": ["1","2","1","1","1","1","1","1","1","1","1","1","1","1","1","1","1","1","1","1"],
 	"line2": ["1","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","1"],
 	"line3": ["1","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","1"],

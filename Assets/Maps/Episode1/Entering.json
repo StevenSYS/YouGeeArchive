@@ -3,6 +3,11 @@
 	"background": "Assets/Textures/DarkGrass.png",
 	"textures": ["Assets/Textures/Brick.png", ">^Assets/Textures/Doors/DownRightOpenDoor.png", ">^Assets/Textures/Doors/DownLeftOpenDoor.png", ">^Assets/Textures/Tile1.png", "Assets/Textures/DarkTree.png", "<>^Assets/Textures/Tile1.png", ">Assets/Textures/Tile7.png"],
 	"startPos": [154, 16],
+	"music": {
+		"file": "Assets/Music/The Evil Lab.ogg",
+		"loop": true,
+		"volume": 1
+	},
 	"line1": ["0","0","0","0","0","0","5","0","0","0","0","0","0","0","0","0","0","0","0","0"],
 	"line2": ["0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","5","0","0"],
 	"line3": ["0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0"],

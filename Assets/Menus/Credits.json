@@ -5,7 +5,8 @@
 		"color": "#fff",
 		"linkColor": "#f0f",
 		"textAlign": "center",
-		"scrollBarColor": "#800000 #000"
+		"scrollBarColor": "#800000 #000",
+		"lineHeight": "10px"
 	},
 	"music": {
 		"file": "Assets/Music/Credits.ogg",
@@ -14,15 +15,23 @@
 	},
 	"lineset1": {
 		"line1": "Credits:",
-		"line2": "The jQuery Team - jQuery",
-		"line3": "Yannick Albert - jQuery Overlaps",
-		"line4": "LMMS",
-		"line5": "Trevor0402 - SC-55 Soundfont",
+		"line2": "- Stuff used in this game -",
+		"line3": "The jQuery Team - jQuery",
+		"line4": "Yannick Albert - jQuery Overlaps",
+		"line5": "- Stuff used to make this game -",
+		"line6": "LMMS",
+		"line7": "Trevor0402 - SC-55 Soundfont",
+		"line8": "LibreSprite",
+		"line9": "Vim",
+		"line10": "Arch Linux",
 		"button1": "Go Back",
-		"cLink2": "https://jquery.com",
-		"cLink3": "https://github.com/yckart/jquery.overlaps.js",
-		"cLink4": "https://lmms.io",
-		"cLink5": "https://github.com/trevor0402/SC55Soundfont/releases",
+		"cLink3": "https://jquery.com",
+		"cLink4": "https://github.com/yckart/jquery.overlaps.js",
+		"cLink6": "https://lmms.io",
+		"cLink7": "https://github.com/trevor0402/SC55Soundfont",
+		"cLink8": "https://libresprite.github.io",
+		"cLink9": "https://www.vim.org",
+		"cLink10": "https://archlinux.org",
 		"bLink1": "?"
 	},
 	"lineset2": {

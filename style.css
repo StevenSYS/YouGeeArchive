@@ -35,6 +35,7 @@ body {
 	padding-left: 4px;
 	padding-right: 4px;
 	user-select: none;
+	line-height: 18px;
 }
 
 .button:hover {
