@@ -7,6 +7,11 @@
 		"textAlign": "center",
 		"scrollBarColor": "#800000 #000"
 	},
+	"music": {
+		"file": "Assets/Music/Credits.ogg",
+		"loop": true,
+		"volume": 1
+	},
 	"lineset1": {
 		"line1": "Credits:",
 		"line2": "The jQuery Team - jQuery",
