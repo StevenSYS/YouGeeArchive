@@ -6,7 +6,7 @@
 
 body {
 	background-color: #000;
-	color: #fff;
+	color: white;
 	font-family: fixedsys;
 	font-size: 16px;
 	margin: 0;
@@ -21,57 +21,58 @@ body {
 }
 
 .button {
-	background-color: silver;
+	background-color: #c0c0c0;
 	border: none;
-	box-shadow: 0 1px 0 #fff inset, 1px 0 0 #fff inset, -1px 0 0 gray inset, 0 -1px 0 gray inset;
+	box-shadow: 0 1px 0 white inset,
+		    1px 0 0 white inset,
+		    -1px 0 0 #808080 inset,
+		    0 -1px 0 #808080 inset;
 	color: #000;
 	display: inline-block;
 	font-size: 16px;
 	height: 18px;
-	margin-bottom: 9px;
-	margin-top: 1px;
+	margin: 1px 0px 9px 0px;
 	outline: 1px solid #000;
-	padding-bottom: 1px;
-	padding-left: 4px;
-	padding-right: 4px;
+	padding: 0px 4px 1px 4px;
 	user-select: none;
 	line-height: 18px;
 }
 
 .button:hover {
-	background-color: #fff;
-	box-shadow: 0 1px 0 #fff inset, 1px 0 0 #fff inset, -1px 0 0 #fff inset, 0 -1px 0 #fff inset;
+	background-color: white;
+	box-shadow: 0 1px 0 white inset,
+		    1px 0 0 white inset,
+		    -1px 0 0 white inset,
+		    0 -1px 0 white inset;
 	color: #000;
 	outline: 1px solid #000;
 }
 
 .button:active {
 	background-color: #3f3f3f;
-	box-shadow: 0 1px 0 #000 inset, 1px 0 0 #000 inset, -1px 0 0 #7f7f7f inset, 0 -1px 0 #7f7f7f inset;
-	color: #fff;
-	outline: 1px solid #fff;
+	box-shadow: 0 1px 0 #000 inset, 
+		    1px 0 0 #000 inset, 
+		    -1px 0 0 #7f7f7f inset,
+		    0 -1px 0 #7f7f7f inset;
+	color: white;
+	outline: 1px solid white;
 }
 
 .button.disabled {
-	background-color: gray;
-	border: none;
-	box-shadow: 0 1px 0 silver inset, 1px 0 0 silver inset, -1px 0 0 #202020 inset, 0 -1px 0 #202020 inset;
-	color: #000;
-	display: inline-block;
-	font-size: 16px;
-	height: 18px;
-	margin-bottom: 9px;
-	margin-top: 1px;
-	outline: 1px solid #000;
-	padding-bottom: 1px;
-	padding-left: 4px;
-	padding-right: 4px;
+	background-color: #808080;
+	box-shadow: 0 1px 0 #c0c0c0 inset,
+		    1px 0 0 #c0c0c0 inset,
+		    -1px 0 0 #202020 inset,
+		    0 -1px 0 #202020 inset;
 }
 
 input[type=text] {
-	background-color: #fff;
+	background-color: white;
 	border: none;
-	box-shadow: 0 1px 0 silver inset, 1px 0 0 silver inset, -1px 0 0 gray inset, 0 -1px 0 gray inset;
+	box-shadow: 0 1px 0 #c0c0c0 inset,
+		    1px 0 0 #c0c0c0 inset,
+		    -1px 0 0 #808080 inset,
+		    0 -1px 0 #808080 inset;
 	color: #000;
 	display: inline-block;
 	font-family: fixedsys;
@@ -167,7 +168,7 @@ input[type=text] {
 	width: 64px;
 	height: 8px;
 	position: absolute;
-	background-color: #fff;
+	background-color: white;
 	left: 128px;
 	top: 222px;
 }
@@ -177,7 +178,7 @@ input[type=text] {
 }
 
 .dot {
-	background-color: #fff;
+	background-color: white;
 	width: 8px;
 	height: 8px;
 	position: absolute;
