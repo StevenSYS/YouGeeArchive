@@ -9,7 +9,7 @@
 		"lineHeight": "10px"
 	},
 	"music": {
-		"file": "Assets/Music/Credits.ogg",
+		"file": "Assets/Sounds/Music/Credits.ogg",
 		"loop": true,
 		"volume": 1
 	},

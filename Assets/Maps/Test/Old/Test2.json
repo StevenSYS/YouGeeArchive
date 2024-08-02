@@ -1,7 +1,7 @@
 {
 	"name": "Test Map 2",
-	"background": "Assets/Textures/Grass.png",
-	"textures": [">Assets/Textures/Dirt.png", "Assets/Textures/Tile3.png", "Assets/Textures/Tile4.png"],
+	"background": "Assets/Images/Textures/Grass.png",
+	"textures": [">Assets/Images/Textures/Dirt.png", "Assets/Images/Textures/Tile3.png", "Assets/Images/Textures/Tile4.png"],
 	"startPos": [0, 0],
 	"line1": ["0","0","0","0","2","2","2","2","2","2","2","2","2","2","0","0","0","0","0","0"],
 	"line2": ["0","0","0","0","2","0","0","0","0","0","0","0","0","2","0","0","0","0","0","0"],

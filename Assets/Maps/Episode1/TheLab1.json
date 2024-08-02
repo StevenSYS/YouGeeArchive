@@ -1,9 +1,9 @@
 {
 	"name": "The Lab",
-	"background": "Assets/Textures/Tile7.png",
-	"textures": ["Assets/Textures/Brick.png", "Assets/Textures/Doors/ClosedDoorUD.png", "Assets/Textures/Black.png", "<>^Assets/Textures/Buttons/DownButton.png", ">^Assets/Textures/Doors/DownLeftOpenDoor.png", ">^Assets/Textures/Doors/DownRightOpenDoor.png"],
+	"background": "Assets/Images/Textures/Tile7.png",
+	"textures": ["Assets/Images/Textures/Brick.png", "Assets/Images/Textures/Doors/ClosedDoorUD.png", "Assets/Images/Textures/Black.png", "<>^Assets/Images/Textures/Buttons/DownButton.png", ">^Assets/Images/Textures/Doors/DownLeftOpenDoor.png", ">^Assets/Images/Textures/Doors/DownRightOpenDoor.png"],
 	"music": {
-		"file": "Assets/Music/The Evil Lab.ogg",
+		"file": "Assets/Sounds/Music/The Evil Lab.ogg",
 		"loop": true,
 		"volume": 1
 	},

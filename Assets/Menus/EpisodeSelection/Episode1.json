@@ -1,7 +1,7 @@
 {
 	"title": "Episode 1",
 	"css": {
-		"backgroundImage": "Assets/Textures/DarkWood.png",
+		"backgroundImage": "Assets/Images/Textures/DarkWood.png",
 		"color": "#fff",
 		"textAlign": "center"
 	},

@@ -1,7 +1,7 @@
 {
 	"title": "Episode Selection",
 	"css": {
-		"backgroundImage": "Assets/Textures/DarkGrass.png",
+		"backgroundImage": "Assets/Images/Textures/DarkGrass.png",
 		"color": "#fff",
 		"textAlign": "center"
 	},

@@ -1,7 +1,7 @@
 {
 	"name": "Test Map 5",
-	"background": "Assets/Textures/DarkGrass.png",
-	"textures": ["Assets/Textures/Tile3.png", "Assets/Textures/Tile7.png", ">Assets/Textures/Tile7.png", "<>Assets/Textures/Bed1.png", ">Assets/Textures/Bed2.png", "^>Assets/Textures/Tile7.png", "Assets/Textures/Touch.gif", "Assets/Textures/DarkTree.png", "Assets/Textures/Fire.gif"],
+	"background": "Assets/Images/Textures/DarkGrass.png",
+	"textures": ["Assets/Images/Textures/Tile3.png", "Assets/Images/Textures/Tile7.png", ">Assets/Images/Textures/Tile7.png", "<>Assets/Images/Textures/Bed1.png", ">Assets/Images/Textures/Bed2.png", "^>Assets/Images/Textures/Tile7.png", "Assets/Images/Textures/Touch.gif", "Assets/Images/Textures/DarkTree.png", "Assets/Images/Textures/Fire.gif"],
 	"startPos": [0, 109],
 	"exitMap": "Test/Prison/Prison6",
 	"line1": ["0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0"],

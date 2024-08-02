@@ -1,10 +1,10 @@
 {
 	"name": "Entering The Lab",
-	"background": "Assets/Textures/DarkGrass.png",
-	"textures": ["Assets/Textures/Brick.png", ">^Assets/Textures/Doors/DownRightOpenDoor.png", ">^Assets/Textures/Doors/DownLeftOpenDoor.png", ">^Assets/Textures/Tile1.png", "Assets/Textures/DarkTree.png", "<>^Assets/Textures/Tile1.png", ">Assets/Textures/Tile7.png"],
+	"background": "Assets/Images/Textures/DarkGrass.png",
+	"textures": ["Assets/Images/Textures/Brick.png", ">^Assets/Images/Textures/Doors/DownRightOpenDoor.png", ">^Assets/Images/Textures/Doors/DownLeftOpenDoor.png", ">^Assets/Images/Textures/Tile1.png", "Assets/Images/Textures/DarkTree.png", "<>^Assets/Images/Textures/Tile1.png", ">Assets/Images/Textures/Tile7.png"],
 	"startPos": [154, 16],
 	"music": {
-		"file": "Assets/Music/The Evil Lab.ogg",
+		"file": "Assets/Sounds/Music/The Evil Lab.ogg",
 		"loop": true,
 		"volume": 1
 	},

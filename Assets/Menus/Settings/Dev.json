@@ -7,7 +7,7 @@
 		"scrollBarColor": "#008000 #004000"
 	},
 	"music": {
-		"file": "Assets/Music/Control Panel.ogg",
+		"file": "Assets/Sounds/Music/Control Panel.ogg",
 		"loop": true,
 		"volume": 1
 	},
