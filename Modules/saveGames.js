@@ -46,5 +46,4 @@ function saveGame(saveNumber, option, map) {
 				window.location.href = "?startMap=" + localStorage.getItem(save).split(",")[2] + "&load=" + saveNumber;
 		} else
 			textPopup("Save Game " + saveNumber + " doesn't exist.", "#f00", 1);
-	}
-}
+}}
