@@ -92,6 +92,29 @@ function startBlockBreak() {
 
 	bBInterval = setInterval(runLoop, 1000 / fps);
 
+	$(document).keydown(function(event) {
+		if (!timerStart)
+			timerStart = true;
+		switch (event.keyCode) {
+			case 13: // Enter (Exit)
+				if (!exitDown) 
+					window.location.href = "?";
+				exitDown = true;
+				break;
+			case 37: // Left 
+				direction = 1;
+				break;
+			case 38: // Up
+				direction = 2;
+				break
+			case 39: // Right 
+				direction = 3;
+				break;
+			case 40: // Down
+				direction = 4;
+				break;
+	}})
+
 	function runLoop() {
 		if (timer > 0 && timerStart) {
 			timer--;
@@ -109,28 +132,6 @@ function startBlockBreak() {
 			startBlockBreak();
 		}
 		
-		$(document).keydown(function(event) {
-			if (!timerStart)
-				timerStart = true;
-			switch (event.keyCode) {
-				case 13: // Enter (Exit)
-					if (!exitDown)
-						window.location.href = "?";
-					exitDown = true;
-					break;
-				case 37: // Left
-					direction = 1;
-					break;
-				case 38: // Up
-					direction = 2;
-					break
-				case 39: // Right
-					direction = 3;
-					break;
-				case 40: // Down
-					direction = 4;
-					break;
-		}})
 		
 		$(".dot").css("top", dotY);
 		$(".dot").css("left", dotX);
