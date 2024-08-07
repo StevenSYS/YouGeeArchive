@@ -1,4 +1,4 @@
-(NAME OF THE GAME) is licensed under the Lesser General Public License version 3 (LGPLv3).
+YouGee is licensed under the Lesser General Public License version 3 (LGPLv3).
 	License File: `LICENSES/LICENSE`
 	License Website: https://www.gnu.org/licenses/lgpl-3.0.en.html
 
