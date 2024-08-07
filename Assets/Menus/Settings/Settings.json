@@ -17,6 +17,6 @@
 		"bLink2": "?menu=Settings/Controls",
 		"bLink3": "?menu=Settings/DeleteSave",
 		"bLink4": "?menu=Settings/Dev",
-		"bLink5": "?"
+		"bLink5": "?menu=MainMenu"
 	}
 }

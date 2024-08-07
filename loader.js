@@ -50,7 +50,7 @@ $(document).ready(function() {
 			loadedMap = URLParams.get("startMap");
 			mapInit(json);
 	})} else {
-		$("body").append("<script src=\"Modules/menu.js\"></script>");
-		$.getJSON("Assets/Menus/MainMenu.json", function(json) {
-			loadMenu(json);
+		$("body").append("<script src=\"Modules/intermissionPlayer.js\"></script>");
+		$.getJSON("Assets/Intermissions/Intro.json", function(json) {
+			intermissionInit(json);
 })}})

@@ -1,8 +1,8 @@
 {
 	"title": "Main Menu",
 	"css": {
-		"backgroundImage": "Assets/Images/Textures/Tile1.png",
-		"color": "#000",
+		"backgroundImage": "Assets/Images/Textures/BlueBrick.png",
+		"color": "#fff",
 		"textAlign": "center"
 	},
 	"lineset1": {
