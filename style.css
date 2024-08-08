@@ -6,7 +6,7 @@
 
 body {
 	background-color: #000;
-	color: white;
+	color: #fff;
 	font-family: fixedsys;
 	font-size: 16px;
 	margin: 0;
@@ -23,8 +23,8 @@ body {
 .button {
 	background-color: #c0c0c0;
 	border: none;
-	box-shadow: 0 1px 0 white inset,
-		    1px 0 0 white inset,
+	box-shadow: 0 1px 0 #fff inset,
+		    1px 0 0 #fff inset,
 		    -1px 0 0 #808080 inset,
 		    0 -1px 0 #808080 inset;
 	color: #000;
@@ -39,11 +39,8 @@ body {
 }
 
 .button:hover {
-	background-color: white;
-	box-shadow: 0 1px 0 white inset,
-		    1px 0 0 white inset,
-		    -1px 0 0 white inset,
-		    0 -1px 0 white inset;
+	background-color: #fff;
+	box-shadow: none;
 	color: #000;
 	outline: 1px solid #000;
 }
@@ -54,8 +51,8 @@ body {
 		    1px 0 0 #000 inset, 
 		    -1px 0 0 #7f7f7f inset,
 		    0 -1px 0 #7f7f7f inset;
-	color: white;
-	outline: 1px solid white;
+	color: #fff;
+	outline: 1px solid #fff;
 }
 
 .button.disabled {
@@ -67,7 +64,7 @@ body {
 }
 
 input[type=text] {
-	background-color: white;
+	background-color: #fff;
 	border: none;
 	box-shadow: 0 1px 0 #c0c0c0 inset,
 		    1px 0 0 #c0c0c0 inset,
@@ -168,7 +165,7 @@ input[type=text] {
 	width: 64px;
 	height: 8px;
 	position: absolute;
-	background-color: white;
+	background-color: #fff;
 	left: 128px;
 	top: 222px;
 }
@@ -178,7 +175,7 @@ input[type=text] {
 }
 
 .dot {
-	background-color: white;
+	background-color: #fff;
 	width: 8px;
 	height: 8px;
 	position: absolute;
