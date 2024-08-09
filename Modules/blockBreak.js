@@ -74,7 +74,7 @@ function startBlockBreak() {
 		if (!reset) {
 			score += Math.round(timer / 4);
 			level++;
-			timer += Math.round(level * 50);
+			timer += level * 50;
 		}
 		$(".timer").text(timer);
 		$(".score").text(score);
