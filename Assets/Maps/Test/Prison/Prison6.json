@@ -1,7 +1,7 @@
 {
 	"name": "Test Map 6",
 	"background": "Assets/Images/Textures/Grass.png",
-	"textures": ["Assets/Images/Textures/Tile3.png", "Assets/Images/Textures/Tile7.png", ">Assets/Images/Textures/Tile7.png", ">Assets/Images/Textures/Bed1.png", ">Assets/Images/Textures/Bed2.png", "^>Assets/Images/Textures/Tile7.png", "Assets/Images/Textures/Touch.gif", "<>Assets/Images/Textures/Grass.png", "Assets/Images/Textures/Tree.png", ">Assets/Images/Textures/FireOut.png"],
+	"textures": ["Assets/Images/Textures/Tile3.png", "Assets/Images/Textures/Tile4.png", ">Assets/Images/Textures/Tile7.png", ">Assets/Images/Textures/Bed1.png", ">Assets/Images/Textures/Bed2.png", "^>Assets/Images/Textures/Tile4.png", "Assets/Images/Textures/Touch.gif", "<>Assets/Images/Textures/Grass.png", "Assets/Images/Textures/Tree.png", ">Assets/Images/Textures/FireOut.png"],
 	"startPos": [163, 50],
 	"exitMap": "Test/Prison/Prison7",
 	"line1": ["8","8","8","8","8","8","8","8","8","8","8","8","8","8","8","8","8","8","8","8"],
