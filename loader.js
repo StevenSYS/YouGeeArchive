@@ -18,6 +18,7 @@
 const URLParams = new URLSearchParams(window.location.search);
 var loadedMap;
 
+$("body").append("<script src=\"jquery.overlaps.js\"></script>");
 $("body").append("<script src=\"Modules/saveGames.js\"></script>");
 $("body").append("<script src=\"Modules/soundAndMusic.js\"></script>");
 $("body").append("<script src=\"Modules/textPopups.js\"></script>");
