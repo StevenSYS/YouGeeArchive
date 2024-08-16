@@ -90,7 +90,7 @@ function startBlockBreak() {
 			$(".frame").append("<div class=\"block\" style=\"background-color: #" + randomColor + "; left: " + j * blockWidth + "px; top: " + i * blockHeight + "px; width:" + blockWidth + "px; height: " + blockHeight + "px;\"></div>");
 	}}
 
-	bBInterval = setInterval(runLoop, 1000 / fps);
+	bBInterval = setInterval(gameLoop, 1000 / fps);
 
 	$(document).keydown(function(event) {
 		if (!timerStart)
@@ -115,7 +115,7 @@ function startBlockBreak() {
 				break;
 	}})
 
-	function runLoop() {
+	function gameLoop() {
 		if (timer > 0 && timerStart) {
 			timer--;
 			$(".timer").text(timer);

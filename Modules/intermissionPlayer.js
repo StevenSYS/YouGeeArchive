@@ -36,7 +36,7 @@ function playIntermission(json) {
 	if ($(".intermissionVideo").length)
 		$(".intermissionVideo").remove();
 	if ($(".player").length) {
-		clearInterval(runInterval);
+		clearInterval(gameInterval);
 		clearInterval(walkInterval);
 		$(".player").remove();
 		$(".dashBar").remove();

@@ -51,7 +51,7 @@ playerSprite = "";
 function startGameLoop(json,startX,startY) {
 	if ($(".player").length) {
 		loadedSave = true;
-		clearInterval(runInterval);
+		clearInterval(gameInterval);
 		clearInterval(walkInterval);
 		$(".player").remove();
 		$(".dashBar").remove();
@@ -109,7 +109,7 @@ function startGameLoop(json,startX,startY) {
 	$(".player").css("left", x);
 	$(".player").css("top", y);
 
-	runInterval = setInterval(gameLoop, 1000 / fps);
+	gameInterval = setInterval(gameLoop, 1000 / fps);
 
 	walkInterval = setInterval(function() {
 		if (rightDown && leftDown || upDown && downDown)
