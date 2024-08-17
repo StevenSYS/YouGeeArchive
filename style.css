@@ -10,6 +10,7 @@ body {
 	font-family: fixedsys;
 	font-size: 16px;
 	margin: 0;
+	user-select: none;
 	/* Credit: Vargr */
 	image-rendering: optimizeSpeed;             /* STOP SMOOTHING, GIVE ME SPEED  */
 	image-rendering: -moz-crisp-edges;          /* Firefox                        */
@@ -34,7 +35,6 @@ body {
 	margin: 1px 0px 9px 0px;
 	outline: 1px solid #000;
 	padding: 0px 4px 1px 4px;
-	user-select: none;
 	line-height: 18px;
 }
 
@@ -183,7 +183,6 @@ input[type=text] {
 
 .timer {
 	cursor: none;
-	user-select: none;
 	bottom: 8px;
 	left: 8px;
 	z-index: 100;
@@ -192,7 +191,6 @@ input[type=text] {
 
 .score {
 	cursor: none;
-	user-select: none;
 	bottom: 8px;
 	right: 8px;
 	z-index: 100;
@@ -201,15 +199,13 @@ input[type=text] {
 
 .highScore {
 	cursor: none;
-	user-select: none;
 	bottom: 24px;
 	right: 8px;
 	z-index: 100;
 	position: absolute;
 }
 
-.textPopup {
-	user-select: none;
+.textPopup {	
 	position: absolute;
 	top: 0px;
 	left: 0px;
