@@ -91,8 +91,7 @@ function startGameLoop(json,startX,startY) {
 		ultra = localStorage.getItem(load).split(",")[5];
 		if (ultra == "true")
 			$(".dashBar").addClass("ultra");
-	} else {
-		if (startX == undefined && startY == undefined) {
+	} else if (startX == undefined && startY == undefined) {
 			x = json.startPos[0];
 			y = json.startPos[1];
 		} else {	
@@ -104,7 +103,7 @@ function startGameLoop(json,startX,startY) {
 				y += parseInt(startY.replace("+", ""));
 			else
 				y = parseInt(startY);
-	}}
+	}
 
 	$(".player").css("left", x);
 	$(".player").css("top", y);
@@ -114,14 +113,13 @@ function startGameLoop(json,startX,startY) {
 	walkInterval = setInterval(function() {
 		if (rightDown && leftDown || upDown && downDown)
 			$(".player").attr("src", "" + playerSprite + "2.png");
-		else {
-			if (playerAnim) {
+		else if (playerAnim) {
 				playerAnimFrame += 1;
 				$(".player").attr("src", playerSprite + playerAnimFrame % 2 + ".png");
 			} else {
 				playerAnimFrame == 0;
 				$(".player").attr("src", playerSprite + "0.png");
-	}}}, 3000 / fps);
+	}}, 3000 / fps);
 
 	$(document).keydown(function(event) {
 		if ($("video").length <= 0) {
