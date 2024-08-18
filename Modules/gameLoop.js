@@ -126,7 +126,7 @@ function startGameLoop(json,startX,startY) {
 			switch (event.keyCode) {
 				case 13: // Enter (Exit)
 					if (!exitDown)
-						window.location.href = "?";
+						window.location.href = "?menu=MainMenu";
 					exitDown = true;
 					break;	
 				case 16: // Shift (Dash)
