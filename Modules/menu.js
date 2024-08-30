@@ -56,13 +56,16 @@ function loadMenu(json) {
 			if (eval("lineset.bLink" + l) == undefined)
 				$(".linesets").append("<div onclick=\"" + eval("lineset.cBLink" + l) + "\" class=\"button\">" + eval("lineset.button" + l) + "</div><br>");
 			else {
-				if (eval("lineset.bLink" + l).toLowerCase() == "disabled")
-					$(".linesets").append("<div class=\"button disabled\">" + eval("lineset.button" + l) + "</div><br>");
-				else
-					$(".linesets").append("<div onclick=\"location.href='" + eval("lineset.bLink" + l) + "'\" class=\"button\">" + eval("lineset.button" + l) + "</div><br>");
-		}
-		for (m = 1; eval("lineset.disabledButton" + m + " != undefined"); m++)
-			$(".linesets").append("<div class=\"button disabled\">" + eval("lineset.disabledButton" + m) + "</div><br>");
+				switch (eval("lineset.bLink" + l).toLowerCase()) {
+					case "disabled":
+						$(".linesets").append("<div class=\"button disabled\">" + eval("lineset.button" + l) + "</div><br>");
+						break;
+					default:
+						$(".linesets").append("<div onclick=\"location.href='" + eval("lineset.bLink" + l) + "'\" class=\"button\">" + eval("lineset.button" + l) + "</div><br>");
+						break;
+			}}
+			for (m = 1; eval("lineset.disabledButton" + m + " != undefined"); m++)
+				$(".linesets").append("<div class=\"button disabled\">" + eval("lineset.disabledButton" + m) + "</div><br>");
 	}}
 
 	if (json.css != undefined) {

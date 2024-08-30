@@ -13,11 +13,11 @@
 		"button4": "Delete Save 4",
 		"button5": "Delete Save 5",
 		"button6": "Go Back",
-		"cBLink1": "saveGame(1, 3);",
-		"cBLink2": "saveGame(2, 3);",
-		"cBLink3": "saveGame(3, 3);",
-		"cBLink4": "saveGame(4, 3);",
-		"cBLink5": "saveGame(5, 3);",
+		"cBLink1": "saveGame(1,3);",
+		"cBLink2": "saveGame(2,3);",
+		"cBLink3": "saveGame(3,3);",
+		"cBLink4": "saveGame(4,3);",
+		"cBLink5": "saveGame(5,3);",
 		"bLink6": "?menu=Settings/Settings"
 	}
 }
