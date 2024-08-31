@@ -15,7 +15,7 @@
 	If not, see <https://www.gnu.org/licenses/>.
 */
 
-addedModules = [];
+var addedModules = [];
 
 function addModule(fileName) {
 	if (addedModules.indexOf(fileName) == -1) {
