@@ -37,8 +37,6 @@ $(document).ready(function() {
 	} else if (URLParams.has("menu")) {
 		$("body").append("<script src=\"Modules/menu.js\"></script>");
 		$.getJSON("Assets/Menus/" + URLParams.get("menu") + ".json", function(json) {
-			$(".frame").css("overflow-y", "auto");
-			$(".frame").css("overflow-x", "hidden");
 			loadMenu(json);
 	})} else if (URLParams.has("startIntermission")) {
 		$("body").append("<script src=\"Modules/intermissionPlayer.js\"></script>");

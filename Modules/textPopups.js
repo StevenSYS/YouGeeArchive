@@ -27,7 +27,7 @@ popupNumber = 0;
 
 function textPopup(text, color, time) {
 	popupNumber++
-	$(".frame").append("<div class=\"textPopup tP" + popupNumber + "\" style=\"color: " + color + ";\">" + text + "</div>");
+	$(".gameLayer").append("<div class=\"textPopup tP" + popupNumber + "\" style=\"color: " + color + ";\">" + text + "</div>");
 	if (time > 0) {
 		let currentPopup = popupNumber;
 		setTimeout(function() {

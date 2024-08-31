@@ -27,12 +27,12 @@
 wallCount = 0;
 
 function mapInit(json) {
-	$(".frame").css("cursor", "none");
-	$(".frame").css("user-select", "none");
-	$(".frame").before("<div class=\"edge\" style=\"width: 320px; height: 16px; left: 3px; top: -15px; position: absolute;\"></div>");
-	$(".frame").before("<div class=\"edge\" style=\"width: 320px; height: 16px; left: 3px; bottom: -15px; position: absolute;\"></div>");
-	$(".frame").before("<div class=\"edge\" style=\"width: 16px; height: 240px; left: -15px; top: 3px; position: absolute;\"></div>");
-	$(".frame").before("<div class=\"edge\" style=\"width: 16px; height: 240px; right: -15px; top: 3px; position: absolute;\"></div>");
+	$(".gameLayer").css("cursor", "none");
+	$(".gameLayer").css("user-select", "none");
+	$(".gameLayer").before("<div class=\"edge\" style=\"width: 320px; height: 16px; left: 3px; top: -15px; position: absolute;\"></div>");
+	$(".gameLayer").before("<div class=\"edge\" style=\"width: 320px; height: 16px; left: 3px; bottom: -15px; position: absolute;\"></div>");
+	$(".gameLayer").before("<div class=\"edge\" style=\"width: 16px; height: 240px; left: -15px; top: 3px; position: absolute;\"></div>");
+	$(".gameLayer").before("<div class=\"edge\" style=\"width: 16px; height: 240px; right: -15px; top: 3px; position: absolute;\"></div>");
 	loadMap(json);
 }
 
@@ -43,8 +43,8 @@ function loadMap(json,startX,startY) {
 	}
 
 	playMusic(json);
-	$(".frame").append("<div class=\"map\" style=\"width: 320px; height: 240px;\"></div>");
-	$("title").replaceWith("<title>" + json.name + " - YouGee</title>");
+	$(".gameLayer").append("<div class=\"map\" style=\"width: 320px; height: 240px;\"></div>");
+	$("title").text(json.name + " - YouGee");
 
 	for (i = 1; eval("json.line" + i + " != undefined"); i++) {
 		for (j = 0; j <= eval("json.line" + i + ".length"); j++) {
@@ -64,7 +64,7 @@ function loadMap(json,startX,startY) {
 					$(".wall" + wallCount).css("z-index", "5");
 	}}}
 
-	$(".frame").css("background-image", "url(\"" + json.background + "\")");
+	$(".gameLayer").css("background-image", "url(\"" + json.background + "\")");
 	
 	for (l = 1; eval("json.overlay" + l + " != undefined"); l++) {
 		if (eval("json.overlay" + l + "[0] != 0")) {

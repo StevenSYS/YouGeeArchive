@@ -22,63 +22,89 @@
 	Version		0.1
 	License		LGPLv3
 */    
-    
-function loadMenu(json) {
-	$(".frame").append("<div class=\"linesets\"></div>");
-	$("title").replaceWith("<title>" + json.title + " - YouGee</title>");
+
+var menuList = [];
+
+function loadMenu(json, overlayGame) {
+	$("title").text(json.title + " - YouGee");
 	playMusic(json);
-	for (i = 1; eval("json.lineset" + i + " != undefined"); i++) {
-		eval("lineset = json.lineset" + i);
-		
-		for (k = 1; eval("lineset.html" + k + " != undefined"); k++)
-			$(".linesets").append(eval("lineset.html" + k));
-
-		if (lineset.image != undefined) {
-			if (lineset.cLink != undefined)
-				$(".linesets").append("<a href=\"" + lineset.cLink + "\"><img src=\"" + lineset.image + "\"></img></a>");
-			else
-				$(".linesets").append("<img src=\"" + lineset.image + "\"></img><br>");
-		}
-
-		for (j = 1; eval("lineset.line" + j + " != undefined"); j++) {
-			if (eval("lineset.cLink" + j) != undefined) {
-				if (eval("lineset.header" + j) != undefined)
-					$(".linesets").append("<h" + eval("lineset.header" + j) + "><a href=\"" + eval("lineset.cLink" + j) + "\">" + eval("lineset.line" + j) + "</a></h" + eval("lineset.header" + j) + "><p></p>");
+	$(".menuLayer").append("<div class=\"menuContainer\"></div>");
+	$.each(json, function(key, value) {
+		menuList.push(key + ":" + value);
+	})
+	for (var i = 0; i < menuList.length; i++) {
+		if (menuList[i].split(":")[0].indexOf("lineset") != -1) {
+			var currentLineset = menuList[i].split(":")[0];
+			var fullLineset = eval("json." + currentLineset);
+			if (fullLineset.image != undefined) {
+				if (fullLineset.cLink == undefined)
+					$(".menuContainer").append("<img src=\"" + fullLineset.image + "\">");
 				else
-					$(".linesets").append("<a href=\"" + eval("lineset.cLink" + j) + "\">" + eval("lineset.line" + j) + "</a><p></p>");
-			} else if (eval("lineset.header" + j) != undefined)
-				$(".linesets").append("<h" + eval("lineset.header" + j) + ">" + eval("lineset.line" + j) + "</h" + eval("lineset.header" + j) + ">");
-			else
-				$(".linesets").append("<p>" + eval("lineset.line" + j) + "</p>");
-		}
-
-		for (l = 1; eval("lineset.button" + l + " != undefined"); l++) {
-			if (eval("lineset.bLink" + l) == undefined)
-				$(".linesets").append("<div onclick=\"" + eval("lineset.cBLink" + l) + "\" class=\"button\">" + eval("lineset.button" + l) + "</div><br>");
-			else {
-				switch (eval("lineset.bLink" + l).toLowerCase()) {
-					case "disabled":
-						$(".linesets").append("<div class=\"button disabled\">" + eval("lineset.button" + l) + "</div><br>");
-						break;
-					default:
-						$(".linesets").append("<div onclick=\"location.href='" + eval("lineset.bLink" + l) + "'\" class=\"button\">" + eval("lineset.button" + l) + "</div><br>");
-						break;
-			}}
-			for (m = 1; eval("lineset.disabledButton" + m + " != undefined"); m++)
-				$(".linesets").append("<div class=\"button disabled\">" + eval("lineset.disabledButton" + m) + "</div><br>");
-	}}
-
-	if (json.css != undefined) {
-		$(".frame").css("color", json.css.color);
-		$("a").css("color", json.css.linkColor);
-		$(".frame").css("font-family", json.css.fontFamily);
-		$(".frame").css("font-size", json.css.fontSize);
-		$(".frame").css("text-align", json.css.textAlign);
-		$(".frame").css("line-height", json.css.lineHeight);
-		$(".frame").css("background-color", json.css.backgroundColor);
-		$(".frame").css("background-image", "url(\"" + json.css.backgroundImage + "\")");
-		$(".frame").css("overflow", json.css.overflow);
-		$(".frame").css("overflow-x", json.css.overflowX);
-		$(".frame").css("overflow-y", json.css.overflowY);
-		$(".frame").css("scrollbar-color", json.css.scrollBarColor);
-}}
+					$(".menuContainer").append("<a href=\"" + fullLineset.cLink + "\"><img src=\"" + fullLineset.image + "\"></a>");
+			}
+			$.each(fullLineset, function(key, value) {
+				if (key.indexOf("line") != -1) {
+					var textLink = eval("fullLineset.cLink" + key.replace("line", ""));
+					if (textLink == undefined) {
+						var textHeader = eval("fullLineset.header" + key.replace("line", ""));
+						if (textHeader == undefined)
+							$(".menuContainer").append("<p>" + value + "</p>");
+						else
+							$(".menuContainer").append("<h" + textHeader + ">" + value + "</h" + textHeader + ">");
+					} else
+						$(".menuContainer").append("<a href=\"" + textLink + "\">" + value + "</a><p></p>");
+				}
+				if (key.indexOf("html") != -1)
+					$(".menuContainer").append(value);
+				if (key.indexOf("button") != -1) {
+					var buttonLink = eval("fullLineset.bLink" + key.replace("button", ""));
+					var clickCommand = "";
+					var disabledButton = false;
+					if (buttonLink == undefined) {
+						var buttonLink = eval("fullLineset.cBLink" + key.replace("button", ""));
+						if (buttonLink != undefined)
+							clickCommand = buttonLink;
+					} else {
+						switch (buttonLink.toLowerCase()) {
+							case "disabled":
+								disabledButton = true;
+								break;
+							default:
+								clickCommand = "location.href = '" + buttonLink + "'";
+					}}
+					$(".menuContainer").append("<div class=\"button" + (disabledButton ? " disabled" : "") + "\" onClick=\"" + clickCommand + "\">" + value + "</div><br>");
+	}})}}
+	$.each(json.css, function(key, value) {
+		switch (key) {
+			case "color":
+				$(".menuLayer").css("color", value);
+				break;
+			case "linkColor":
+				$(".gameOverlay a").css("color", value);
+				break;
+			case "fontFamily": 
+				$(".menuLayer").css("font-family", value);
+				break;
+			case "fontSize":
+				$(".menuLayer").css("font-size", value);
+				break;
+			case "textAlign":
+				$(".menuLayer").css("textAlign", value);
+				break;
+			case "lineHeight": 
+				$(".menuLayer").css("line-height", value);
+				break;
+			case "backgroundColor":
+				$(".menuLayer").css("background-color", value);
+				break;
+			case "backgroundImage":
+				$(".menuLayer").css("background-image", "url(" + value + ")");
+				break;
+			case "overflow":
+				$(".menuLayer").css("overflow", value);
+				break;
+			case "scrollBarColor":
+				$(".menuLayer").css("scrollbar-color", value);
+				break;
+	}})
+} 

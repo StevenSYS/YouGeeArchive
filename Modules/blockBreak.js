@@ -44,18 +44,18 @@ highScore = 0;
 randomColor = "";
 
 function blockBreakInit() {
-	$(".frame").css("cursor", "none");
-	$(".frame").css("user-select", "none");
-	$("title").replaceWith("<title> Block Break - YouGee</title>");
+	$(".gameLayer").css("cursor", "none");
+	$(".gameLayer").css("user-select", "none");
+	$("title").text("Block Break - YouGee");
 	if (!$(".crt").length)
-		$(".frame").append("<div class=\"crt\"></div>");
-	$(".frame").before("<div class=\"edge\" style=\"width: 320px; height: 16px; left: 3px; top: -15px; position: absolute;\"></div>");
-	$(".frame").before("<div class=\"edge\" style=\"width: 320px; height: 16px; left: 3px; bottom: -15px; position: absolute;\"></div>");
-	$(".frame").before("<div class=\"edge\" style=\"width: 16px; height: 240px; left: -15px; top: 3px; position: absolute;\"></div>");
-	$(".frame").before("<div class=\"edge\" style=\"width: 16px; height: 240px; right: -15px; top: 3px; position: absolute;\"></div>");
-	$(".frame").before("<div class=\"timer\">" + timer + "</div>");
-	$(".frame").before("<div class=\"score\">0</div>");
-	$(".frame").before("<div class=\"highScore\">" + highScore + "</div>");
+		$(".gameLayer").append("<div class=\"crt\"></div>");
+	$(".gameLayer").before("<div class=\"edge\" style=\"width: 320px; height: 16px; left: 3px; top: -15px; position: absolute;\"></div>");
+	$(".gameLayer").before("<div class=\"edge\" style=\"width: 320px; height: 16px; left: 3px; bottom: -15px; position: absolute;\"></div>");
+	$(".gameLayer").before("<div class=\"edge\" style=\"width: 16px; height: 240px; left: -15px; top: 3px; position: absolute;\"></div>");
+	$(".gameLayer").before("<div class=\"edge\" style=\"width: 16px; height: 240px; right: -15px; top: 3px; position: absolute;\"></div>");
+	$(".gameLayer").before("<div class=\"timer\">" + timer + "</div>");
+	$(".gameLayer").before("<div class=\"score\">0</div>");
+	$(".gameLayer").before("<div class=\"highScore\">" + highScore + "</div>");
 	startBlockBreak();
 }
 
@@ -80,14 +80,14 @@ function startBlockBreak() {
 		$(".score").text(score);
 	}
 
-	$(".frame").append("<div class=\"dot\"></div>");
+	$(".gameLayer").append("<div class=\"dot\"></div>");
 
 	for (i = 0; i <= level + 4; i++) {
 		randomColor = (Math.random() * 0xFFFFFF << 0).toString(16).padStart(6, "0");
 		for (j = 0; j <= level; j++) {
 			blockWidth = 320 / (level + 1);
 			blockHeight = 240 / (level + 7);
-			$(".frame").append("<div class=\"block\" style=\"background-color: #" + randomColor + "; left: " + j * blockWidth + "px; top: " + i * blockHeight + "px; width:" + blockWidth + "px; height: " + blockHeight + "px;\"></div>");
+			$(".gameLayer").append("<div class=\"block\" style=\"background-color: #" + randomColor + "; left: " + j * blockWidth + "px; top: " + i * blockHeight + "px; width:" + blockWidth + "px; height: " + blockHeight + "px;\"></div>");
 	}}
 
 	bBInterval = setInterval(gameLoop, 1000 / fps);

@@ -74,8 +74,8 @@ function startGameLoop(json,startX,startY) {
 		playerSprite = "Assets/Images/Players/SG";
 
 
-	$(".frame").append("<div class=\"dashBar\"></div>");
-	$(".frame").append("<div class=\"speedBar\"></div>");
+	$(".gameLayer").append("<div class=\"dashBar\"></div>");
+	$(".gameLayer").append("<div class=\"speedBar\"></div>");
 	$(".map").before("<img src=\"" + playerSprite + "0.png\" class=\"player\" alt=\"player\"></img>");
 
 	if (URLParams.has("load") && !loadedSave) {

@@ -24,15 +24,15 @@
 */
 
 function intermissionInit(json) {
-	$(".frame").css("cursor", "none");
-	$(".frame").css("user-select", "none");
+	$(".gameLayer").css("cursor", "none");
+	$(".gameLayer").css("user-select", "none");
 	playIntermission(json);
 }
 
 function playIntermission(json) {
-	$("title").replaceWith("<title>" + json.title + " - YouGee</title>");
+	$("title").text(json.title + " - YouGee");
 	if (!$(".intermission").length)
-		$(".frame").append("<div class=\"intermission\" style=\"width: 320px; height: 240px;\"></div>");
+		$(".gameLayer").append("<div class=\"intermission\" style=\"width: 320px; height: 240px;\"></div>");
 	if ($(".intermissionVideo").length)
 		$(".intermissionVideo").remove();
 	if ($(".player").length) {

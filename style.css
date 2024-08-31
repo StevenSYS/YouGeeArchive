@@ -104,7 +104,18 @@ input[type=text] {
 	width: 16px;
 }
 
-.frame {
+.menuLayer {
+	height: 240px;
+	left: 50%;
+	overflow: hidden auto;
+	position: absolute;
+	top: 50%;
+	transform: translate(-50%, -50%);
+	width: 320px;
+	z-index: 1000;
+}
+
+.gameLayer {
 	height: 240px;
 	left: 50%;
 	overflow: hidden;
@@ -114,7 +125,7 @@ input[type=text] {
 	width: 320px;
 }
 
-.window {
+.frame {
 	background-image: url(Assets/Images/Frame.png);
 	height: 246px;
 	left: 50%;
