@@ -4,7 +4,7 @@
 	"music": {
 		"file": "Assets/Sounds/Music/Boss Fight.ogg",
 		"loop": true,
-		"volume": "1"
+		"volume": 100
 	},
 	"endIntermission": "KB3KEnd2"
 }

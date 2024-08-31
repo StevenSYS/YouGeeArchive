@@ -11,7 +11,7 @@
 	"music": {
 		"file": "Assets/Sounds/Music/Credits.ogg",
 		"loop": true,
-		"volume": 1
+		"volume": 100
 	},
 	"lineset1": {
 		"line1": "Credits:",

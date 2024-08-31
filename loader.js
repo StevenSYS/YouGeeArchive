@@ -19,9 +19,9 @@ const URLParams = new URLSearchParams(window.location.search);
 var loadedMap;
 
 $("body").append("<script src=\"jquery.overlaps.js\"></script>");
-$("body").append("<script src=\"Modules/saveGames.js\"></script>");
-$("body").append("<script src=\"Modules/soundAndMusic.js\"></script>");
-$("body").append("<script src=\"Modules/textPopups.js\"></script>");
+addModule("saveGames.js");
+addModule("soundAndMusic.js");
+addModule("textPopups.js");
 
 $(document).ready(function() {
 	$("body").on("contextmenu", function() {
@@ -32,24 +32,24 @@ $(document).ready(function() {
 		$.getJSON("Assets/Remove/" + URLParams.get("secret") + ".json", function(json) {
 			loadSecret(json);
 	})} else if (URLParams.has("blockBreak")) {
-		$("body").append("<script src=\"Modules/blockBreak.js\"></script>");
+		addModule("blockBreak.js");
 		blockBreakInit();
 	} else if (URLParams.has("menu")) {
-		$("body").append("<script src=\"Modules/menu.js\"></script>");
+		addModule("menu.js");
 		$.getJSON("Assets/Menus/" + URLParams.get("menu") + ".json", function(json) {
 			loadMenu(json);
 	})} else if (URLParams.has("startIntermission")) {
-		$("body").append("<script src=\"Modules/intermissionPlayer.js\"></script>");
+		addModule("intermissionPlayer.js");
 		$.getJSON("Assets/Intermissions/" + URLParams.get("startIntermission") + ".json", function(json) {
 			intermissionInit(json);
 	})} else if (URLParams.has("startMap")) {
-		$("body").append("<script src=\"Modules/mapLoader.js\"></script>");
-		$("body").append("<script src=\"Modules/gameLoop.js\"></script>");
+		addModule("mapLoader.js");
+		addModule("gameLoop.js");
 		$.getJSON("Assets/Maps/" + URLParams.get("startMap") + ".json", function(json) {
 			loadedMap = URLParams.get("startMap");
 			mapInit(json);
 	})} else {
-		$("body").append("<script src=\"Modules/intermissionPlayer.js\"></script>");
+		addModule("intermissionPlayer.js");
 		$.getJSON("Assets/Intermissions/Intro.json", function(json) {
 			intermissionInit(json);
 })}})

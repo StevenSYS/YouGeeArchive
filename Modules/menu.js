@@ -23,9 +23,9 @@
 	License		LGPLv3
 */    
 
-var menuList = [];
 
-function loadMenu(json, overlayGame) {
+function loadMenu(json) {
+	var menuList = [];
 	$("title").text(json.title + " - YouGee");
 	playMusic(json);
 	$(".menuLayer").append("<div class=\"menuContainer\"></div>");
@@ -80,7 +80,7 @@ function loadMenu(json, overlayGame) {
 				$(".menuLayer").css("color", value);
 				break;
 			case "linkColor":
-				$(".gameOverlay a").css("color", value);
+				$(".menuLayer a").css("color", value);
 				break;
 			case "fontFamily": 
 				$(".menuLayer").css("font-family", value);

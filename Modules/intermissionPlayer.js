@@ -61,8 +61,8 @@ function playIntermission(json) {
 		})} else if (json.endMap != undefined) {
 			$(".intermission").remove();
 			$.getJSON("Assets/Maps/" + json.endMap + ".json", function(jsonMap) {
-				$("body").append("<script src=\"Modules/mapLoader.js\"></script>");
-				$("body").append("<script src=\"Modules/gameLoop.js\"></script>");
+				addModule("mapLoader.js");
+				addModule("gameLoop.js");
 				loadedMap = json.endMap;
 				if ($("edge").length)
 					loadMap(jsonMap);

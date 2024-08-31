@@ -24,31 +24,36 @@
 */
 
 /* Booleans */
-downDown = false;
-enableDash = true;
-leftDown = false;
-loadedSave = false;
-playerAnim = false;
-exitDown = false;
-loadDown = false;
-rightDown = false;
-saveDown = false;
 ultra = false;
-upDown = false;
-wrongMap = false;
 
 /* Integers */
 dashTimeOut = 0;
-fps = 30;
-playerAnimFrame = 0;
-speed = 2;
 x = 0;
 y = 0;
-
-/* String */
-playerSprite = "";
+speed = 2;
 
 function startGameLoop(json,startX,startY) {
+	/* Booleans */
+	var downDown = false;
+	var enableDash = true;
+	var leftDown = false;
+	var loadedSave = false;
+	var playerAnim = false;
+	var exitDown = false;
+	var loadDown = false;
+	var rightDown = false;
+	var saveDown = false;
+	var upDown = false;
+	var wrongMap = false;
+	var menuLoaded = false;
+	
+	/* Integers */
+	var fps = 30;
+	var playerAnimFrame = 0;
+	
+	/* String */
+	var playerSprite = "";
+
 	if ($(".player").length) {
 		loadedSave = true;
 		clearInterval(gameInterval);
@@ -84,7 +89,7 @@ function startGameLoop(json,startX,startY) {
 			wrongMap = true;
 			textPopup("Loaded map is not the same as saved map!", "#f00", 0);
 		}
-		x = parseInt(localStorage.getItem(load).split(",")[0]);
+		x = parseInt(localStorage.getItem(load).split(",")[0]);	
 		y = parseInt(localStorage.getItem(load).split(",")[1]);
 		dashTimeOut = localStorage.getItem(load).split(",")[3];
 		speed = localStorage.getItem(load).split(",")[4];
@@ -122,7 +127,7 @@ function startGameLoop(json,startX,startY) {
 	}}, 3000 / fps);
 
 	$(document).keydown(function(event) {
-		if ($("video").length <= 0) {
+		if ($("video").length <= 0 && !menuLoaded) {
 			switch (event.keyCode) {
 				case 13: // Enter (Exit)
 					if (!exitDown)
@@ -151,14 +156,24 @@ function startGameLoop(json,startX,startY) {
 						for (i = 0; i < touchingOverlayExit.targets.length; i++) {
 							overlayNumber = eval("json.overlay" + touchingOverlayExit.targets[i].className.split(" ")[0].replace("oWall", ""));
 							if (overlayNumber[3]) {
-								if (overlayNumber[4] == "intermission") {
-									$.getJSON("Assets/Intermissions/" + overlayNumber[5] + ".json", function(jsonInter) {
-										playIntermission(jsonInter);
-								})} else if (overlayNumber[4] == "menu") {
-									location.href = "?menu=" + overlayNumber[5]; 
-								} else {
-									loadedMap = overlayNumber[5];
-									$.getJSON("Assets/Maps/" + overlayNumber[5] + ".json", function(jsonMap) {
+								switch (overlayNumber[4]) {
+									case "intermission":
+										addModule("intermissionPlayer.js");
+										$.getJSON("Assets/Intermissions/" + overlayNumber[5] + ".json", function(jsonInter) {
+											playIntermission(jsonInter);
+										})
+										break;
+									case "menu":
+										addModule("menu.js");
+										if (!menuLoaded) {
+											$.getJSON("Assets/Menus/" + overlayNumber[5] + ".json", function(jsonMenu) {
+												loadMenu(jsonMenu);
+												menuLoaded = true;
+										})}
+										break;
+									default:
+										loadedMap = overlayNumber[5];
+										$.getJSON("Assets/Maps/" + overlayNumber[5] + ".json", function(jsonMap) {
 											loadMap(jsonMap,overlayNumber[6],overlayNumber[7]);
 					})}}}}
 					break;
@@ -184,7 +199,14 @@ function startGameLoop(json,startX,startY) {
 						saveGame(1, 1, loadedMap);
 					saveDown = true;
 					break;
-	}}})
+	}} else {
+		leftDown = false;
+		upDown = false;
+		rightDown = false;
+		downDown = false;
+		loadDown = false;
+		saveDown = false;
+	}})
 		
 	$(document).keyup(function(event) {
 		switch (event.keyCode) {
@@ -252,29 +274,39 @@ function startGameLoop(json,startX,startY) {
   
 			touchingExit = $(".exit").overlaps($(".player"));
 			touchingOverlayExit = $(".overlay.exit").overlaps($(".player"));
-			if (touchingOverlayExit.targets.length) {	
+			if (touchingOverlayExit.targets.length) {
 				for (i = 0; i < touchingOverlayExit.targets.length; i++) {
 					overlayNumber = eval("json.overlay" + touchingOverlayExit.targets[i].className.split(" ")[0].replace("oWall", ""));
 					if (!overlayNumber[3]) {
-						if (overlayNumber[4] == "intermission") {
-							$.getJSON("Assets/Intermissions/" + overlayNumber[5] + ".json", function(jsonInter) {
+						switch (overlayNumber[4]) {
+							case "intermission":
+								addModule("intermissionPlayer.js");
+								$.getJSON("Assets/Intermissions/" + overlayNumber[5] + ".json", function(jsonInter) {
+									playIntermission(jsonInter);
+								})
+								break;
+							case "menu":
+								addModule("menu.js");
+								if (!menuLoaded) {
+									$.getJSON("Assets/Menus/" + overlayNumber[5] + ".json", function(jsonMenu) {
+										loadMenu(jsonMenu);
+										menuLoaded = true;
+								})}
+								break;
+							default:
+								loadedMap = overlayNumber[5];
+								$.getJSON("Assets/Maps/" + overlayNumber[5] + ".json", function(jsonMap) {
+									loadMap(jsonMap,overlayNumber[6],overlayNumber[7]);
+				})}}}} else if (touchingExit.targets.length) {
+					if (json.exitMenu != undefined) {
+						location.href = "?menu=" + json.exitMenu;
+					} else if (json.exitIntermission != undefined) {
+							$.getJSON("Assets/Intermissions/" + json.exitIntermission + ".json", function(jsonInter) {
 								playIntermission(jsonInter);
-						})} else if (overlayNumber[4] == "menu") {
-							location.href = "?menu=" + overlayNumber[5]; 
-						} else {
-							loadedMap = overlayNumber[5];
-							$.getJSON("Assets/Maps/" + overlayNumber[5] + ".json", function(jsonMap) {
-								loadMap(jsonMap,overlayNumber[6],overlayNumber[7]);
-			})}}}} else if (touchingExit.targets.length) {
-				if (json.exitMenu != undefined) {
-					location.href = "?menu=" + json.exitMenu;
-				} else if (json.exitIntermission != undefined) {
-						$.getJSON("Assets/Intermissions/" + json.exitIntermission + ".json", function(jsonInter) {
-							playIntermission(jsonInter);
-					})} else if (json.exitMap != undefined) {
-						loadedMap = json.exitMap;
-						$.getJSON("Assets/Maps/" + json.exitMap + ".json", function(jsonMap) {
-							loadMap(jsonMap);
+						})} else if (json.exitMap != undefined) {
+							loadedMap = json.exitMap;
+							$.getJSON("Assets/Maps/" + json.exitMap + ".json", function(jsonMap) {
+								loadMap(jsonMap);
 			})}}
 
 			$(".player").css("left", x);

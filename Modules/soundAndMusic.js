@@ -34,7 +34,7 @@ function playMusic(json) {
 				$(".music").remove(); 
 			$("body").append("<audio autoplay " + (json.music.loop ? "loop" : "") + " class=\"music\"><source src=\"" + json.music.file + "\"></source></video>"); 
 		} 
-		$(".music").prop("volume", json.music.volume);
+		$(".music").prop("volume", json.music.volume / 100);
 }}
 
 /* Sound */

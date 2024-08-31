@@ -4,8 +4,7 @@
 	"music": {
 		"file": "Assets/Sounds/Music/Boss Fight.ogg",
 		"loop": true,
-		"fileType": "audio/mpeg",
-		"volume": "1"
+		"volume": 100
 	},
 	"endMap": "Test/Old/Test"
 }
