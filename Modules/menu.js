@@ -106,5 +106,4 @@ function loadMenu(json, overlayGame) {
 			case "scrollBarColor":
 				$(".menuLayer").css("scrollbar-color", value);
 				break;
-	}})
-} 
+}})} 
