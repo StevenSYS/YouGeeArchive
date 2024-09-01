@@ -25,6 +25,7 @@
 
 /* Booleans */
 ultra = false;
+menuOpen = false;
 
 /* Integers */
 dashTimeOut = 0;
@@ -45,7 +46,7 @@ function startGameLoop(json,startX,startY) {
 	var saveDown = false;
 	var upDown = false;
 	var wrongMap = false;
-	var menuLoaded = false;
+	var inputWorking = false;
 	
 	/* Integers */
 	var fps = 30;
@@ -113,102 +114,107 @@ function startGameLoop(json,startX,startY) {
 	$(".player").css("left", x);
 	$(".player").css("top", y);
 
+	if (!inputWorking) 
+		startInput();
+
 	gameInterval = setInterval(gameLoop, 1000 / fps);
+	
 
-	walkInterval = setInterval(function() {
-		if (rightDown && leftDown || upDown && downDown)
-			$(".player").attr("src", "" + playerSprite + "2.png");
-		else if (playerAnim) {
-				playerAnimFrame += 1;
-				$(".player").attr("src", playerSprite + playerAnimFrame % 2 + ".png");
-			} else {
-				playerAnimFrame == 0;
-				$(".player").attr("src", playerSprite + "0.png");
-	}}, 3000 / fps);
+	function startInput() {
+		inputWorking = true;
 
-	$(document).keydown(function(event) {
-		if ($("video").length <= 0 && !menuLoaded) {
-			switch (event.keyCode) {
-				case 13: // Enter (Exit)
-					if (!exitDown)
-						window.location.href = "?menu=MainMenu";
-					exitDown = true;
-					break;	
-				case 16: // Shift (Dash)
-					if (speed <= 2 && dashTimeOut <= 0 && enableDash && (leftDown || upDown || rightDown || downDown)) {
-						ultra = false;
-						$(".dashBar").removeClass("ultra");
-						speed = 10;
-						dashTimeOut = 50;
-					}
-					break;
-				case 17: // Ctrl (Ultra Dash)
-					if (speed <= 2 && dashTimeOut <= 0 && enableUltraDash && (leftDown || upDown || rightDown || downDown)) {
-						ultra = true;
-						$(".dashBar").addClass("ultra");
-						speed = 14;
-						dashTimeOut = 65;
-					}
-					break;
-				case 32: // Space (Use)
-					touchingOverlayExit = $(".overlay.exit").overlaps($(".player"));
-					if (touchingOverlayExit.targets.length) {	
-						for (i = 0; i < touchingOverlayExit.targets.length; i++) {
-							overlayNumber = eval("json.overlay" + touchingOverlayExit.targets[i].className.split(" ")[0].replace("oWall", ""));
-							if (overlayNumber[3]) {
-								switch (overlayNumber[4]) {
-									case "intermission":
-										addModule("intermissionPlayer.js");
-										$.getJSON("Assets/Intermissions/" + overlayNumber[5] + ".json", function(jsonInter) {
-											playIntermission(jsonInter);
-										})
-										break;
-									case "menu":
-										addModule("menu.js");
-										if (!menuLoaded) {
-											$.getJSON("Assets/Menus/" + overlayNumber[5] + ".json", function(jsonMenu) {
-												loadMenu(jsonMenu);
-												menuLoaded = true;
-										})}
-										break;
-									default:
-										loadedMap = overlayNumber[5];
-										$.getJSON("Assets/Maps/" + overlayNumber[5] + ".json", function(jsonMap) {
-											loadMap(jsonMap,overlayNumber[6],overlayNumber[7]);
-					})}}}}
-					break;
-				case 37: // Left
-					leftDown = true;
-					break;
-				case 38: // Up
-					upDown = true;
-					break;
-				case 39: // Right
-					rightDown = true;
-					break;
-				case 40: // Down
-					downDown = true;
-					break;
-				case 76: // L (Load)
-					if (!loadDown)
-						saveGame(1, 2);
-					loadDown = true;
-					break;
-				case 83: // S (Save)
-					if (!saveDown && !wrongMap)
-						saveGame(1, 1, loadedMap);
-					saveDown = true;
-					break;
-	}} else {
-		leftDown = false;
-		upDown = false;
-		rightDown = false;
-		downDown = false;
-		loadDown = false;
-		saveDown = false;
-	}})
-		
-	$(document).keyup(function(event) {
+		playMusic(json);
+
+		walkInterval = setInterval(function() {
+			if (rightDown && leftDown || upDown && downDown)
+				$(".player").attr("src", "" + playerSprite + "2.png");
+			else if (playerAnim) {
+					playerAnimFrame += 1;
+					$(".player").attr("src", playerSprite + playerAnimFrame % 2 + ".png");
+				} else {
+					playerAnimFrame == 0;
+					$(".player").attr("src", playerSprite + "0.png");
+		}}, 3000 / fps);
+
+		document.addEventListener("keyup", keyupInput);
+		document.addEventListener("keydown", keydownInput);
+	}
+
+	function keydownInput(event) {
+		switch (event.keyCode) {
+			case 13: // Enter (Exit)
+				if (!exitDown)
+					window.location.href = "?menu=MainMenu";
+				exitDown = true;
+				break;	
+			case 16: // Shift (Dash)
+				if (speed <= 2 && dashTimeOut <= 0 && enableDash && (leftDown || upDown || rightDown || downDown)) {
+					ultra = false;
+					$(".dashBar").removeClass("ultra");
+					speed = 10;
+					dashTimeOut = 50;
+				}
+				break;
+			case 17: // Ctrl (Ultra Dash)
+				if (speed <= 2 && dashTimeOut <= 0 && enableUltraDash && (leftDown || upDown || rightDown || downDown)) {
+					ultra = true;
+					$(".dashBar").addClass("ultra");
+					speed = 14;
+					dashTimeOut = 65;
+				}
+				break;
+			case 32: // Space (Use)
+				touchingOverlayExit = $(".overlay.exit").overlaps($(".player"));
+				if (touchingOverlayExit.targets.length) {	
+					for (i = 0; i < touchingOverlayExit.targets.length; i++) {
+						overlayNumber = eval("json.overlay" + touchingOverlayExit.targets[i].className.split(" ")[0].replace("oWall", ""));
+						if (overlayNumber[3]) {
+							switch (overlayNumber[4]) {
+								case "intermission":
+									addModule("intermissionPlayer.js");
+									$.getJSON("Assets/Intermissions/" + overlayNumber[5] + ".json", function(jsonInter) {
+										playIntermission(jsonInter);
+									})
+									break;
+								case "menu":
+									addModule("menu.js");
+									if (!menuOpen) {
+										$.getJSON("Assets/Menus/" + overlayNumber[5] + ".json", function(jsonMenu) {
+											loadMenu(jsonMenu,true);
+											menuOpen = true;
+									})}
+									break;
+								default:
+									loadedMap = overlayNumber[5];
+									$.getJSON("Assets/Maps/" + overlayNumber[5] + ".json", function(jsonMap) {
+										loadMap(jsonMap,overlayNumber[6],overlayNumber[7]);
+				})}}}}
+				break;
+			case 37: // Left
+				leftDown = true;
+				break;
+			case 38: // Up
+				upDown = true;
+				break;
+			case 39: // Right
+				rightDown = true;
+				break;
+			case 40: // Down
+				downDown = true;
+				break;
+			case 76: // L (Load)
+				if (!loadDown)
+					saveGame(1, 2);
+				loadDown = true;
+				break;
+			case 83: // S (Save)
+				if (!saveDown && !wrongMap)
+					saveGame(1, 1, loadedMap);
+				saveDown = true;
+				break;
+	}}
+
+	function keyupInput(event) {
 		switch (event.keyCode) {
 			case 37: // Left
 				leftDown = false;
@@ -228,89 +234,105 @@ function startGameLoop(json,startX,startY) {
 			case 83: // S (Save)
 				saveDown = false;
 				break;
-	}})
+	}}
+	
+	function stopInput() {
+		clearInterval(walkInterval);
+		document.removeEventListener("keyup", keyupInput);
+		document.removeEventListener("keydown", keydownInput);
+		leftDown = false;
+		upDown = false;
+		downDown = false;
+		loadDown = false;
+		saveDown = false;
+		inputWorking = false;
+	}
 
 	function gameLoop() {
-		if (leftDown)
-			$(".player").css("transform", "scaleX(-1)");
-		else if (rightDown)
-			$(".player").css("transform", "scaleX(1)");
+		if (menuOpen == true && inputWorking)
+			stopInput();
+		else if (menuOpen == false && !inputWorking)
+			startInput();
+		else if (menuOpen == false && inputWorking) {
+			if (leftDown)
+				$(".player").css("transform", "scaleX(-1)");
+			else if (rightDown)
+				$(".player").css("transform", "scaleX(1)");
 
+			if (dashTimeOut > 0) {
+				$(".dashBar").css("width", dashTimeOut);
+				$(".dashBar").css("display", "block");
+				$(".dashBar").css("filter", "hue-rotate(" + dashTimeOut * 2 + "deg)");
+				dashTimeOut--;
+			} else
+				$(".dashBar").css("display", "none");
 
-		if (dashTimeOut > 0) {
-			$(".dashBar").css("width", dashTimeOut);
-			$(".dashBar").css("display", "block");
-			$(".dashBar").css("filter", "hue-rotate(" + dashTimeOut * 2 + "deg)");
-			dashTimeOut--;
-		} else
-			$(".dashBar").css("display", "none");
-
-		if (speed > 2) {
-			$(".speedBar").css("width", speed * 2);
-			$(".speedBar").css("display", "block");
-			speed--;
-		} else {
-			if (speed != 2)
-				speed = 2;
-			$(".speedBar").css("display", "none");
-		}
-
-		if (leftDown || upDown || rightDown || downDown) {
-			x += (rightDown - leftDown) * speed;
-			y += (downDown - upDown) * speed;
-			$(".player").css("left", x);
-			$(".player").css("top", y);
-			touchingWall = $(".wall").overlaps($(".player"));
-			touchingEdge = $(".edge").overlaps($(".player"));
-  
-			if (touchingWall.targets.length || touchingEdge.targets.length) {
-				x -= (rightDown - leftDown) * speed;
-				y -= (downDown - upDown) * speed;
-				speed = 2;
+			if (speed > 2) {
+				$(".speedBar").css("width", speed * 2);
+				$(".speedBar").css("display", "block");
+				speed--;
+			} else {
+				if (speed != 2)
+					speed = 2;
 				$(".speedBar").css("display", "none");
-				playerAnim = false;
-			} else  
-				playerAnim = true;
-  
-			touchingExit = $(".exit").overlaps($(".player"));
-			touchingOverlayExit = $(".overlay.exit").overlaps($(".player"));
-			if (touchingOverlayExit.targets.length) {
-				for (i = 0; i < touchingOverlayExit.targets.length; i++) {
-					overlayNumber = eval("json.overlay" + touchingOverlayExit.targets[i].className.split(" ")[0].replace("oWall", ""));
-					if (!overlayNumber[3]) {
-						switch (overlayNumber[4]) {
-							case "intermission":
-								addModule("intermissionPlayer.js");
-								$.getJSON("Assets/Intermissions/" + overlayNumber[5] + ".json", function(jsonInter) {
-									playIntermission(jsonInter);
-								})
-								break;
-							case "menu":
-								addModule("menu.js");
-								if (!menuLoaded) {
-									$.getJSON("Assets/Menus/" + overlayNumber[5] + ".json", function(jsonMenu) {
-										loadMenu(jsonMenu);
-										menuLoaded = true;
-								})}
-								break;
-							default:
-								loadedMap = overlayNumber[5];
-								$.getJSON("Assets/Maps/" + overlayNumber[5] + ".json", function(jsonMap) {
-									loadMap(jsonMap,overlayNumber[6],overlayNumber[7]);
-				})}}}} else if (touchingExit.targets.length) {
-					if (json.exitMenu != undefined) {
-						location.href = "?menu=" + json.exitMenu;
-					} else if (json.exitIntermission != undefined) {
-							$.getJSON("Assets/Intermissions/" + json.exitIntermission + ".json", function(jsonInter) {
-								playIntermission(jsonInter);
-						})} else if (json.exitMap != undefined) {
-							loadedMap = json.exitMap;
-							$.getJSON("Assets/Maps/" + json.exitMap + ".json", function(jsonMap) {
-								loadMap(jsonMap);
-			})}}
+			}
 
-			$(".player").css("left", x);
-			$(".player").css("top", y);
-		} else
-			playerAnim = false;
-}}
+			if (leftDown || upDown || rightDown || downDown) {
+				x += (rightDown - leftDown) * speed;
+				y += (downDown - upDown) * speed;
+				$(".player").css("left", x);
+				$(".player").css("top", y);
+				touchingWall = $(".wall").overlaps($(".player"));
+				touchingEdge = $(".edge").overlaps($(".player"));
+  
+				if (touchingWall.targets.length || touchingEdge.targets.length) {
+					x -= (rightDown - leftDown) * speed;
+					y -= (downDown - upDown) * speed;
+					speed = 2;
+					$(".speedBar").css("display", "none");
+					playerAnim = false;
+				} else  
+					playerAnim = true;
+  
+				touchingExit = $(".exit").overlaps($(".player"));
+				touchingOverlayExit = $(".overlay.exit").overlaps($(".player"));
+				if (touchingOverlayExit.targets.length) {
+					for (i = 0; i < touchingOverlayExit.targets.length; i++) {
+						overlayNumber = eval("json.overlay" + touchingOverlayExit.targets[i].className.split(" ")[0].replace("oWall", ""));
+						if (!overlayNumber[3]) {
+							switch (overlayNumber[4]) {
+								case "intermission":
+									addModule("intermissionPlayer.js");
+									$.getJSON("Assets/Intermissions/" + overlayNumber[5] + ".json", function(jsonInter) {
+										playIntermission(jsonInter);
+									})
+									break;
+								case "menu":
+									addModule("menu.js");
+									if (!menuOpen) {
+										$.getJSON("Assets/Menus/" + overlayNumber[5] + ".json", function(jsonMenu) {
+											loadMenu(jsonMenu,true);
+											menuOpen = true;
+									})}
+									break;
+								default:
+									loadedMap = overlayNumber[5];
+									$.getJSON("Assets/Maps/" + overlayNumber[5] + ".json", function(jsonMap) {
+										loadMap(jsonMap,overlayNumber[6],overlayNumber[7]);
+					})}}}} else if (touchingExit.targets.length) {
+						if (json.exitMenu != undefined) {
+							location.href = "?menu=" + json.exitMenu;
+						} else if (json.exitIntermission != undefined) {
+								$.getJSON("Assets/Intermissions/" + json.exitIntermission + ".json", function(jsonInter) {
+									playIntermission(jsonInter);
+							})} else if (json.exitMap != undefined) {
+								loadedMap = json.exitMap;
+								$.getJSON("Assets/Maps/" + json.exitMap + ".json", function(jsonMap) {
+									loadMap(jsonMap);
+				})}}
+
+				$(".player").css("left", x);
+				$(".player").css("top", y);
+			} else
+				playerAnim = false;
+}}}

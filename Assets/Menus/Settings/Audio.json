@@ -10,6 +10,6 @@
 		"line2": "Sound Volume: ##########",
 		"line3": "Music Volume: ##########",
 		"button1": "Go Back",
-		"bLink1": "?menu=Settings/Settings"
+		"menuBLink1": "Settings/Settings"
 	}
 }

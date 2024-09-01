@@ -29,12 +29,14 @@ function playMusic(json) {
 		if ($(".music").length) 
 			$(".music").remove();
 	} else {
-		if ($(".music source").attr("src") != json.music.file) {
-			if ($(".music").length)
-				$(".music").remove(); 
-			$("body").append("<audio autoplay " + (json.music.loop ? "loop" : "") + " class=\"music\"><source src=\"" + json.music.file + "\"></source></video>"); 
-		} 
-		$(".music").prop("volume", json.music.volume / 100);
+		if (json.music.continue == undefined || json.music.continue != true) {
+			if ($(".music source").attr("src") != json.music.file) {
+				if ($(".music").length)
+					$(".music").remove(); 
+				$("body").append("<audio autoplay " + (json.music.loop ? "loop" : "") + " class=\"music\"><source src=\"" + json.music.file + "\"></source></video>"); 
+		}}
+		if (json.music.volume != undefined) 
+			$(".music").prop("volume", json.music.volume / 100);
 }}
 
 /* Sound */

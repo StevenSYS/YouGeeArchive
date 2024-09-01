@@ -23,12 +23,20 @@
 	License		LGPLv3
 */    
 
+var openedMenus = [];
 
-function loadMenu(json) {
+function loadMenu(json, overlayGame) {
 	var menuList = [];
-	$("title").text(json.title + " - YouGee");
+	if (!overlayGame)
+		$("title").text(json.title + " - YouGee");
 	playMusic(json);
-	$(".menuLayer").append("<div class=\"menuContainer\"></div>");
+	if ($(".menuContainer").length) {
+		$(".menuContainer").empty();
+		$(".menuLayer").removeAttr("style");
+	} else
+		$(".menuLayer").append("<div class=\"menuContainer\"></div>");
+	openedMenus.push(json);
+	console.log(openedMenus);
 	$.each(json, function(key, value) {
 		menuList.push(key + ":" + value);
 	})
@@ -61,13 +69,27 @@ function loadMenu(json) {
 					var clickCommand = "";
 					var disabledButton = false;
 					if (buttonLink == undefined) {
-						var buttonLink = eval("fullLineset.cBLink" + key.replace("button", ""));
-						if (buttonLink != undefined)
-							clickCommand = buttonLink;
-					} else {
+						var buttonLink = eval("fullLineset.menuBLink" + key.replace("button", ""));
+						if (buttonLink != undefined) {
+							switch (buttonLink.toLowerCase()) {
+								case "back":
+									// clickCommand = "openedMenus.pop(); loadMenu(jsonMenu, true);";
+									break;
+								default:
+									clickCommand = "$.getJSON('Assets/Menus/" + buttonLink + ".json', function(jsonMenu) { loadMenu(jsonMenu, true); })";
+							}
+						} else {
+							var buttonLink = eval("fullLineset.cBLink" + key.replace("button", ""));
+							if (buttonLink != undefined)
+								clickCommand = buttonLink;
+					}} else {
 						switch (buttonLink.toLowerCase()) {
 							case "disabled":
 								disabledButton = true;
+								break;
+							case "backgame":
+								if (overlayGame)
+									clickCommand = "$('.menuContainer').empty(); $('.menuLayer').removeAttr('style'); menuOpen = false;";
 								break;
 							default:
 								clickCommand = "location.href = '" + buttonLink + "'";

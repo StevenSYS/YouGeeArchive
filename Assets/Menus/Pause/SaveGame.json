@@ -1,0 +1,23 @@
+{
+	"title": "Load Game",
+	"css": {
+		"backgroundImage": "Assets/Images/Backgrounds/FloppyDisk.png",
+		"color": "#fff",
+		"textAlign": "center"
+	},
+	"lineset1": {
+		"line1": "Save Game",
+		"button1": "Save 1",
+		"button2": "Save 2",
+		"button3": "Save 3",
+		"button4": "Save 4",
+		"button5": "Save 5",
+		"button6": "Go Back", 
+		"cBLink1": "saveGame(1, 1);",
+		"cBLink2": "saveGame(2, 1);",
+		"cBLink3": "saveGame(3, 1);",
+		"cBLink4": "saveGame(4, 1);",
+		"cBLink5": "saveGame(5, 1);",
+		"menuBLink6": "Pause/PauseMenu"
+	}
+}

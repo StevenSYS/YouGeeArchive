@@ -37,7 +37,7 @@
 		"cLink11": "https://libresprite.github.io",
 		"cLink12": "https://www.vim.org",
 		"cLink13": "https://archlinux.org",
-		"bLink1": "?menu=MainMenu"
+		"menuBLink1": "MainMenu"
 	},
 	"lineset2": {
 		"image": "Assets/Images/LGPLv3.png",

@@ -12,10 +12,10 @@
 		"button3": "Episode 3",
 		"button4": "Test Levels",
 		"button5": "Go Back",
-		"bLink1": "?menu=EpisodeSelection/Episode1",
+		"menuBLink1": "EpisodeSelection/Episode1",
 		"bLink2": "disabled",
 		"bLink3": "disabled",
-		"bLink4": "?menu=EpisodeSelection/TestLevels",
-		"bLink5": "?menu=MainMenu"
+		"menuBLink4": "EpisodeSelection/TestLevels",
+		"menuBLink5": "MainMenu"
 	}
 }

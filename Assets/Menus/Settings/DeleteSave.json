@@ -18,6 +18,6 @@
 		"cBLink3": "saveGame(3,3);",
 		"cBLink4": "saveGame(4,3);",
 		"cBLink5": "saveGame(5,3);",
-		"bLink6": "?menu=Settings/Settings"
+		"menuBLink6": "Settings/Settings"
 	}
 }

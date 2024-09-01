@@ -112,7 +112,7 @@ input[type=text] {
 	top: 50%;
 	transform: translate(-50%, -50%);
 	width: 320px;
-	z-index: 1000;
+	z-index: 100;
 }
 
 .gameLayer {
@@ -194,7 +194,6 @@ input[type=text] {
 
 .timer {
 	user-select: none;
-	cursor: none;
 	bottom: 8px;
 	left: 8px;
 	z-index: 100;
@@ -203,7 +202,6 @@ input[type=text] {
 
 .score {
 	user-select: none;
-	cursor: none;
 	bottom: 8px;
 	right: 8px;
 	z-index: 100;
@@ -212,7 +210,6 @@ input[type=text] {
 
 .highScore {
 	user-select: none;
-	cursor: none;
 	bottom: 24px;
 	right: 8px;
 	z-index: 100;

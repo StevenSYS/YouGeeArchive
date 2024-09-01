@@ -16,6 +16,6 @@
 		"bLink2": "?startMap=Test/Old/Test2",
 		"bLink3": "?startMap=Template",
 		"bLink4": "?startMap=Test/Prison/Prison1",
-		"bLink5": "?menu=EpisodeSelection/Episode"
+		"menuBLink5": "EpisodeSelection/Episode"
 	}
 }

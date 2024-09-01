@@ -18,6 +18,6 @@
 		"cBLink3": "saveGame(3, 2);",
 		"cBLink4": "saveGame(4, 2);",
 		"cBLink5": "saveGame(5, 2);",
-		"bLink6": "?menu=MainMenu"
+		"menuBLink6": "MainMenu"
 	}
 }

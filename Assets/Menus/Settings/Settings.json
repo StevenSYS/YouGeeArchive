@@ -13,10 +13,10 @@
 		"button3": "Delete Save Game",
 		"button4": "Dev Control Panel",
 		"button5": "Go Back",
-		"bLink1": "?menu=Settings/Audio",
-		"bLink2": "?menu=Settings/Controls",
-		"bLink3": "?menu=Settings/DeleteSave",
-		"bLink4": "?menu=Settings/Dev",
-		"bLink5": "?menu=MainMenu"
+		"menuBLink1": "Settings/Audio",
+		"menuBLink2": "Settings/Controls",
+		"menuBLink3": "Settings/DeleteSave",
+		"menuBLink4": "Settings/Dev",
+		"menuBLink5": "MainMenu"
 	}
 }
