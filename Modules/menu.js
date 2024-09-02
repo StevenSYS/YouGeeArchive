@@ -39,7 +39,7 @@ function loadMenu(json, overlayGame, fileName) {
 	console.log(openedMenus);
 	$.each(json, function(key, value) {
 		menuList.push(key + ":" + value);
-	})
+	});
 	for (var i = 0; i < menuList.length; i++) {
 		if (menuList[i].split(":")[0].indexOf("lineset") != -1) {
 			var currentLineset = menuList[i].split(":")[0];
@@ -73,10 +73,10 @@ function loadMenu(json, overlayGame, fileName) {
 						if (buttonLink != undefined) {
 							switch (buttonLink.toLowerCase()) {
 								case "back":
-									clickCommand = "$.getJSON('" + openedMenus[openedMenus.length - 2] + "', function(jsonMenu) { openedMenus.pop(); openedMenus.pop(); loadMenu(jsonMenu, true, '" + openedMenus[openedMenus.length - 2] + "'); })";
+									clickCommand = "$.getJSON('" + openedMenus[openedMenus.length - 2] + "', function(jsonMenu) { openedMenus.pop(); openedMenus.pop(); loadMenu(jsonMenu, true, '" + openedMenus[openedMenus.length - 2] + "'); });";
 									break;
 								default:
-									clickCommand = "$.getJSON('Assets/Menus/" + buttonLink + ".json', function(jsonMenu) { loadMenu(jsonMenu, true, 'Assets/Menus/" + buttonLink + ".json'); })";
+									clickCommand = "$.getJSON('Assets/Menus/" + buttonLink + ".json', function(jsonMenu) { loadMenu(jsonMenu, true, 'Assets/Menus/" + buttonLink + ".json'); });";
 							}
 						} else {
 							var buttonLink = eval("fullLineset.cBLink" + key.replace("button", ""));
@@ -95,7 +95,7 @@ function loadMenu(json, overlayGame, fileName) {
 								clickCommand = "location.href = '" + buttonLink + "'";
 					}}
 					$(".menuContainer").append("<div class=\"button" + (disabledButton ? " disabled" : "") + "\" onClick=\"" + clickCommand + "\">" + value + "</div><br>");
-	}})}}
+	}});}}
 	$.each(json.css, function(key, value) {
 		switch (key) {
 			case "color":
@@ -128,4 +128,4 @@ function loadMenu(json, overlayGame, fileName) {
 			case "scrollBarColor":
 				$(".menuLayer").css("scrollbar-color", value);
 				break;
-}})} 
+}});} 

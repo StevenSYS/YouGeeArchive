@@ -26,30 +26,30 @@ addModule("textPopups.js");
 $(document).ready(function() {
 	$("body").on("contextmenu", function() {
 		return false;
-	})
+	});
 	if (URLParams.has("secret")) {
 		$("body").append("<script src=\"Assets/Remove/secret.js\"></script>");
 		$.getJSON("Assets/Remove/" + URLParams.get("secret") + ".json", function(json) {
 			loadSecret(json);
-	})} else if (URLParams.has("blockBreak")) {
+	});} else if (URLParams.has("blockBreak")) {
 		addModule("blockBreak.js");
 		blockBreakInit();
 	} else if (URLParams.has("menu")) {
 		addModule("menu.js");
 		$.getJSON("Assets/Menus/" + URLParams.get("menu") + ".json", function(json) {
 			loadMenu(json, false, "Assets/Menus/" + URLParams.get("menu") + ".json")
-	})} else if (URLParams.has("startIntermission")) {
+	});} else if (URLParams.has("startIntermission")) {
 		addModule("intermissionPlayer.js");
 		$.getJSON("Assets/Intermissions/" + URLParams.get("startIntermission") + ".json", function(json) {
 			intermissionInit(json);
-	})} else if (URLParams.has("startMap")) {
+	});} else if (URLParams.has("startMap")) {
 		addModule("mapLoader.js");
 		addModule("gameLoop.js");
 		$.getJSON("Assets/Maps/" + URLParams.get("startMap") + ".json", function(json) {
 			loadedMap = URLParams.get("startMap");
 			mapInit(json);
-	})} else {
+	});} else {
 		addModule("intermissionPlayer.js");
 		$.getJSON("Assets/Intermissions/Intro.json", function(json) {
 			intermissionInit(json);
-})}})
+});}});

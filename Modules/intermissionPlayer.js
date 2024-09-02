@@ -58,7 +58,7 @@ function playIntermission(json) {
 		} else if (json.endIntermission != undefined) {
 			$.getJSON("Assets/Intermissions/" + json.endIntermission + ".json", function(jsonIM) {
 				playIntermission(jsonIM);
-		})} else if (json.endMap != undefined) {
+		});} else if (json.endMap != undefined) {
 			$(".intermission").remove();
 			$.getJSON("Assets/Maps/" + json.endMap + ".json", function(jsonMap) {
 				addModule("mapLoader.js");
@@ -68,4 +68,4 @@ function playIntermission(json) {
 					loadMap(jsonMap);
 				else
 					mapInit(jsonMap);
-})}})}
+});}});}

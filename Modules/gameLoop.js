@@ -184,7 +184,7 @@ function startGameLoop(json,startX,startY) {
 										$.getJSON("Assets/Menus/" + overlayNumber[5] + ".json", function(jsonMenu) {
 											loadMenu(jsonMenu,true,"Assets/Menus/" + overlayNumber[5] + ".json");
 											menuOpen = true;
-									});;}
+									});}
 									break;
 								default:
 									loadedMap = overlayNumber[5];

@@ -113,7 +113,7 @@ function startBlockBreak() {
 			case 40: // Down
 				direction = 4;
 				break;
-	}})
+	}});
 
 	function gameLoop() {
 		if (timer > 0 && timerStart) {
