@@ -142,9 +142,13 @@ function startGameLoop(json,startX,startY) {
 
 	function keydownInput(event) {
 		switch (event.keyCode) {
-			case 13: // Enter (Exit)
-				if (!exitDown)
-					window.location.href = "?menu=MainMenu";
+			case 13: // Enter (Pause)
+				addModule("menu.js");
+				if (!exitDown) {
+					$.getJSON("Assets/Menus/Pause/PauseMenu.json", function(jsonMenu) {
+						loadMenu(jsonMenu,true,"Assets/Menus/Pause/PauseMenu.json");
+						menuOpen = true;
+				});}
 				exitDown = true;
 				break;	
 			case 16: // Shift (Dash)
@@ -174,21 +178,21 @@ function startGameLoop(json,startX,startY) {
 									addModule("intermissionPlayer.js");
 									$.getJSON("Assets/Intermissions/" + overlayNumber[5] + ".json", function(jsonInter) {
 										playIntermission(jsonInter);
-									})
+									});
 									break;
 								case "menu":
 									addModule("menu.js");
 									if (!menuOpen) {
 										$.getJSON("Assets/Menus/" + overlayNumber[5] + ".json", function(jsonMenu) {
-											loadMenu(jsonMenu,true, "Assets/Menus/" + overlayNumber[5] + ".json");
+											loadMenu(jsonMenu,true,"Assets/Menus/" + overlayNumber[5] + ".json");
 											menuOpen = true;
-									})}
+									});;}
 									break;
 								default:
 									loadedMap = overlayNumber[5];
 									$.getJSON("Assets/Maps/" + overlayNumber[5] + ".json", function(jsonMap) {
 										loadMap(jsonMap,overlayNumber[6],overlayNumber[7]);
-				})}}}}
+				});}}}}
 				break;
 			case 37: // Left
 				leftDown = true;
@@ -216,6 +220,9 @@ function startGameLoop(json,startX,startY) {
 
 	function keyupInput(event) {
 		switch (event.keyCode) {
+			case 13: // Enter (Pause)
+				exitDown = false;
+				break;
 			case 37: // Left
 				leftDown = false;
 				break;
@@ -240,6 +247,7 @@ function startGameLoop(json,startX,startY) {
 		clearInterval(walkInterval);
 		document.removeEventListener("keyup", keyupInput);
 		document.removeEventListener("keydown", keydownInput);
+		exitDown = false;
 		leftDown = false;
 		upDown = false;
 		downDown = false;
@@ -305,7 +313,7 @@ function startGameLoop(json,startX,startY) {
 									addModule("intermissionPlayer.js");
 									$.getJSON("Assets/Intermissions/" + overlayNumber[5] + ".json", function(jsonInter) {
 										playIntermission(jsonInter);
-									})
+									});
 									break;
 								case "menu":
 									addModule("menu.js");
@@ -313,23 +321,23 @@ function startGameLoop(json,startX,startY) {
 										$.getJSON("Assets/Menus/" + overlayNumber[5] + ".json", function(jsonMenu) {
 											loadMenu(jsonMenu,true, "Assets/Menus/" + overlayNumber[5] + ".json");
 											menuOpen = true;
-									})}
+									});}
 									break;
 								default:
 									loadedMap = overlayNumber[5];
 									$.getJSON("Assets/Maps/" + overlayNumber[5] + ".json", function(jsonMap) {
 										loadMap(jsonMap,overlayNumber[6],overlayNumber[7]);
-					})}}}} else if (touchingExit.targets.length) {
+					});}}}} else if (touchingExit.targets.length) {
 						if (json.exitMenu != undefined) {
 							location.href = "?menu=" + json.exitMenu;
 						} else if (json.exitIntermission != undefined) {
 								$.getJSON("Assets/Intermissions/" + json.exitIntermission + ".json", function(jsonInter) {
 									playIntermission(jsonInter);
-							})} else if (json.exitMap != undefined) {
+							});} else if (json.exitMap != undefined) {
 								loadedMap = json.exitMap;
 								$.getJSON("Assets/Maps/" + json.exitMap + ".json", function(jsonMap) {
 									loadMap(jsonMap);
-				})}}
+				});}}
 
 				$(".player").css("left", x);
 				$(".player").css("top", y);
