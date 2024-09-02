@@ -81,7 +81,7 @@ function startGameLoop(json,startX,startY) {
 
 	$(".gameLayer").append("<div class=\"dashBar\"></div>");
 	$(".gameLayer").append("<div class=\"speedBar\"></div>");
-	$(".map").before("<img src=\"" + playerSprite + "0.png\" class=\"player\" alt=\"player\"></img>");
+	$(".map").before("<img src=\"" + playerSprite + "0.png\" style=\"transform: scaleX(" + (facingLeft ? "-" : "" ) + "1);\" class=\"player\" alt=\"player\"></img>");
 
 	if (URLParams.has("load") && !loadedSave) {
 		load = eval("\"save" + URLParams.get("load") + "\"");
@@ -94,7 +94,12 @@ function startGameLoop(json,startX,startY) {
 		dashTimeOut = localStorage.getItem(load).split(",")[3];
 		speed = localStorage.getItem(load).split(",")[4];
 		ultra = localStorage.getItem(load).split(",")[5];
-		if (ultra == "true")
+		facingLeft = localStorage.getItem(load).split(",")[6];
+		if (facingLeft)
+			$(".player").css("transform", "scaleX(-1)");
+		else
+			$(".player").css("transform", "scaleX(1)");
+		if (ultra)
 			$(".dashBar").addClass("ultra");
 	} else if (startX == undefined && startY == undefined) {
 			x = json.startPos[0];
@@ -118,7 +123,6 @@ function startGameLoop(json,startX,startY) {
 
 	gameInterval = setInterval(gameLoop, 1000 / fps);
 	
-
 	function startInput() {
 		inputWorking = true;
 
@@ -244,9 +248,9 @@ function startGameLoop(json,startX,startY) {
 			startInput();
 		else if (menuOpen == false && inputWorking) {
 			if (leftDown)
-				$(".player").css("transform", "scaleX(-1)");
+				facingLeft = true;
 			else if (rightDown)
-				$(".player").css("transform", "scaleX(1)");
+				facingLeft = false;
 
 			if (dashTimeOut > 0) {
 				$(".dashBar").css("width", dashTimeOut);
@@ -267,6 +271,11 @@ function startGameLoop(json,startX,startY) {
 			}
 
 			if (leftDown || upDown || rightDown || downDown) {
+				if (facingLeft)
+					$(".player").css("transform", "scaleX(-1)");
+				else
+					$(".player").css("transform", "scaleX(1)");
+
 				x += (rightDown - leftDown) * speed;
 				y += (downDown - upDown) * speed;
 				$(".player").css("left", x);

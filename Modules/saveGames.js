@@ -28,7 +28,8 @@ saveList = [	"x",
 		"loadedMap",
 		"dashTimeOut",
  		"speed",
-		"ultra"];
+		"ultra",
+		"facingLeft"];
 
 function saveGame(saveNumber, option, map) {
 	save = eval("\"save" + saveNumber + "\"");
