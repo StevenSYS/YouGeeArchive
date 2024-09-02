@@ -41,9 +41,7 @@ function startGameLoop(json,startX,startY) {
 	var loadedSave = false;
 	var playerAnim = false;
 	var exitDown = false;
-	var loadDown = false;
 	var rightDown = false;
-	var saveDown = false;
 	var upDown = false;
 	var wrongMap = false;
 	var inputWorking = false;
@@ -206,16 +204,6 @@ function startGameLoop(json,startX,startY) {
 			case 40: // Down
 				downDown = true;
 				break;
-			case 76: // L (Load)
-				if (!loadDown)
-					saveGame(1, 2);
-				loadDown = true;
-				break;
-			case 83: // S (Save)
-				if (!saveDown && !wrongMap)
-					saveGame(1, 1, loadedMap);
-				saveDown = true;
-				break;
 	}}
 
 	function keyupInput(event) {
@@ -235,12 +223,6 @@ function startGameLoop(json,startX,startY) {
 			case 40: // Down
 				downDown = false;
 				break;
-			case 76: // L (Load)
-				loadDown = false;
-				break;
-			case 83: // S (Save)
-				saveDown = false;
-				break;
 	}}
 	
 	function stopInput() {
@@ -251,8 +233,6 @@ function startGameLoop(json,startX,startY) {
 		leftDown = false;
 		upDown = false;
 		downDown = false;
-		loadDown = false;
-		saveDown = false;
 		inputWorking = false;
 	}
 
