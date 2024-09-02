@@ -36,7 +36,6 @@ function loadMenu(json, overlayGame, fileName) {
 	} else
 		$(".menuLayer").append("<div class=\"menuContainer\"></div>");
 	openedMenus.push(fileName);
-	console.log(openedMenus);
 	$.each(json, function(key, value) {
 		menuList.push(key + ":" + value);
 	});

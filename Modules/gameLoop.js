@@ -26,6 +26,7 @@
 /* Booleans */
 ultra = false;
 menuOpen = false;
+facingLeft = false;
 
 /* Integers */
 dashTimeOut = 0;
