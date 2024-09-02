@@ -5,13 +5,16 @@
 		"color": "#fff",
 		"textAlign": "center"
 	},
+	"music": {
+		"continue": true
+	},
 	"lineset1": {
-		"line1": "Do you want to see the story?",
+		"line1": "Do you want to read the story?",
 		"button1": "Yes",
 		"button2": "No",
 		"button3": "Go Back",
 		"bLink1": "disabled",
 		"bLink2": "?startMap=Episode1/Entering",
-		"menuBLink3": "EpisodeSelection/Episode"
+		"menuBLink3": "Back"
 	}
 }
