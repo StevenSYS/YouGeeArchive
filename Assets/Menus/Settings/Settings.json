@@ -6,6 +6,9 @@
 		"textAlign": "center",
 		"scrollBarColor": "#808080 #404040"
 	},
+	"music": {
+		"continue": true
+	},
 	"lineset1": {
 		"line1": "Settings",
 		"button1": "Audio",
@@ -17,6 +20,6 @@
 		"menuBLink2": "Settings/Controls",
 		"menuBLink3": "Settings/DeleteSave",
 		"menuBLink4": "Settings/Dev",
-		"menuBLink5": "MainMenu"
+		"menuBLink5": "back"
 	}
 }

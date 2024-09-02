@@ -23,9 +23,25 @@
 	License		LGPLv3
 */
 
-/* Integers */
-highScore = 0;
+/* Booleans */
+reset = false;
+timerStart = false;
+exitDown = false;
+ 
+/* Intergers */
+fps = 30;
+blockWidth = 0;
+blockHeight = 0;
+dotX = 156;
+dotY = 230;
+direction = 0;
+level = 1;
 timer = 500;
+score = 0;
+highScore = 0;
+ 
+/* Strings */
+randomColor = "";
 
 function blockBreakInit() {
 	$(".gameLayer").css("cursor", "none");
@@ -44,24 +60,6 @@ function blockBreakInit() {
 }
 
 function startBlockBreak() {
-	/* Booleans */
-	var reset = false;
-	var timerStart = false;
-	var exitDown = false;
-	 
-	/* Intergers */
-	var fps = 30;
-	var blockWidth = 0;
-	var blockHeight = 0;
-	var dotX = 156;
-	var dotY = 230;
-	var direction = 0;
-	var level = 1;
-	var score = 0;
-	 
-	/* Strings */
-	var randomColor = "";
-
 	if (localStorage.getItem("bBHighScore") == undefined)
 		localStorage.setItem("bBHighScore", 0);
 	highScore = localStorage.getItem("bBHighScore");

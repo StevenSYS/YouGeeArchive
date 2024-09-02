@@ -25,7 +25,7 @@
 
 var openedMenus = [];
 
-function loadMenu(json, overlayGame) {
+function loadMenu(json, overlayGame, fileName) {
 	var menuList = [];
 	if (!overlayGame)
 		$("title").text(json.title + " - YouGee");
@@ -35,7 +35,7 @@ function loadMenu(json, overlayGame) {
 		$(".menuLayer").removeAttr("style");
 	} else
 		$(".menuLayer").append("<div class=\"menuContainer\"></div>");
-	openedMenus.push(json);
+	openedMenus.push(fileName);
 	console.log(openedMenus);
 	$.each(json, function(key, value) {
 		menuList.push(key + ":" + value);
@@ -73,10 +73,10 @@ function loadMenu(json, overlayGame) {
 						if (buttonLink != undefined) {
 							switch (buttonLink.toLowerCase()) {
 								case "back":
-									// clickCommand = "openedMenus.pop(); loadMenu(jsonMenu, true);";
+									clickCommand = "$.getJSON('" + openedMenus[openedMenus.length - 2] + "', function(jsonMenu) { openedMenus.pop(); openedMenus.pop(); loadMenu(jsonMenu, true, '" + openedMenus[openedMenus.length - 2] + "'); })";
 									break;
 								default:
-									clickCommand = "$.getJSON('Assets/Menus/" + buttonLink + ".json', function(jsonMenu) { loadMenu(jsonMenu, true); })";
+									clickCommand = "$.getJSON('Assets/Menus/" + buttonLink + ".json', function(jsonMenu) { loadMenu(jsonMenu, true, 'Assets/Menus/" + buttonLink + ".json'); })";
 							}
 						} else {
 							var buttonLink = eval("fullLineset.cBLink" + key.replace("button", ""));

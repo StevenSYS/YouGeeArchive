@@ -15,7 +15,7 @@
 		"menuBLink1": "EpisodeSelection/Episode",
 		"menuBLink2": "LoadGame",
 		"menuBLink3": "Settings/Settings",
-		"menuBLink4": "Break",
+		"bLink4": "?blockBreak",
 		"menuBLink5": "Credits"
 	}
 }

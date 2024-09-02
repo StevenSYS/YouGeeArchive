@@ -5,11 +5,14 @@
 		"color": "#fff",
 		"textAlign": "center"
 	},
+	"music": {
+		"continue": true
+	},
 	"lineset1": {
 		"line1": "Audio (Placeholder)",
 		"line2": "Sound Volume: ##########",
 		"line3": "Music Volume: ##########",
 		"button1": "Go Back",
-		"menuBLink1": "Settings/Settings"
+		"menuBLink1": "back"
 	}
 }

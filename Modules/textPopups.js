@@ -23,15 +23,18 @@
 	License		LGPLv3
 */
 
-popupNumber = 0;
+var popupNumber = 0;
 
 function textPopup(text, color, time) {
-	popupNumber++
-	$(".menuLayer").append("<div class=\"textPopup tP" + popupNumber + "\" style=\"color: " + color + ";\">" + text + "</div>");
-	if (time > 0) {
-		let currentPopup = popupNumber;
-		setTimeout(function() {
-			$(".tP" + currentPopup).remove();
-		},time * 1000);
-	}
-}
+	if ($(".textPopup").length) {
+		var currentPopup = popupNumber
+		$(".tP" + currentPopup).css("color", color);
+		$(".tP" + currentPopup).text(text);
+	} else {
+		popupNumber++;
+		$(".menuLayer").append("<div class=\"textPopup tP" + popupNumber + "\" style=\"color: " + color + ";\">" + text + "</div>");
+		if (time > 0) {
+			var currentPopup = popupNumber;
+			setTimeout(function() {
+				$(".tP" + currentPopup).remove();
+},time * 1000);}}}

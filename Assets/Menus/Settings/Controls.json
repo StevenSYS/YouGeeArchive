@@ -5,6 +5,9 @@
 		"color": "#fff",
 		"textAlign": "center"
 	},
+	"music": {
+		"continue": true
+	},
 	"lineset1": {
 		"line1": "Controls (Placeholder)",
 		"line2": "Arrow Keys - Move",
@@ -12,6 +15,6 @@
 		"line4": "Ctrl/Control - Ultra Dash",
 		"line5": "Space - Use",
 		"button1": "Go Back",
-		"menuBLink1": "Settings/Settings"
+		"menuBLink1": "back"
 	}
 }

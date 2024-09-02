@@ -37,7 +37,7 @@ $(document).ready(function() {
 	} else if (URLParams.has("menu")) {
 		addModule("menu.js");
 		$.getJSON("Assets/Menus/" + URLParams.get("menu") + ".json", function(json) {
-			loadMenu(json);
+			loadMenu(json, false, "Assets/Menus/" + URLParams.get("menu") + ".json")
 	})} else if (URLParams.has("startIntermission")) {
 		addModule("intermissionPlayer.js");
 		$.getJSON("Assets/Intermissions/" + URLParams.get("startIntermission") + ".json", function(json) {

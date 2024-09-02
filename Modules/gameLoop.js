@@ -180,7 +180,7 @@ function startGameLoop(json,startX,startY) {
 									addModule("menu.js");
 									if (!menuOpen) {
 										$.getJSON("Assets/Menus/" + overlayNumber[5] + ".json", function(jsonMenu) {
-											loadMenu(jsonMenu,true);
+											loadMenu(jsonMenu,true, "Assets/Menus/" + overlayNumber[5] + ".json");
 											menuOpen = true;
 									})}
 									break;
@@ -311,7 +311,7 @@ function startGameLoop(json,startX,startY) {
 									addModule("menu.js");
 									if (!menuOpen) {
 										$.getJSON("Assets/Menus/" + overlayNumber[5] + ".json", function(jsonMenu) {
-											loadMenu(jsonMenu,true);
+											loadMenu(jsonMenu,true, "Assets/Menus/" + overlayNumber[5] + ".json");
 											menuOpen = true;
 									})}
 									break;

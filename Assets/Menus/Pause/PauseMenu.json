@@ -17,8 +17,8 @@
 		"button5": "Quit Game",
 		"button6": "Unpause",
 		"bLink1": "?menu=EpisodeSelection/Episode",
-		"menuBLink2": "Pause/Settings/Settings",
-		"menuBLink3": "Pause/LoadGame",
+		"menuBLink2": "Settings/Settings",
+		"menuBLink3": "LoadGame",
 		"menuBLink4": "Pause/SaveGame",
 		"bLink5": "?menu=MainMenu",
 		"bLink6": "backGame"

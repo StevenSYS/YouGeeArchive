@@ -23,6 +23,6 @@
 		"cBLink2": "location.href = '?menu=' + $('.menu').val();",
 		"cBLink3": "location.href = '?startIntermission=' + $('.intermission').val();",
 		"cBLink4": "location.href = '?secret=' + $('.secret').val();",
-		"menuBLink5": "Settings/Settings"
+		"menuBLink5": "back"
 	}
 }
