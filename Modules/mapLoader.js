@@ -66,6 +66,6 @@ function loadMap(json, startX, startY) {
 				if (json.textures[currentOverlay[2] - 1].replace(/[^<>]+/g, "").length)
 					blockType = json.textures[currentOverlay[2] - 1].replace(/[^<>]+/g, "").replace(">", " floor").replace("<", " exit");
 				$(".map").append("<div class=\"overlay" + i + " overlay" + blockType + "\" style=\"top: " + (currentOverlay[1] - 1) * 16 + "px; left: " + (currentOverlay[0] - 1) * 16 + "px; " + (json.textures[currentOverlay[2] - 1].indexOf("^") == -1 ? "" : "z-index: 100; ") + "background-image: url('" + json.textures[currentOverlay[2] - 1].replace(/[<>^]+/g, "") + "')\"></div>");
+		}}
 		startGameLoop(json, startX, startY);
-	}}}
-}
+}}
