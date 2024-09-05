@@ -48,23 +48,24 @@ function loadMap(json, startX, startY) {
 		if (key.indexOf("javascript") != -1)
 			eval(value);
 	});
-	for (var i = 1; i <= 15; i++) {
-		var currentLine = eval("json.line" + i);
-		for (var j = 0; j < 20; j++) {
-			var blockType = " wall";
-			blockCount++;
-			if (currentLine[j] != 0) {
-				if (json.textures[currentLine[j] - 1].replace(/[^<>]+/g, "").length)
-					blockType = json.textures[currentLine[j] - 1].replace(/[^<>]+/g, "").replace(">", " floor").replace("<", " exit");
-				$(".map").append("<div class=\"wall" + blockCount + blockType + "\" style=\"top: " + (i - 1) * 16 + "px; left: " + j * 16 + "px; " + (json.textures[currentLine[j] - 1].indexOf("^") == -1 ? "" : "z-index: 100; ") + "background-image: url('" + json.textures[currentLine[j] - 1].replace(/[<>^]+/g, "") + "')\"></div>");
+	if (json.line1 != undefined) {
+		for (var i = 1; i <= 15; i++) {
+			var currentLine = eval("json.line" + i);
+			for (var j = 0; j < 20; j++) {
+				var blockType = " wall";
+				blockCount++;
+				if (currentLine[j] != 0) {
+					if (json.textures[currentLine[j] - 1].replace(/[^<>]+/g, "").length)
+						blockType = json.textures[currentLine[j] - 1].replace(/[^<>]+/g, "").replace(">", " floor").replace("<", " exit");
+					$(".map").append("<div class=\"wall" + blockCount + blockType + "\" style=\"top: " + (i - 1) * 16 + "px; left: " + j * 16 + "px; " + (json.textures[currentLine[j] - 1].indexOf("^") == -1 ? "" : "z-index: 100; ") + "background-image: url('" + json.textures[currentLine[j] - 1].replace(/[<>^]+/g, "") + "')\"></div>");
+		}}}
+		for (var i = 1; i <= overlayList.length; i++) {
+			var currentOverlay = eval("json.overlay" + i);
+			var blockType = " wall"
+			if (currentOverlay[2] != 0) {
+				if (json.textures[currentOverlay[2] - 1].replace(/[^<>]+/g, "").length)
+					blockType = json.textures[currentOverlay[2] - 1].replace(/[^<>]+/g, "").replace(">", " floor").replace("<", " exit");
+				$(".map").append("<div class=\"overlay" + i + " overlay" + blockType + "\" style=\"top: " + (currentOverlay[1] - 1) * 16 + "px; left: " + (currentOverlay[0] - 1) * 16 + "px; " + (json.textures[currentOverlay[2] - 1].indexOf("^") == -1 ? "" : "z-index: 100; ") + "background-image: url('" + json.textures[currentOverlay[2] - 1].replace(/[<>^]+/g, "") + "')\"></div>");
+		startGameLoop(json, startX, startY);
 	}}}
-	for (var i = 1; i <= overlayList.length; i++) {
-		var currentOverlay = eval("json.overlay" + i);
-		var blockType = " wall"
-		if (currentOverlay[2] != 0) {
-			if (json.textures[currentOverlay[2] - 1].replace(/[^<>]+/g, "").length)
-				blockType = json.textures[currentOverlay[2] - 1].replace(/[^<>]+/g, "").replace(">", " floor").replace("<", " exit");
-			$(".map").append("<div class=\"overlay" + i + " overlay" + blockType + "\" style=\"top: " + (currentOverlay[1] - 1) * 16 + "px; left: " + (currentOverlay[0] - 1) * 16 + "px; " + (json.textures[currentOverlay[2] - 1].indexOf("^") == -1 ? "" : "z-index: 100; ") + "background-image: url('" + json.textures[currentOverlay[2] - 1].replace(/[<>^]+/g, "") + "')\"></div>");
-	}}
-	startGameLoop(json, startX, startY);
 }
