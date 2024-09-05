@@ -42,6 +42,6 @@ function playMusic(json) {
 /* Sound */
 function playSound(soundFile, volume) {
 	const sound = new Audio("Assets/Sounds/" + soundFile);
-	sound.volume = volume;
+	sound.volume = volume / 100;
 	sound.play();
 }

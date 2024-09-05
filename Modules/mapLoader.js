@@ -28,7 +28,6 @@ var mapLoaded = false;
 function loadMap(json, startX, startY) {
 	var blockCount = 0;
 	var overlayList = [];
-	var javascriptList = [];
 	$("title").text(json.name + " - YouGee");
 	if (!$(".edge").length) {
 		$(".gameLayer").before("<div class=\"edge\" style=\"width: 320px; height: 16px; left: 3px; top: -15px; position: absolute;\"></div>");
@@ -46,10 +45,8 @@ function loadMap(json, startX, startY) {
 	$.each(json, function(key, value) {
 		if (key.indexOf("overlay") != -1)
 			overlayList.push(key + ":" + value);
-	});
-	$.each(json, function(key, value) {
 		if (key.indexOf("javascript") != -1)
-			javascriptList.push(value);
+			eval(value);
 	});
 	for (var i = 1; i <= 15; i++) {
 		var currentLine = eval("json.line" + i);

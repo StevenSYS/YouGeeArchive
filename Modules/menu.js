@@ -38,6 +38,8 @@ function loadMenu(json, overlayGame, fileName) {
 	openedMenus.push(fileName);
 	$.each(json, function(key, value) {
 		menuList.push(key + ":" + value);
+		if (key.indexOf("javascript") != -1)
+			eval(value);
 	});
 	for (var i = 0; i < menuList.length; i++) {
 		if (menuList[i].split(":")[0].indexOf("lineset") != -1) {

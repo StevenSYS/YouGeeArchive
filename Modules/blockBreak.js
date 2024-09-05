@@ -144,13 +144,13 @@ function startBlockBreak() {
 		}
 		if (touchingEdge.targets.length || touchingBlock.targets.length) {
 			if (touchingBlock.targets.length) {
-				playSound("Block Break/BlockHit.wav", "0.25");
+				playSound("Block Break/BlockHit.wav", "25");
 				for (i = 0; i < touchingBlock.targets.length; i++)
 					touchingBlock.targets[i].remove();
 					score += i * 10;
 					$(".score").text(score);
 			} else {
-				playSound("Block Break/EdgeHit.wav", "0.25");
+				playSound("Block Break/EdgeHit.wav", "25");
 				if (dotY >= 233)
 					direction = 2;
 				else if (dotY <= 1)
