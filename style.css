@@ -120,6 +120,7 @@ input[type=text] {
 	top: 50%;
 	transform: translate(-50%, -50%);
 	width: 320px;
+	user-select: none;
 }
 
 .frame {
@@ -224,4 +225,9 @@ input[type=text] {
 		1px 0px 0 #000,
 		-1px 0px 0 #000;
 	z-index: 200;
+}
+
+.map {
+	width: 320px;
+	height: 240px;
 }

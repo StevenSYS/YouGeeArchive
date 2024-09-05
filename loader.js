@@ -47,7 +47,7 @@ $(document).ready(function() {
 		addModule("gameLoop.js");
 		$.getJSON("Assets/Maps/" + URLParams.get("startMap") + ".json", function(json) {
 			loadedMap = URLParams.get("startMap");
-			mapInit(json);
+			loadMap(json);
 	});} else {
 		addModule("intermissionPlayer.js");
 		$.getJSON("Assets/Intermissions/Intro.json", function(json) {

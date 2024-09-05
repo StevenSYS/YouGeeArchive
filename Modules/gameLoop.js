@@ -55,7 +55,8 @@ function startGameLoop(json,startX,startY) {
 	var playerSprite = "";
 
 	if ($(".player").length) {
-		loadedSave = true;
+		if (URLParams.has("load"))
+			loadedSave = true;
 		clearInterval(gameInterval);
 		clearInterval(walkInterval);
 		$(".player").remove();
@@ -77,7 +78,6 @@ function startGameLoop(json,startX,startY) {
 		playerSprite = json.playerSprite;
 	else
 		playerSprite = "Assets/Images/Players/SG";
-
 
 	$(".gameLayer").append("<div class=\"dashBar\"></div>");
 	$(".gameLayer").append("<div class=\"speedBar\"></div>");
@@ -102,9 +102,10 @@ function startGameLoop(json,startX,startY) {
 		if (ultra)
 			$(".dashBar").addClass("ultra");
 	} else if (startX == undefined && startY == undefined) {
-			x = json.startPos[0];
-			y = json.startPos[1];
-		} else {	
+			if (json.startPos != undefined) {
+				x = json.startPos[0];
+				y = json.startPos[1];
+		}} else {
 			if (startX.indexOf("+") != -1)
 				x += parseInt(startX.replace("+", ""));
 			else
@@ -120,14 +121,11 @@ function startGameLoop(json,startX,startY) {
 
 	if (!inputWorking) 
 		startInput();
-
 	gameInterval = setInterval(gameLoop, 1000 / fps);
 	
 	function startInput() {
 		inputWorking = true;
-
 		playMusic(json);
-
 		walkInterval = setInterval(function() {
 			if (rightDown && leftDown || upDown && downDown)
 				$(".player").attr("src", "" + playerSprite + "2.png");
@@ -174,7 +172,7 @@ function startGameLoop(json,startX,startY) {
 				touchingOverlayExit = $(".overlay.exit").overlaps($(".player"));
 				if (touchingOverlayExit.targets.length) {	
 					for (i = 0; i < touchingOverlayExit.targets.length; i++) {
-						overlayNumber = eval("json.overlay" + touchingOverlayExit.targets[i].className.split(" ")[0].replace("oWall", ""));
+						overlayNumber = eval("json." + touchingOverlayExit.targets[i].className.split(" ")[0]);
 						if (overlayNumber[3]) {
 							switch (overlayNumber[4]) {
 								case "intermission":
@@ -296,7 +294,7 @@ function startGameLoop(json,startX,startY) {
 				touchingOverlayExit = $(".overlay.exit").overlaps($(".player"));
 				if (touchingOverlayExit.targets.length) {
 					for (i = 0; i < touchingOverlayExit.targets.length; i++) {
-						overlayNumber = eval("json.overlay" + touchingOverlayExit.targets[i].className.split(" ")[0].replace("oWall", ""));
+						overlayNumber = eval("json." + touchingOverlayExit.targets[i].className.split(" ")[0]);
 						if (!overlayNumber[3]) {
 							switch (overlayNumber[4]) {
 								case "intermission":
