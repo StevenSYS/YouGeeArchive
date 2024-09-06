@@ -24,8 +24,11 @@
 */
 
 var mapLoaded = false;
+loadTimes = 0;
 
 function loadMap(json, startX, startY) {
+	loadTimes++;
+	console.log(loadTimes);
 	var blockCount = 0;
 	var overlayList = [];
 	$("title").text(json.name + " - YouGee");
