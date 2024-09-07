@@ -23,14 +23,13 @@
 	License		LGPLv3
 */
 
-function intermissionInit(json) {
-	$(".gameLayer").css("cursor", "none");
-	$(".gameLayer").css("user-select", "none");
-	playIntermission(json);
-}
-
 function playIntermission(json) {
 	$("title").text(json.title + " - YouGee");
+	$(".gameLayer").removeAttr("style");
+	$.each(json, function(key, value) {
+		if (key.indexOf("javascript") != -1)
+			eval(value);
+	});
 	if (!$(".intermission").length)
 		$(".gameLayer").append("<div class=\"intermission\" style=\"width: 320px; height: 240px;\"></div>");
 	if ($(".intermissionVideo").length)
@@ -43,7 +42,6 @@ function playIntermission(json) {
 		$(".speedBar").remove();
 		wallCount = 0;
 		$(".map").remove();
-		$(".edge").remove();
 	}
 
 	$(".intermission").append("<video width=\"320px\" height=\"240px\" autoplay=\"on\" class=\"intermissionVideo\"><source src=\"Assets/Intermissions/Videos/" + json.video + ".mp4\" type=\"video/mp4\"></source></video>");
@@ -64,8 +62,5 @@ function playIntermission(json) {
 				addModule("mapLoader.js");
 				addModule("gameLoop.js");
 				loadedMap = json.endMap;
-				if ($("edge").length)
-					loadMap(jsonMap);
-				else
-					mapInit(jsonMap);
+				loadMap(jsonMap);
 });}});}

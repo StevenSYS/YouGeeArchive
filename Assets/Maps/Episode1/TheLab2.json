@@ -1,6 +1,6 @@
 {
 	"name": "The Lab",
-	"background": "Assets/Images/Textures/Tile7.png",
+	"background": "Assets/Images/Textures/Tiles/Tile7.png",
 	"textures": ["Assets/Images/Textures/Brick.png", "<>Assets/Images/Textures/Black.png", ">^Assets/Images/Textures/Buttons/DownButtonPressed.png", ">^Assets/Images/Textures/Doors/DownLeftOpenDoor.png", "Assets/Images/Textures/Doors/ClosedDoorUD.png"],
 	"music": {
 		"file": "Assets/Sounds/Music/The Evil Lab.ogg",

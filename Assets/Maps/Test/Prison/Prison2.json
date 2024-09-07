@@ -1,7 +1,7 @@
 {
 	"name": "Test Map 2",
-	"background": "Assets/Images/Textures/Tile1.png",
-	"textures": ["^>Assets/Images/Textures/Doors/DownLeftOpenDoor.png", "Assets/Images/Textures/Tile3.png", ">Assets/Images/Textures/Bed3.png", ">Assets/Images/Textures/Bed4.png", "<>Assets/Images/Textures/StairsUp.png", "Assets/Images/Textures/Black.png", "Assets/Images/Textures/Doors/ClosedDoorUD.png", "^>Assets/Images/Textures/ExitSign.png"],
+	"background": "Assets/Images/Textures/Tiles/Tile1.png",
+	"textures": ["^>Assets/Images/Textures/Doors/DownLeftOpenDoor.png", "Assets/Images/Textures/Tiles/Tile3.png", ">Assets/Images/Textures/Bed3.png", ">Assets/Images/Textures/Bed4.png", "<>Assets/Images/Textures/StairsUp.png", "Assets/Images/Textures/Black.png", "Assets/Images/Textures/Doors/ClosedDoorUD.png", "^>Assets/Images/Textures/ExitSign.png"],
 	"startPos": [130, 65],
 	"exitMap": "Test/Prison/Prison3",
 	"line1": [2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2],

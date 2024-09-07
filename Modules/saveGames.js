@@ -23,31 +23,32 @@
 	License		LGPLv3
 */
 
-saveList = [	"x",
-		"y",
+saveList = [	"playerCords",
 		"loadedMap",
-		"dashTimeOut",
+		"coolDown",
  		"speed",
-		"ultra",
 		"facingLeft"];
+saveType = [];
 
-function saveGame(saveNumber, option, map) {
-	save = eval("\"save" + saveNumber + "\"");
+function saveGame(saveNumber, option) {
+	var save = eval("\"save" + saveNumber + "\"");
 	switch (option) {
 		case 1:
-			saveVariables = [];
-			for (i = 0; i < saveList.length; i++)
+			var saveVariables = [];
+			for (i = 0; i < saveList.length; i++) {
 				saveVariables.push(eval(saveList[i]));
-			localStorage.setItem(save, saveVariables);
+				saveType.push(jQuery.type(eval(saveList[i])));
+			}
+			localStorage.setItem(save, saveVariables.join(":") + ";" + saveType.join(":"));
 			textPopup("Save Game " + saveNumber + " has been saved.", "#0f0", 1);
 			break;
 		case 2:
 			if (localStorage.getItem(save) != null)
-				window.location.href = "?startMap=" + localStorage.getItem(save).split(",")[2] + "&load=" + saveNumber;
+				window.location.href = "?startMap=" + localStorage.getItem(save).split(":")[1] + "&load=" + saveNumber;
 			else
 				textPopup("Save Game " + saveNumber + " doesn't exist.", "#f00", 1);
 			break;
-		default:
+		case 3:
 			if (localStorage.getItem(save) != null) {
 				textPopup("Save Game " + saveNumber + " has been deleted.", "#0f0", 1);
 				localStorage.removeItem(save);

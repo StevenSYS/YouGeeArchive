@@ -41,7 +41,7 @@ $(document).ready(function() {
 	});} else if (URLParams.has("startIntermission")) {
 		addModule("intermissionPlayer.js");
 		$.getJSON("Assets/Intermissions/" + URLParams.get("startIntermission") + ".json", function(json) {
-			intermissionInit(json);
+			playIntermission(json);
 	});} else if (URLParams.has("oldStartMap")) {
 		addModule("mapLoader.js");
 		addModule("oldGameLoop.js");
@@ -57,5 +57,5 @@ $(document).ready(function() {
 	});} else {
 		addModule("intermissionPlayer.js");
 		$.getJSON("Assets/Intermissions/Intro.json", function(json) {
-			intermissionInit(json);
+			playIntermission(json);
 });}});

@@ -74,10 +74,10 @@ function loadMenu(json, overlayGame, fileName) {
 						if (buttonLink != undefined) {
 							switch (buttonLink.toLowerCase()) {
 								case "back":
-									clickCommand = "$.getJSON('" + openedMenus[openedMenus.length - 2] + "', function(jsonMenu) { openedMenus.pop(); openedMenus.pop(); loadMenu(jsonMenu, true, '" + openedMenus[openedMenus.length - 2] + "'); });";
+									clickCommand = "$.getJSON('Assets/Menus/" + openedMenus[openedMenus.length - 2] + ".json', function(jsonMenu) { openedMenus.pop(); openedMenus.pop(); loadMenu(jsonMenu, true, '" + openedMenus[openedMenus.length - 2] + "'); });";
 									break;
 								default:
-									clickCommand = "$.getJSON('Assets/Menus/" + buttonLink + ".json', function(jsonMenu) { loadMenu(jsonMenu, true, 'Assets/Menus/" + buttonLink + ".json'); });";
+									clickCommand = "$.getJSON('Assets/Menus/" + buttonLink + ".json', function(jsonMenu) { loadMenu(jsonMenu, true, '" + buttonLink + "'); });";
 							}
 						} else {
 							var buttonLink = eval("fullLineset.cBLink" + key.replace("button", ""));

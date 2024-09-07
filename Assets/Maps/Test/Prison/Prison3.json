@@ -1,7 +1,7 @@
 {
 	"name": "Test Map 3",
-	"background": "Assets/Images/Textures/Tile6.png",
-	"textures": ["Assets/Images/Textures/Tile1.png", ">Assets/Images/Textures/StairsDown.png", "<>Assets/Images/Textures/StairsUp.png"],
+	"background": "Assets/Images/Textures/Tiles/Tile6.png",
+	"textures": ["Assets/Images/Textures/Tiles/Tile1.png", ">Assets/Images/Textures/StairsDown.png", "<>Assets/Images/Textures/StairsUp.png"],
 	"startPos": [20, 25],
 	"exitMap": "Test/Prison/Prison4",
 	"line1": [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
