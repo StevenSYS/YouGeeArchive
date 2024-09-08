@@ -181,7 +181,7 @@ function startGameLoop(json, startX, startY) {
 			if (coolDown > 0) {
 				$(".dashBar").css("width", Math.round(coolDown / 2));
 				$(".dashBar").css("display", "block");
-				$(".dashBar").css("filter", "hue-rotate(" + coolDown + "deg)");
+				$(".dashBar").css("filter", "hue-rotate(" + coolDown / 2 + "deg)");
 				coolDown--;
 			} else {
 				coolDown = 0;
