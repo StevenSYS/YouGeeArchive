@@ -24,6 +24,8 @@
 */    
 
 var openedMenus = [];
+var cssMap = ["color", "color", "font-family", "font-size", "text-align", "line-height", "background-color", "background-image", "overflow", "scrollbar-color"]
+var menuCSSMap = ["color", "linkColor", "fontFamily", "fontSize", "textAlign", "lineHeight", "backgroundColor", "backgroundImage", "overflow", "scrollBarColor"];
 
 function loadMenu(json, overlayGame, fileName) {
 	var menuList = [];
@@ -74,7 +76,10 @@ function loadMenu(json, overlayGame, fileName) {
 						if (buttonLink != undefined) {
 							switch (buttonLink.toLowerCase()) {
 								case "back":
-									clickCommand = "$.getJSON('Assets/Menus/" + openedMenus[openedMenus.length - 2] + ".json', function(jsonMenu) { openedMenus.pop(); openedMenus.pop(); loadMenu(jsonMenu, true, '" + openedMenus[openedMenus.length - 2] + "'); });";
+									if (overlayGame && openedMenus.length <= 1)
+										clickCommand = "$('.menuContainer').empty(); $('.menuLayer').removeAttr('style'); menuOpen[0] = false; menuOpen[1] = true; openedMenus = [];";
+									else
+										clickCommand = "$.getJSON('Assets/Menus/" + openedMenus[openedMenus.length - 2] + ".json', function(jsonMenu) {  openedMenus.pop(); openedMenus.pop(); loadMenu(jsonMenu, true, '" + openedMenus[openedMenus.length - 2] + "'); });";
 									break;
 								default:
 									clickCommand = "$.getJSON('Assets/Menus/" + buttonLink + ".json', function(jsonMenu) { loadMenu(jsonMenu, true, '" + buttonLink + "'); });";
@@ -90,7 +95,7 @@ function loadMenu(json, overlayGame, fileName) {
 								break;
 							case "backgame":
 								if (overlayGame)
-									clickCommand = "$('.menuContainer').empty(); $('.menuLayer').removeAttr('style'); menuOpen = false;";
+									clickCommand = "$('.menuContainer').empty(); $('.menuLayer').removeAttr('style'); menuOpen[0] = false; menuOpen[1] = true; openedMenus = [];";
 								break;
 							default:
 								clickCommand = "location.href = '" + buttonLink + "'";
@@ -98,35 +103,15 @@ function loadMenu(json, overlayGame, fileName) {
 					$(".menuContainer").append("<div class=\"button" + (disabledButton ? " disabled" : "") + "\" onClick=\"" + clickCommand + "\">" + value + "</div><br>");
 	}});}}
 	$.each(json.css, function(key, value) {
-		switch (key) {
-			case "color":
-				$(".menuLayer").css("color", value);
-				break;
-			case "linkColor":
-				$(".menuLayer a").css("color", value);
-				break;
-			case "fontFamily": 
-				$(".menuLayer").css("font-family", value);
-				break;
-			case "fontSize":
-				$(".menuLayer").css("font-size", value);
-				break;
-			case "textAlign":
-				$(".menuLayer").css("textAlign", value);
-				break;
-			case "lineHeight": 
-				$(".menuLayer").css("line-height", value);
-				break;
-			case "backgroundColor":
-				$(".menuLayer").css("background-color", value);
-				break;
-			case "backgroundImage":
-				$(".menuLayer").css("background-image", "url(" + value + ")");
-				break;
-			case "overflow":
-				$(".menuLayer").css("overflow", value);
-				break;
-			case "scrollBarColor":
-				$(".menuLayer").css("scrollbar-color", value);
-				break;
+		if (menuCSSMap.indexOf(key) != -1) {
+			switch (key) {
+				case "linkColor":
+					$(".menuLayer a").css("color", value);
+					break;
+				case "backgroundImage":
+					$(".menuLayer").css("background-image", "url(" + value + ")");
+					break;
+				default:
+					$(".menuLayer").css(cssMap[menuCSSMap.indexOf(key)], value);
+		}
 }});} 

@@ -25,10 +25,11 @@
 
 /* Dash */
 coolDown = 0;
-speed = 1;
+speed = 2;
 
 /* Input */
-menuOpen = false;
+menuOpen = [false, false];
+var gameInterval, walkInterval;
 
 /* Player */
 playerCords = [0,0];
@@ -38,15 +39,17 @@ facingLeft = false;
 /* Saves */
 saveLoaded = false;
 
+exitingMap = false;
+
 function startGameLoop(json, startX, startY) {
-	var gameFPS = 60;
+	var gameFPS = 30;
 
 	/* Dash */
 	var dash = [json.enableDash == undefined ? true : json.enableDash,json.enableUltraDash == undefined ? false : json.enableUltraDash];
 	
 	/* Input */
-	var input = [];
-	var inputMap = [37,38,39,40,16,17,32,13];
+	const input = [];
+	const inputMap = [37,38,39,40,16,17,32,13];
 	for (i = 0; i < inputMap.length; i++)
 		input.push(false);
 	
@@ -55,7 +58,9 @@ function startGameLoop(json, startX, startY) {
 	var walkAnim = false;
 	var playerSprite = json.playerSprite == undefined ? "Assets/Images/Players/SG" : json.playerSprite;
 
-	if (json.startPos != undefined)
+	if (startX != undefined && startY != undefined)
+		playerCords = [startX, startY];
+	else if (json.startPos != undefined)
 		playerCords = json.startPos;
 
 	if (URLParams.has("load") && !saveLoaded) {
@@ -71,31 +76,37 @@ function startGameLoop(json, startX, startY) {
 				default:
 					var type = "\"\"";
 			}
-			console.log(saveList[i] + " = " + type[0] + localStorage.getItem(save).split(";")[0].split(":")[i] + type[1]);
 			eval(saveList[i] + " = " + type[0] + localStorage.getItem(save).split(";")[0].split(":")[i] + type[1]);
 		}
 		saveLoaded = true;
 	}
-  
+
+	if (gameInterval) {
+		clearInterval(gameInterval);
+		clearInterval(walkInterval);
+	}
 	gameInterval = setInterval(gameLoop, 1000 / gameFPS);
-	walkInterval = setInterval(walkLoop, 6000 / gameFPS);
+	walkInterval = setInterval(walkLoop, 3000 / gameFPS);
   
 	$(".gameLayer").append("<div class=\"dashBar\"></div>");
 	$(".gameLayer").append("<div class=\"speedBar\"></div>");
 	$(".gameLayer").append("<img class=\"player\" src=\"" + playerSprite + "0.png\" style=\"transform: scaleX(" + (facingLeft ? "-" : "" ) + "1);\"></img>");
 
-	$(document).keydown(function(event) {
-		if (inputMap.indexOf(event.keyCode) != -1 && !menuOpen)
+	$(document).on("keydown", keyDown);
+	$(document).on("keyup", keyUp);
+
+	function keyDown(event) {
+		if (inputMap.indexOf(event.keyCode) != -1 && !menuOpen[0])
 			input[inputMap.indexOf(event.keyCode)] = true;
-	});   
+	}
  
-	$(document).keyup(function(event) {
+	function keyUp(event) {
 		if (inputMap.indexOf(event.keyCode) != -1)
 			input[inputMap.indexOf(event.keyCode)] = false;
-	});
+	}
 
 	function walkLoop() {
-		if (!menuOpen) {
+		if (!menuOpen[0]) {
 			$(".player").attr("src", playerSprite + (walkFrame) % 2 + ".png");
 			if ((input[0] && input[2]) || (input[1] && input[3]))
 				$(".player").attr("src", playerSprite + "2.png");
@@ -113,31 +124,39 @@ function startGameLoop(json, startX, startY) {
 				else
 					var jsonLoad = json.exitMap;
 				$.getJSON("Assets/Maps/" + jsonLoad + ".json", function(json) {
-					clearInterval(gameInterval);
-					clearInterval(walkInterval);
 					loadedMap = jsonLoad;
-					loadMap(json);
+					if (overlay && (overlayInfo[6] != undefined && overlayInfo[7] != undefined)) {
+						var cords = [];
+						for (var i = 0; i < 2; i++) {
+							if (overlayInfo[i + 6].indexOf("+") != -1)
+								cords.push(playerCords[i] + parseInt(overlayInfo[i + 6]));
+							else
+								cords.push(parseInt(overlayInfo[i + 6]));
+						}
+						loadMap(json, cords[0], cords[1]);
+					} else
+						loadMap(json);
 				});
 				break;
 			case "intermission":
 				addModule("intermissionPlayer.js");
+				console.log(overlayInfo[5]);
 				if (overlay)
 					var jsonLoad = overlayInfo[5];
 				else
 					var jsonLoad = json.exitIntermission;
-				$.getJSON("Assets/Intermissions/" + jsonLoad + ".json", function(json) {
-					playIntermission(json);
+				$.getJSON("Assets/Intermissions/" + jsonLoad + ".json", function(jsonIntermission) {
+					playIntermission(jsonIntermission);
 				});
 				break;
 			case "menu":
 				addModule("menu.js");
 				if (overlay) {
 					var jsonLoad = overlayInfo[5];
-					$.getJSON("Assets/Menus/" + jsonLoad + ".json", function(json) {
-						menuOpen = true;
-						loadMenu(json,true,jsonLoad);
-					});
-				}
+					$.getJSON("Assets/Menus/" + jsonLoad + ".json", function(jsonMenu) {
+						menuOpen[0] = true;
+						loadMenu(jsonMenu,true,jsonLoad);
+				});}
 				break;
 	}}
 
@@ -145,20 +164,23 @@ function startGameLoop(json, startX, startY) {
 	$(".player").css("top", playerCords[1]);
 
 	function gameLoop() {
-		if (!menuOpen) {
+		if (!menuOpen[0] && menuOpen[1]) {
+			playMusic(json);
+			menuOpen[1] = false;
+		} else if (!menuOpen[0] && !menuOpen[1]) {
 			$(".player").css("transform", "scaleX(" + (facingLeft ? "-1" : "1") + ")");
 
-			if (speed > 1) {
+			if (speed > 2) {
 				$(".speedBar").css("width", speed * 4);
 				$(".speedBar").css("display", "block");
 				speed--;
 			} else {
-				speed = 1;
+				speed = 2;
 				$(".speedBar").css("display", "none");
 			}
 			
 			if (coolDown > 0) {
-				$(".dashBar").css("width", coolDown / 2);
+				$(".dashBar").css("width", coolDown);
 				$(".dashBar").css("display", "block");
 				$(".dashBar").css("filter", "hue-rotate(" + coolDown + "deg)");
 				coolDown--;
@@ -166,6 +188,24 @@ function startGameLoop(json, startX, startY) {
 				coolDown = 0;
 				$(".dashBar").css("display", "none");
 			}
+
+			if (input[6] && !exitingMap) {
+				var touchOverlayExit = $(".overlay.exit").overlaps(".player").targets;
+				if (touchOverlayExit.length) {
+					var overlayInfo = eval("json." + touchOverlayExit[0].className.split(" ")[0]);
+					if (overlayInfo[3]) {
+						if (overlayInfo[4] == "map")
+							exitingMap = true;
+						mapExit(overlayInfo[4],true,overlayInfo);
+			}}}
+
+			if (input[7]) {
+				addModule("menu.js");
+				var jsonLoad = "Pause/PauseMenu";
+				$.getJSON("Assets/Menus/" + jsonLoad + ".json", function(json) {
+					menuOpen[0] = true;
+					loadMenu(json,true,jsonLoad);
+			});}
 			
 			if (input.slice(0, 4).indexOf(true) != -1) {
 				if (input[0]) 
@@ -178,16 +218,22 @@ function startGameLoop(json, startX, startY) {
 				$(".player").css("left", playerCords[0]);
 				$(".player").css("top", playerCords[1]);
 				
-				touchObject = $(".wall").overlaps(".player").targets.length + $(".edge").overlaps(".player").targets.length;
-				touchExit = $(".exit").overlaps(".player").targets.length;
-				touchOverlayExit = $(".overlay.exit").overlaps(".player").targets;
+				var touchObject = $(".wall").overlaps(".player").targets.length + $(".edge").overlaps(".player").targets.length;
+				var touchExit = $(".exit").overlaps(".player").targets.length;
+				var touchOverlayExit = $(".overlay.exit").overlaps(".player").targets;
 				
-				if ((touchExit && !touchOverlayExit.length) && (json.exitMap != undefined || json.exitIntermission != undefined))
+				if ((touchExit && !touchOverlayExit.length) && (json.exitMap != undefined || json.exitIntermission != undefined) && !exitingMap) {
+					exitingMap = true;
 					mapExit(json.exitMap == undefined ? "intermission" : "map",false);
-				if (touchOverlayExit.length) {
-					var overlayInfo = eval("json." + touchOverlayExit[0].className.split(" ")[0]);
-					mapExit(overlayInfo[4],true,overlayInfo);
 				}
+
+				if (touchOverlayExit.length && !exitingMap) {
+					var overlayInfo = eval("json." + touchOverlayExit[0].className.split(" ")[0]);
+					if (!overlayInfo[3]) {
+						if (overlayInfo[4] == "map")
+							exitingMap = true;
+						mapExit(overlayInfo[4],true,overlayInfo);
+				}}
 
 				if (touchObject) {
 					playerCords[0] -= (input[2] - input[0]) * speed;
@@ -198,11 +244,11 @@ function startGameLoop(json, startX, startY) {
 					walkAnim = true;
 					if (input[4] && coolDown <= 0 && dash[0]) {
 						speed = 10;
-						coolDown = 100;
+						coolDown = 50;
 					}
 					if (input[5] && coolDown <= 0 && dash[1]) {
 						speed = 12;
-						coolDown = 130;
+						coolDown = 65;
 				}}
 				$(".player").css("left", playerCords[0]);
 				$(".player").css("top", playerCords[1]);

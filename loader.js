@@ -37,7 +37,7 @@ $(document).ready(function() {
 	} else if (URLParams.has("menu")) {
 		addModule("menu.js");
 		$.getJSON("Assets/Menus/" + URLParams.get("menu") + ".json", function(json) {
-			loadMenu(json, false, "Assets/Menus/" + URLParams.get("menu") + ".json")
+			loadMenu(json, false, URLParams.get("menu"))
 	});} else if (URLParams.has("startIntermission")) {
 		addModule("intermissionPlayer.js");
 		$.getJSON("Assets/Intermissions/" + URLParams.get("startIntermission") + ".json", function(json) {
@@ -49,8 +49,6 @@ $(document).ready(function() {
 			loadedMap = URLParams.get("oldStartMap");
 			loadMap(json);
 	});} else if (URLParams.has("startMap")) {
-		addModule("mapLoader.js");
-		addModule("gameLoop.js");
 		$.getJSON("Assets/Maps/" + URLParams.get("startMap") + ".json", function(json) {
 			loadedMap = URLParams.get("startMap");
 			loadMap(json);

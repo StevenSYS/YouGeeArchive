@@ -30,19 +30,15 @@ function playIntermission(json) {
 		if (key.indexOf("javascript") != -1)
 			eval(value);
 	});
+	if ($(".player").length) {
+		clearInterval(gameInterval);
+		clearInterval(walkInterval);
+		$(".gameLayer").empty();
+	}
 	if (!$(".intermission").length)
 		$(".gameLayer").append("<div class=\"intermission\" style=\"width: 320px; height: 240px;\"></div>");
 	if ($(".intermissionVideo").length)
 		$(".intermissionVideo").remove();
-	if ($(".player").length) {
-		clearInterval(gameInterval);
-		clearInterval(walkInterval);
-		$(".player").remove();
-		$(".dashBar").remove();
-		$(".speedBar").remove();
-		wallCount = 0;
-		$(".map").remove();
-	}
 
 	$(".intermission").append("<video width=\"320px\" height=\"240px\" autoplay=\"on\" class=\"intermissionVideo\"><source src=\"Assets/Intermissions/Videos/" + json.video + ".mp4\" type=\"video/mp4\"></source></video>");
 	if (json.volume != undefined)

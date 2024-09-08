@@ -22,7 +22,7 @@
 	"line13": [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
 	"line14": [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
 	"line15": [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
-	"overlay1": [6,6,2,false,"map","Test/Old/Test2"],
+	"overlay1": [6,6,2,false,"map","Test/Old/Test2","+0","+0"],
 	"overlay2": [8,6,3,false,"intermission","KB3KIntro"],
-	"overlay3": [10,6,4,true,"menu","Pause/PauseMenu"]
+	"overlay3": [10,6,4,true,"menu","Settings/Settings"]
 }
