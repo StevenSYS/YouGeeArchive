@@ -140,7 +140,6 @@ function startGameLoop(json, startX, startY) {
 				break;
 			case "intermission":
 				addModule("intermissionPlayer.js");
-				console.log(overlayInfo[5]);
 				if (overlay)
 					var jsonLoad = overlayInfo[5];
 				else
