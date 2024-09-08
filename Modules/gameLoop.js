@@ -25,7 +25,7 @@
 
 /* Dash */
 coolDown = 0;
-speed = 2;
+speed = 1;
 
 /* Input */
 menuOpen = [false, false];
@@ -42,7 +42,7 @@ saveLoaded = false;
 exitingMap = false;
 
 function startGameLoop(json, startX, startY) {
-	var gameFPS = 30;
+	var gameFPS = 60;
 
 	/* Dash */
 	var dash = [json.enableDash == undefined ? true : json.enableDash,json.enableUltraDash == undefined ? false : json.enableUltraDash];
@@ -86,7 +86,7 @@ function startGameLoop(json, startX, startY) {
 		clearInterval(walkInterval);
 	}
 	gameInterval = setInterval(gameLoop, 1000 / gameFPS);
-	walkInterval = setInterval(walkLoop, 3000 / gameFPS);
+	walkInterval = setInterval(walkLoop, 6000 / gameFPS);
   
 	$(".gameLayer").append("<div class=\"dashBar\"></div>");
 	$(".gameLayer").append("<div class=\"speedBar\"></div>");
@@ -169,17 +169,17 @@ function startGameLoop(json, startX, startY) {
 		} else if (!menuOpen[0] && !menuOpen[1]) {
 			$(".player").css("transform", "scaleX(" + (facingLeft ? "-1" : "1") + ")");
 
-			if (speed > 2) {
+			if (speed > 1) {
 				$(".speedBar").css("width", speed * 4);
 				$(".speedBar").css("display", "block");
 				speed--;
 			} else {
-				speed = 2;
+				speed = 1;
 				$(".speedBar").css("display", "none");
 			}
 			
 			if (coolDown > 0) {
-				$(".dashBar").css("width", coolDown);
+				$(".dashBar").css("width", Math.round(coolDown / 2));
 				$(".dashBar").css("display", "block");
 				$(".dashBar").css("filter", "hue-rotate(" + coolDown + "deg)");
 				coolDown--;
@@ -243,11 +243,11 @@ function startGameLoop(json, startX, startY) {
 					walkAnim = true;
 					if (input[4] && coolDown <= 0 && dash[0]) {
 						speed = 10;
-						coolDown = 50;
+						coolDown = 100;
 					}
 					if (input[5] && coolDown <= 0 && dash[1]) {
 						speed = 12;
-						coolDown = 65;
+						coolDown = 130;
 				}}
 				$(".player").css("left", playerCords[0]);
 				$(".player").css("top", playerCords[1]);
