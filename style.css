@@ -21,6 +21,28 @@ body {
 	-ms-interpolation-mode: nearest-neighbor;   /* IE8+                           */
 }
 
+input[type=text] {
+	cursor: url("Assets/Images/Cursors/Text.png") 3 0, auto;
+	background-color: #fff;
+	border: none;
+	box-shadow: 0 1px 0 #c0c0c0 inset,
+		    1px 0 0 #c0c0c0 inset,
+		    -1px 0 0 #808080 inset,
+		    0 -1px 0 #808080 inset;
+	color: #000;
+	display: inline-block;
+	font-family: fixedsys;
+	font-size: 16px;
+	height: 18px;
+	margin: 1px 0px 9px 0px;
+	outline: 1px solid #000;
+	padding: 1px 4px 2px 4px;
+}
+
+a {
+	cursor: url("Assets/Images/Cursors/Click.png") 4 1, auto;
+}
+
 .button {
 	user-select: none;
 	background-color: #c0c0c0;
@@ -63,23 +85,6 @@ body {
 	outline: 1px solid #000;
 }
 
-input[type=text] {
-	background-color: #fff;
-	border: none;
-	box-shadow: 0 1px 0 #c0c0c0 inset,
-		    1px 0 0 #c0c0c0 inset,
-		    -1px 0 0 #808080 inset,
-		    0 -1px 0 #808080 inset;
-	color: #000;
-	display: inline-block;
-	font-family: fixedsys;
-	font-size: 16px;
-	height: 18px;
-	margin: 1px 0px 9px 0px;
-	outline: 1px solid #000;
-	padding: 1px 4px 2px 4px;
-}
-
 .player {
 	left: 0;
 	position: absolute;
@@ -102,6 +107,7 @@ input[type=text] {
 }
 
 .menuLayer {
+	cursor: url("Assets/Images/Cursors/Normal.png"), auto;
 	height: 240px;
 	left: 50%;
 	overflow: hidden auto;

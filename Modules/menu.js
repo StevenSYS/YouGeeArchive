@@ -26,6 +26,7 @@
 var openedMenus = [];
 var cssMap = ["color", "color", "font-family", "font-size", "text-align", "line-height", "background-color", "background-image", "overflow", "scrollbar-color"]
 var menuCSSMap = ["color", "linkColor", "fontFamily", "fontSize", "textAlign", "lineHeight", "backgroundColor", "backgroundImage", "overflow", "scrollBarColor"];
+$("frame").append("<div class=\"menuLayer\"></div>");
 
 function loadMenu(json, overlayGame, fileName) {
 	var menuList = [];
