@@ -22,6 +22,10 @@ addModule("saveGames.js");
 addModule("soundAndMusic.js");
 addModule("textPopups.js");
 
+if (localStorage.getItem("controlBindings") == null) {
+	localStorage.setItem("controlBindings", [37,38,39,40,16,17,32,13]);
+}
+
 $(document).ready(function() {
 	$("body").on("contextmenu", function() {
 		return false;

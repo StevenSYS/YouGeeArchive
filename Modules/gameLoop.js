@@ -49,7 +49,9 @@ function startGameLoop(json, startX, startY) {
 	
 	/* Input */
 	const input = [];
-	const inputMap = [37,38,39,40,16,17,32,13];
+	const inputMap = [];
+	for (i = 0; i < localStorage.getItem("controlBindings").split(",").length; i++)
+		inputMap.push(parseInt(localStorage.getItem("controlBindings").split(",")[i]));
 	for (i = 0; i < inputMap.length; i++)
 		input.push(false);
 	
