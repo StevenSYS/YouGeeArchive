@@ -2,7 +2,7 @@
 	"title": "Killer Bot 3000 Intro",
 	"video": "KB3K/KB3KIntro",
 	"music": {
-		"file": "Assets/Sounds/Music/Boss Fight.ogg",
+		"file": "Assets/Sounds/Music/KB3K.ogg",
 		"loop": true,
 		"volume": 100
 	},
