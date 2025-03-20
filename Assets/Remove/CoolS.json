@@ -1,0 +1,101 @@
+{
+	"background": "#fff",
+	"line1": {
+		"color": "#000",
+		"moveX": "180",
+		"moveY": "90",
+		"lineX": "180",
+		"lineY": "70"
+	},
+	"line2": {
+		"color": "#000",
+		"moveX": "140",
+		"moveY": "90",
+		"lineX": "140",
+		"lineY": "70"
+	},
+	"line3": {
+		"color": "#000",
+		"moveX": "160",
+		"moveY": "90",
+		"lineX": "160",
+		"lineY": "70"
+	},
+	"line4": {
+		"color": "#000",
+		"moveX": "180",
+		"moveY": "100",
+		"lineX": "180",
+		"lineY": "120"
+	},
+	"line5": {
+		"color": "#000",
+		"moveX": "140",
+		"moveY": "100",
+		"lineX": "140",
+		"lineY": "120"
+	},
+	"line6": {
+		"color": "#000",
+		"moveX": "160",
+		"moveY": "100",
+		"lineX": "160",
+		"lineY": "120"
+	},
+	"line7": {
+		"color": "#000",
+		"moveX": "160",
+		"moveY": "140",
+		"lineX": "140",
+		"lineY": "120"
+	},
+	"line8": {
+		"color": "#000",
+		"moveX": "160",
+		"moveY": "140",
+		"lineX": "180",
+		"lineY": "120"
+	},
+	"line9": {
+		"color": "#000",
+		"moveX": "160",
+		"moveY": "50",
+		"lineX": "140",
+		"lineY": "70"
+	},
+	"line10": {
+		"color": "#000",
+		"moveX": "160",
+		"moveY": "50",
+		"lineX": "180",
+		"lineY": "70"
+	},
+	"line11": {
+		"color": "#000",
+		"moveX": "160",
+		"moveY": "100",
+		"lineX": "140",
+		"lineY": "90"
+	},
+	"line12": {
+		"color": "#000",
+		"moveX": "180",
+		"moveY": "100",
+		"lineX": "160",
+		"lineY": "90"
+	},
+	"line13": {
+		"color": "#000",
+		"moveX": "140",
+		"moveY": "100",
+		"lineX": "150",
+		"lineY": "95"
+	},
+	"line14": {
+		"color": "#000",
+		"moveX": "180",
+		"moveY": "90",
+		"lineX": "170",
+		"lineY": "95"
+	}
+}

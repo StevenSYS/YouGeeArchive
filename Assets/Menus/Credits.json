@@ -6,43 +6,47 @@
 		"linkColor": "#f0f",
 		"textAlign": "center",
 		"scrollBarColor": "#800000 #000",
-		"lineHeight": "10px"
+		"textHeight": "10px"
 	},
 	"music": {
 		"file": "Assets/Sounds/Music/Credits.ogg",
 		"loop": true,
 		"volume": 100
 	},
-	"lineset1": {
-		"line1": "Credits:",
-		"line2": "- Stuff used in/for the code -",
-		"line3": "The jQuery Team - jQuery",
-		"line4": "Yannick Albert - jQuery Overlaps",
-		"line5": "- Stuff used in this game -",
-		"line6": "Trevor0402 - SC-55 Soundfont",
-		"line7": "Fixedsys Excelsior",
-		"line8": "Zeh Fernando - Perfect DOS",
-		"line9": "- Stuff used to make this game -",
-		"line10": "LMMS",
-		"line11": "LibreSprite",
-		"line12": "Vim",
-		"line13": "Arch Linux",
+	"set1": {
+		"text1": "Credits:",
+		"text2": "- Stuff used in/for the code -",
+		"text3": "The jQuery Team - jQuery",
+		"text4": "Yannick Albert - jQuery Overlaps",
+		"text5": "- Stuff used in this game -",
+		"text6": "Trevor0402 - SC-55 Soundfont",
+		"text7": "Fixedsys Excelsior",
+		"text8": "Zeh Fernando - Perfect DOS",
+		"text9": "- Stuff used to make this game -",
+		"text10": "LMMS",
+		"text11": "LibreSprite",
+		"text12": "Vim",
+		"text13": "Arch Linux",
 		"button1": "Go Back",
-		"cLink3": "https://jquery.com",
-		"cLink4": "https://github.com/yckart/jquery.overlaps.js",
-		"cLink6": "https://archive.org/download/sc-55-roland-25-gm-soundfonts/SC-55_Roland_25_GM_Soundfonts.zip/SC-55%20SoundFont.v1.2b%20%5BTrevor0402%5D.sf2",
-		"cLink7": "https://github.com/kika/fixedsys",
-		"cLink8": "https://www.dafont.com/perfect-dos-vga-437.font",
-		"cLink10": "https://lmms.io",
-		"cLink11": "https://libresprite.github.io",
-		"cLink12": "https://www.vim.org",
-		"cLink13": "https://archlinux.org",
-		"menuBLink1": "back"
+		"links": {
+			"textLink3": "https://jquery.com",
+			"textLink4": "https://github.com/yckart/jquery.overlaps.js",
+			"textLink6": "https://archive.org/download/sc-55-roland-25-gm-soundfonts/SC-55_Roland_25_GM_Soundfonts.zip/SC-55%20SoundFont.v1.2b%20%5BTrevor0402%5D.sf2",
+			"textLink7": "https://github.com/kika/fixedsys",
+			"textLink8": "https://www.dafont.com/perfect-dos-vga-437.font",
+			"textLink10": "https://lmms.io",
+			"textLink11": "https://libresprite.github.io",
+			"textLink12": "https://www.vim.org",
+			"textLink13": "https://archlinux.org",
+			"buttonMenu1": "back"
+		}
 	},
-	"lineset2": {
+	"set2": {
 		"image": "Assets/Images/LGPLv3.png",
 		"html1": "<br>",
-		"line1": "Copyright &#169; StevenSYS 2024",
-		"cLink": "https://www.gnu.org/licenses/lgpl-3.0.en.html"
+		"text1": "Copyright &#169; StevenSYS 2024",
+		"links": {
+			"imageLink": "https://www.gnu.org/licenses/lgpl-3.0.en.html"
+		}
 	}
 }

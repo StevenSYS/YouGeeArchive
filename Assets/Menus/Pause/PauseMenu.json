@@ -1,5 +1,5 @@
 {
-	"title": "Main Menu",
+	"title": "Pause Menu",
 	"css": {
 		"backgroundImage": "Assets/Images/Backgrounds/Dither1.png",
 		"color": "#fff",
@@ -8,19 +8,21 @@
 	"music": {
 		"continue": true
 	},
-	"lineset1": {
-		"line1": "YouGee",
+	"set1": {
+		"text1": "YouGee",
 		"button1": "New Game",
 		"button2": "Settings",
 		"button3": "Load Game",
 		"button4": "Save Game",
 		"button5": "Quit Game",
 		"button6": "Unpause",
-		"menuBLink1": "EpisodeSelection/Episode",
-		"menuBLink2": "Settings/Settings",
-		"menuBLink3": "LoadGame",
-		"menuBLink4": "Pause/SaveGame",
-		"bLink5": "?menu=MainMenu",
-		"bLink6": "backGame"
+		"links": {
+			"buttonMenu1": "EpisodeSelection/Episode",
+			"buttonMenu2": "Settings/Settings",
+			"buttonMenu3": "LoadGame",
+			"buttonMenu4": "Pause/SaveGame",
+			"buttonLink5": "?menu=MainMenu",
+			"buttonLink6": "backGame"
+		}
 	}
 }

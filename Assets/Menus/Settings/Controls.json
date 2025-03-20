@@ -8,13 +8,15 @@
 	"music": {
 		"continue": true
 	},
-	"lineset1": {
-		"line1": "Controls (Placeholder)",
-		"line2": "Arrow Keys - Move",
-		"line3": "Shift - Dash",
-		"line4": "Ctrl/Control - Ultra Dash",
-		"line5": "Space - Use",
+	"set1": {
+		"text1": "Controls (Placeholder)",
+		"text2": "Arrow Keys - Move",
+		"text3": "Shift - Dash",
+		"text4": "Ctrl/Control - Ultra Dash",
+		"text5": "Space - Use",
 		"button1": "Go Back",
-		"menuBLink1": "back"
+		"links": {
+			"buttonMenu1": "back"
+		}
 	}
 }

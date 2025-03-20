@@ -1,17 +1,15 @@
 # YouGee
 
-License File: [`LICENSES/LICENSE`](LICENSES/LICENSE)
+License File: [`LICENSE`](LICENSE)
 
 License Website: https://www.gnu.org/licenses/lgpl-3.0.en.html
 
 # jQuery
 
-License File: [`LICENSES/LICENSE-jQuery`](LICENSES/LICENSE-jQuery)
+jQuery GitHub Repo: https://github.com/jquery/jquery
 
-License Website: https://jquery.org/license/
+License: https://jquery.org/license/
 
 # jQuery Overlaps
-
-License File: [`LICENSES/LICENSE-Overlaps`](LICENSES/LICENSE-Overlaps)
 
 GitHub Repo: https://github.com/yckart/jquery.overlaps.js

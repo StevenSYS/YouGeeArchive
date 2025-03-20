@@ -8,13 +8,15 @@
 	"music": {
 		"continue": true
 	},
-	"lineset1": {
-		"line1": "Do you want to read the story?",
+	"set1": {
+		"text1": "Do you want to read the story?",
 		"button1": "Yes",
 		"button2": "No",
 		"button3": "Go Back",
-		"bLink1": "disabled",
-		"bLink2": "?startMap=Episode1/Entering",
-		"menuBLink3": "Back"
+		"links": {
+			"buttonLink1": "disabled",
+			"buttonLink2": "?startMap=Episode1/Entering",
+			"buttonMenu3": "Back"
+		}
 	}
 }

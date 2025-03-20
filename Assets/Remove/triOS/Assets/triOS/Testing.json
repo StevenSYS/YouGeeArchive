@@ -1,0 +1,153 @@
+{
+	"startDrive": 2,
+	"bootDrive": 2,
+	"date": "04/02/2024",
+	"time": "5:00 PM",
+	"drive0": {
+		"label": "Testing FD",
+		"driveInfo": {
+			"size": "1.44 MB",
+			"brand": "O-TEK",
+			"model": "O-TEK 1.44 MB Floppy Drive",
+			"modelNumber": "OTFDD144",
+			"type": "Floppy Drive"
+		},
+		"osInstalled": false,
+		"files": {
+			"TESTING": { 
+				"type": "Text",
+				"content": "This is for testing the floppy drive thing!"
+			}
+		}
+	},
+	"drive2": {
+		"label": "Testing HDD",
+		"driveInfo": {
+			"size": "10 MB",
+			"brand": "StevenSYS",
+			"model": "StevenSYS 10MB HDD",
+			"modelNumber": "SYS10MHD",
+			"type": "Hard Drive"
+		},
+		"osInstalled": true,
+		"osInfo": {
+			"directory": "TRIOS",
+			"name": "triOS",
+			"version": "1.0"
+		},
+		"files": {
+			"TESTING": {
+				"type": "Directory",
+				"TESTING2": {
+					"type": "Directory",
+					"FUNYJOKE": {
+						"type": "Text",
+						"content": "https://www.youtube.com/watch?v=[REMOVED]"
+					}
+				},
+				"OPENME": {
+					"type": "Text",
+					"content": "Made you look!"
+				}
+			},
+			"TRIOS": {
+				"type": "Directory",
+				"LIST": {
+					"type": "Program",
+					"run": "list();",
+					"file": "triOS/list.js"
+				},
+				"CHANGE": {
+					"type": "Program",
+					"run": "changeDirectory(textInput.toUpperCase().split(\" \")[1], textInputRaw.split(\" \")[1], jsonFS);",
+					"file": "triOS/changeDirectory.js"
+				},
+				"DRVINFO": {
+					"type": "Program",
+					"run": "driveInfo();",
+					"file": "triOS/driveInfo.js"
+				},
+				"OSINFO": {
+					"type": "Program",
+					"run": "osInfo();",
+					"file": "triOS/osInfo.js"
+				},
+				"CLEAR": {
+					"type": "Program",
+					"run": "cursor[1] = 0; clearScreen(false,textInput.split(\" \")[1]);"
+				},
+				"DRIVE": {
+					"type": "Program",
+					"run": "changeDrive(textInput.split(\" \")[1], jsonFS);",
+					"file": "triOS/changeDrive.js"
+				},
+				"CONTENT": {
+					"type": "Program",
+					"run": "printContent(textInput.toUpperCase().split(\" \")[1]);",
+					"file": "triOS/printContent.js"
+				},
+				"DATETIME": {
+					"type": "Program",
+					"run": "dateAndTime(jsonFS);",
+					"file": "triOS/dateAndTime.js"
+				}
+			},
+			"KERNEL": {
+				"type": "Kernel"
+			},
+			"BOUNCE": {
+				"type": "Program",
+				"run": "startBounce();",
+				"file": "bounce.js"
+			},
+			"TEST": {
+				"type": "Text",
+				"content": "Testing!"
+			},
+			"WORDWRAP": {
+				"type": "Text",
+				"content": "This is the word wrapping test and as you can see it's wrapping the words across the screen right now! iowejfiowefjiowejfiowejfiowejfiowejfiowejfiojwefiowjefiowewefijowefjiowefjoweifjweiofjiowejfiowefjoweifjwefnbjkwevbwejcnwejcnwuicnwkxhwqioxqwjefiodjweifojweiofjwei"
+			},
+			"EXTERNAL": {
+				"type": "Text",
+				"file": "fileTest.txt"
+			},
+			"IMPRTANT": {
+				"type": "Text",
+				"content": "https://www.youtube.com/watch?v=[REMOVED]"
+			},
+			"BLANK": {}
+		}
+	},
+	"drive3": {
+		"driveInfo": {
+			"size": "0 B",
+			"brand": "EAes",
+			"model": "EAes 2x CD-ROM Drive",
+			"modelNumber": "EAES2CD",
+			"type": "CD-ROM Drive"
+		},
+		"osInstalled": false,
+		"files": {
+			"dummy": ""
+		}
+	},
+	"drive4": {
+		"label": "Testing HDD 2",
+		"driveInfo": {
+			"size": "25 MB",
+			"brand": "O-TEK",
+			"model": "O-TEK 25MB HDD",
+			"modelNumber": "OTHDD25",
+			"type": "Hard Drive"
+		},
+		"osInstalled": false,
+		"files": {
+			"EDITOR": {
+				"type": "Program",
+				"run": "textEditor();",
+				"file": "textEditor.js"
+			}
+		}
+	}
+}

@@ -1,2 +1,2 @@
 #!/bin/bash
-ffmpeg -i $INPUT -movflags faststart -pix_fmt yuv420p -fflags +bitexact $OUTPUT
+ffmpeg -i $1 -movflags faststart -pix_fmt yuv420p -fflags +bitexact $2

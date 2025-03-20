@@ -8,11 +8,13 @@
 	"music": {
 		"continue": true
 	},
-	"lineset1": {
-		"line1": "Audio (Placeholder)",
-		"line2": "Sound Volume: ##########",
-		"line3": "Music Volume: ##########",
+	"set1": {
+		"text1": "Audio (Placeholder)",
+		"text2": "Sound Volume: ##########",
+		"text3": "Music Volume: ##########",
 		"button1": "Go Back",
-		"menuBLink1": "back"
+		"links": {
+			"buttonMenu1": "back"
+		}
 	}
 }

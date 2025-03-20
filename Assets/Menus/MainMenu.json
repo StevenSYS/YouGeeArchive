@@ -5,17 +5,19 @@
 		"color": "#fff",
 		"textAlign": "center"
 	},
-	"lineset1": {
-		"line1": "YouGee",
+	"set1": {
+		"text1": "YouGee",
 		"button1": "New Game",
 		"button2": "Load Game",
 		"button3": "Settings",
 		"button4": "Block Break",
 		"button5": "Credits",
-		"menuBLink1": "EpisodeSelection/Episode",
-		"menuBLink2": "LoadGame",
-		"menuBLink3": "Settings/Settings",
-		"bLink4": "?blockBreak",
-		"menuBLink5": "Credits"
-	}
-}
+		"links": {
+			"buttonMenu1": "EpisodeSelection/Episode",
+			"buttonMenu2": "LoadGame",
+			"buttonMenu3": "Settings/Settings",
+			"buttonLink4": "?blockBreak",
+			"buttonMenu5": "Credits"
+		}
+	} 
+}           

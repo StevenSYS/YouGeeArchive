@@ -8,17 +8,19 @@
 	"music": {
 		"continue": true
 	},
-	"lineset1": {
-		"line1": "Episode Selection",
+	"set1": {
+		"text1": "Episode Selection",
 		"button1": "Episode 1",
 		"button2": "Episode 2",
 		"button3": "Episode 3",
 		"button4": "Test Levels",
 		"button5": "Go Back",
-		"menuBLink1": "EpisodeSelection/Episode1",
-		"bLink2": "disabled",
-		"bLink3": "disabled",
-		"menuBLink4": "EpisodeSelection/TestLevels",
-		"menuBLink5": "Back"
+		"links": {
+			"buttonMenu1": "EpisodeSelection/Episode1",
+			"buttonLink2": "disabled",
+			"buttonLink3": "disabled",
+			"buttonMenu4": "EpisodeSelection/TestLevels",
+			"buttonMenu5": "Back"
+		}
 	}
 }

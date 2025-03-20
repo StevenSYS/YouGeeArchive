@@ -8,17 +8,19 @@
 	"music": {
 		"continue": true
 	},
-	"lineset1": {
-		"line1": "Test Level Selection",
+	"set1": {
+		"text1": "Test Level Selection",
 		"button1": "Old Test 1",
 		"button2": "Old Test 2",
 		"button3": "Template",
 		"button4": "Prison",
 		"button5": "Go Back",
-		"bLink1": "?startMap=Test/Old/Test",
-		"bLink2": "?startMap=Test/Old/Test2",
-		"bLink3": "?startMap=Template",
-		"bLink4": "?startMap=Test/Prison/Prison1",
-		"menuBLink5": "Back"
+		"links": {
+			"buttonLink1": "?startMap=Test/Old/Test",
+			"buttonLink2": "?startMap=Test/Old/Test2",
+			"buttonLink3": "?startMap=Template",
+			"buttonLink4": "?startMap=Test/Prison/Prison1",
+			"buttonMenu5": "Back"
+		}
 	}
 }

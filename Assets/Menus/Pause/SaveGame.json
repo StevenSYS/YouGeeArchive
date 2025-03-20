@@ -8,19 +8,21 @@
 	"music": {
 		"continue": true
 	},
-	"lineset1": {
-		"line1": "Save Game",
+	"set1": {
+		"text1": "Save Game",
 		"button1": "Save 1",
 		"button2": "Save 2",
 		"button3": "Save 3",
 		"button4": "Save 4",
 		"button5": "Save 5",
-		"button6": "Go Back", 
-		"cBLink1": "saveGame(1, 1);",
-		"cBLink2": "saveGame(2, 1);",
-		"cBLink3": "saveGame(3, 1);",
-		"cBLink4": "saveGame(4, 1);",
-		"cBLink5": "saveGame(5, 1);",
-		"menuBLink6": "back"
+		"button6": "Go Back",
+		"links": {
+			"buttonJavaScript1": "SaveGames_Save(1, 1);",
+			"buttonJavaScript2": "SaveGames_Save(2, 1);",
+			"buttonJavaScript3": "SaveGames_Save(3, 1);",
+			"buttonJavaScript4": "SaveGames_Save(4, 1);",
+			"buttonJavaScript5": "SaveGames_Save(5, 1);",
+			"buttonMenu6": "back"
+		}
 	}
 }

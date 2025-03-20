@@ -1,0 +1,17 @@
+{
+	"title": "Dev Control Panel",
+	"css": {
+		"backgroundColor": "#000",
+		"color": "#fff",
+		"textAlign": "center",
+		"scrollBarColor": "#404040 #101010"
+	},
+	"lineset1": {
+		"html1": "<i>Welcome to the dev control panel!</i>",
+		"html2": "<p>Virtual Drive:<input type=\"text\" class=\"drive\" name=\"drive\" style=\"width: 165px;\"></p>",
+		"button1": "Start The Computer...",
+		"button2": "Don't",
+		"cBLink1": "location.href = '?triOS=' + $('.drive').val();",
+		"bLink2": "Disabled"
+	}
+}

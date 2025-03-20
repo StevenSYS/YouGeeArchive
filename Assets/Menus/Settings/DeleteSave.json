@@ -8,19 +8,21 @@
 	"music": {
 		"continue": true
 	},
-	"lineset1": {
-		"line1": "Delete Save Game",
+	"set1": {
+		"text1": "Delete Save Game",
 		"button1": "Save 1",
 		"button2": "Save 2",
 		"button3": "Save 3",
 		"button4": "Save 4",
 		"button5": "Save 5",
 		"button6": "Go Back",
-		"cBLink1": "saveGame(1,3);",
-		"cBLink2": "saveGame(2,3);",
-		"cBLink3": "saveGame(3,3);",
-		"cBLink4": "saveGame(4,3);",
-		"cBLink5": "saveGame(5,3);",
-		"menuBLink6": "back"
+		"links": {
+			"buttonJavaScript1": "SaveGames_Save(1,3);",
+			"buttonJavaScript2": "SaveGames_Save(2,3);",
+			"buttonJavaScript3": "SaveGames_Save(3,3);",
+			"buttonJavaScript4": "SaveGames_Save(4,3);",
+			"buttonJavaScript5": "SaveGames_Save(5,3);",
+			"buttonMenu6": "back"
+		}
 	}
 }

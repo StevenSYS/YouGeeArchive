@@ -9,17 +9,19 @@
 	"music": {
 		"continue": true
 	},
-	"lineset1": {
-		"line1": "Settings",
+	"set1": {
+		"text1": "Settings",
 		"button1": "Audio",
 		"button2": "Controls",
 		"button3": "Delete Save Game",
 		"button4": "Dev Control Panel",
 		"button5": "Go Back",
-		"menuBLink1": "Settings/Audio",
-		"menuBLink2": "Settings/Controls",
-		"menuBLink3": "Settings/DeleteSave",
-		"menuBLink4": "Settings/Dev",
-		"menuBLink5": "back"
+		"links": {
+			"buttonMenu1": "Settings/Audio",
+			"buttonMenu2": "Settings/Controls",
+			"buttonMenu3": "Settings/DeleteSave",
+			"buttonMenu4": "Settings/Dev",
+			"buttonMenu5": "back"
+		}
 	}
 }

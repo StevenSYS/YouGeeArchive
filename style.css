@@ -11,7 +11,7 @@ body {
 	font-size: 16px;
 	margin: 0;
 	user-select: text;
-	/* Credit: Vargr */
+	/* https://stackoverflow.com/a/14068216 */
 	image-rendering: optimizeSpeed;             /* STOP SMOOTHING, GIVE ME SPEED  */
 	image-rendering: -moz-crisp-edges;          /* Firefox                        */
 	image-rendering: -o-crisp-edges;            /* Opera                          */
@@ -25,10 +25,10 @@ input[type=text] {
 	cursor: url("Assets/Images/Cursors/Text.png") 3 0, auto;
 	background-color: #fff;
 	border: none;
-	box-shadow: 0 1px 0 #c0c0c0 inset,
-		    1px 0 0 #c0c0c0 inset,
-		    -1px 0 0 #808080 inset,
-		    0 -1px 0 #808080 inset;
+	box-shadow: 0 1px 0 #c0c0d4 inset,
+		    1px 0 0 #c0c0d4 inset,
+		    -1px 0 0 #808094 inset,
+		    0 -1px 0 #808094 inset;
 	color: #000;
 	display: inline-block;
 	font-family: fixedsys;
@@ -43,70 +43,8 @@ a {
 	cursor: url("Assets/Images/Cursors/Click.png") 4 1, auto;
 }
 
-.button {
-	user-select: none;
-	background-color: #c0c0c0;
-	border: none;
-	box-shadow: 0 1px 0 #fff inset,
-		    1px 0 0 #fff inset,
-		    -1px 0 0 #808080 inset,
-		    0 -1px 0 #808080 inset;
-	color: #000;
-	display: inline-block;
-	font-size: 16px;
-	height: 18px;
-	margin: 1px 0px 9px 0px;
-	outline: 1px solid #000;
-	padding: 0px 4px 1px 4px;
-	line-height: 18px;
-}
-
-.button:hover {
-	background-color: #fff;
-	box-shadow: none;
-	color: #000;
-	outline: 1px solid #000;
-}
-
-.button:active {
-	background-color: #000;
-	box-shadow: none;
-	color: #fff;
-	outline: 1px solid #fff;
-}
-
-.button.disabled {
-	background-color: #808080;
-	color: #000;
-	box-shadow: 0 1px 0 #c0c0c0 inset,
-		    1px 0 0 #c0c0c0 inset,
-		    -1px 0 0 #202020 inset,
-		    0 -1px 0 #202020 inset;
-	outline: 1px solid #000;
-}
-
-.player {
-	left: 0;
-	position: absolute;
-	top: 0;
-	z-index: 1;
-}
-
-.wall {
-	display: block;
-	height: 16px;
-	position: absolute;
-	width: 16px;
-}
-
-.floor {
-	display: block;
-	height: 16px;
-	position: absolute;
-	width: 16px;
-}
-
-.menuLayer {
+/* Global */
+.Global_MenuLayer {
 	cursor: url("Assets/Images/Cursors/Normal.png"), auto;
 	height: 240px;
 	left: 50%;
@@ -118,7 +56,7 @@ a {
 	z-index: 100;
 }
 
-.gameLayer {
+.Global_GameLayer {
 	height: 240px;
 	left: 50%;
 	overflow: hidden;
@@ -129,7 +67,7 @@ a {
 	user-select: none;
 }
 
-.frame {
+.Global_Frame {
 	background-image: url(Assets/Images/Frame.png);
 	height: 246px;
 	left: 50%;
@@ -140,7 +78,58 @@ a {
 	width: 326px;
 }
 
-.dashBar {
+/* Menu Loader */
+.Menu_Button {
+	user-select: none;
+	background-color: #e0e0f4;
+	border: none;
+        box-shadow: 0 1px 0 #f0f0ff inset,
+                    1px 0 0 #f0f0ff inset,
+                    -1px 0 0 #b0b0c4 inset,
+                    0 -1px 0 #b0b0c4 inset;
+	color: #000;
+	display: inline-block;
+	font-size: 16px;
+	height: 18px;
+	margin: 1px 0px 9px 0px;
+	outline: 1px solid #000;
+	padding: 0px 4px 1px 4px;
+	line-height: 18px;
+}
+
+.Menu_Button:hover {
+	background-color: #fff;
+	box-shadow: none;
+	color: #000;
+	outline: 1px solid #000;
+}
+
+.Menu_Button:active {
+	background-color: #000;
+	box-shadow: none;
+	color: #fff;
+	outline: 1px solid #fff;
+}
+
+.Menu_Button.disabled {
+	background-color: #808094;
+	color: #000;
+	box-shadow: 0 1px 0 #c0c0d4 inset,
+		    1px 0 0 #c0c0d4 inset,
+		    -1px 0 0 #202034 inset,
+		    0 -1px 0 #202034 inset;
+	outline: 1px solid #000;
+}
+
+/* Game Loop */
+.GameLoop_Player {
+	left: 0;
+	position: absolute;
+	top: 0;
+	z-index: 1;
+}
+
+.GameLoop_DashBar {
 	background-image: url(Assets/Images/DashBar.png);
 	display: none;
 	height: 8px;
@@ -152,11 +141,11 @@ a {
 	z-index: 100;
 }
 
-.dashBar.ultra {
+.GameLoop_DashBar.Ultra {
 	background-image: url(Assets/Images/UltraDashBar.png);
 }
 
-.speedBar {
+.GameLoop_SpeedBar {
 	background-image: url(Assets/Images/SpeedBar.png);
 	display: none;
 	height: 4px;
@@ -168,7 +157,8 @@ a {
 	z-index: 100;
 }
 
-.crt {
+/* Block Break */
+.BlockBreak_CRT {
 	background-image: url(Assets/Images/CRT.png);
 	height: 240px;
 	position: absolute;
@@ -176,27 +166,20 @@ a {
 	z-index: 100;
 }
 
-.bar {
-	width: 64px;
-	height: 8px;
-	position: absolute;
-	background-color: #fff;
-	left: 128px;
-	top: 222px;
-}
-
-.block {
+.BlockBreak_Block {
 	position: absolute;
 }
 
-.dot {
+
+
+.BlockBreak_Dot {
 	background-color: #fff;
 	width: 8px;
 	height: 8px;
 	position: absolute;
 }
 
-.timer {
+.BlockBreak_Timer {
 	user-select: none;
 	bottom: 8px;
 	left: 8px;
@@ -204,7 +187,7 @@ a {
 	position: absolute;
 }
 
-.score {
+.BlockBreak_Score {
 	user-select: none;
 	bottom: 8px;
 	right: 8px;
@@ -212,7 +195,7 @@ a {
 	position: absolute;
 }
 
-.highScore {
+.BlockBreak_HighScore {
 	user-select: none;
 	bottom: 24px;
 	right: 8px;
@@ -220,7 +203,28 @@ a {
 	position: absolute;
 }
 
-.textPopup {
+/* Map Loader */
+.MapLoader_Wall {
+	display: block;
+	height: 16px;
+	position: absolute;
+	width: 16px;
+}
+
+.MapLoader_Floor {
+	display: block;
+	height: 16px;
+	position: absolute;
+	width: 16px;
+}
+
+.MapLoader_Map {
+	width: 320px;
+	height: 240px;
+}
+
+/* Text Popups */
+.TextPopup_Text {
 	user-select: none;
 	position: absolute;
 	top: 0px;
@@ -231,9 +235,4 @@ a {
 		1px 0px 0 #000,
 		-1px 0px 0 #000;
 	z-index: 200;
-}
-
-.map {
-	width: 320px;
-	height: 240px;
 }

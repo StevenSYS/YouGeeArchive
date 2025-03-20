@@ -1,0 +1,83 @@
+{
+	"startDrive": 2,
+	"bootDrive": 2,
+	"date": "01/01/1970",
+	"time": "12:00 AM",
+	"drive0": {
+		"label": "",
+		"driveInfo": {
+			"size": "",
+			"brand": "",
+			"model": "",
+			"modelNumber": "",
+			"type": ""
+		},
+		"osInstalled": false,
+		"files": {
+			"dummy": ""
+		}
+	},
+	"drive2": {
+		"label": "",
+		"driveInfo": {
+			"size": "",
+			"brand": "",
+			"model": "",
+			"modelNumber": "",
+			"type": ""
+		},
+		"osInstalled": true,
+		"osInfo": {
+			"directory": "TRIOS",
+			"name": "triOS",
+			"version": "1.0"
+		},
+		"files": {
+			"TRIOS": {
+				"type": "Directory",
+				"LIST": {
+					"type": "Program",
+					"run": "list();",
+					"file": "triOS/list.js"
+				},
+				"CHANGE": {
+					"type": "Program",
+					"run": "changeDirectory(textInput.toUpperCase().split(\" \")[1], textInputRaw.split(\" \")[1], jsonFS);",
+					"file": "triOS/changeDirectory.js"
+				},
+				"DRVINFO": {
+					"type": "Program",
+					"run": "driveInfo();",
+					"file": "triOS/driveInfo.js"
+				},
+				"OSINFO": {
+					"type": "Program",
+					"run": "osInfo();",
+					"file": "triOS/osInfo.js"
+				},
+				"CLEAR": {
+					"type": "Program",
+					"run": "cursor[1] = 0; clearScreen(false,textInput.split(\" \")[1]);"
+				},
+				"DRIVE": {
+					"type": "Program",
+					"run": "changeDrive(textInput.split(\" \")[1].toUpperCase(), jsonFS);",
+					"file": "triOS/changeDrive.js"
+				},
+				"CONTENT": {
+					"type": "Program",
+					"run": "printContent(textInput.toUpperCase().split(\" \")[1]);",
+					"file": "triOS/printContent.js"
+				},
+				"DATETIME": {
+					"type": "Program",
+					"run": "dateAndTime(jsonFS);",
+					"file": "triOS/dateAndTime.js"
+				}
+			},
+			"KERNEL": {
+				"type": "Kernel"
+			}
+		}
+	}
+}
